@@ -10,17 +10,31 @@ defineProps({
 <template>
   <section
     id="about"
-    class="relative bg-surface pt-gutter-lg pb-gutter-2xl md:pt-gutter-2xl md:pb-section-lg"
+    class="relative overflow-hidden bg-on-surface pt-32 pb-gutter-2xl md:pt-44 md:pb-section-lg"
   >
+    <!-- Hero Background Image with subtle dark fade -->
+    <div v-if="profile.heroBgUrl" class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+      <img
+        :src="profile.heroBgUrl"
+        alt=""
+        fetchpriority="high"
+        decoding="async"
+        class="w-full h-full object-cover object-top"
+      />
+      <!-- Soft dark editorial fade overlay -->
+      <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/40 to-black/60" />
+      <div class="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/25" />
+    </div>
+
     <!-- Subtle background orbital line geometry (Desktop) -->
     <svg
-      class="hidden md:block pointer-events-none absolute -top-24 -left-32 w-96 h-96 opacity-60"
+      class="hidden md:block pointer-events-none absolute -top-24 -left-32 w-96 h-96 opacity-30 z-[1]"
       viewBox="0 0 400 400"
       fill="none"
       aria-hidden="true"
     >
-      <circle cx="200" cy="200" r="180" stroke="#E5D6CE" stroke-width="1" stroke-dasharray="4 6" />
-      <circle cx="200" cy="200" r="130" stroke="#E5D6CE" stroke-width="0.75" />
+      <circle cx="200" cy="200" r="180" stroke="#FBF8F3" stroke-width="1" stroke-dasharray="4 6" />
+      <circle cx="200" cy="200" r="130" stroke="#FBF8F3" stroke-width="0.75" />
     </svg>
 
     <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin relative z-10">
@@ -28,23 +42,23 @@ defineProps({
         <!-- Left Editorial Column -->
         <div class="lg:col-span-7 flex flex-col items-start gap-gutter-xl">
           <div class="flex items-center gap-gutter-sm md:gap-gutter-md">
-            <span class="font-label text-label-md uppercase text-accent-gold tabular-nums">
+            <span class="font-label text-label-md uppercase text-secondary tabular-nums">
               {{ profile.sectionLabel }}
             </span>
-            <span class="w-6 md:w-8 h-px bg-outline-variant" aria-hidden="true" />
-            <span class="hidden sm:inline font-label text-label-md uppercase text-accent-gold">
+            <span class="w-6 md:w-8 h-px bg-surface/40" aria-hidden="true" />
+            <span class="hidden sm:inline font-label text-label-md uppercase text-secondary">
               {{ profile.roleTagline }}
             </span>
-            <span class="sm:hidden font-label text-label-md uppercase text-accent-gold">
+            <span class="sm:hidden font-label text-label-md uppercase text-secondary">
               {{ profile.roleTaglineMobile }}
             </span>
           </div>
 
           <h1
-            class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance"
+            class="font-display text-display-lg-mobile md:text-display-lg text-surface text-balance"
           >
             {{ profile.headlinePrefix }}
-            <span class="italic font-medium text-primary-deep">{{ profile.headlineEmphasis }}</span>
+            <span class="italic font-medium text-primary-container">{{ profile.headlineEmphasis }}</span>
             {{ profile.headlineSuffix }}
           </h1>
 
@@ -56,12 +70,12 @@ defineProps({
               fill="none"
               aria-hidden="true"
             >
-              <circle cx="185" cy="215" r="165" stroke="#E5D6CE" stroke-width="1" stroke-dasharray="4 6" />
+              <circle cx="185" cy="215" r="165" stroke="rgba(251,248,243,0.35)" stroke-width="1" stroke-dasharray="4 6" />
               <circle cx="48" cy="128" r="4" fill="#E9C679" />
               <circle cx="318" cy="300" r="3.5" fill="#E8B4B8" />
             </svg>
 
-            <div class="relative aspect-[3/4] w-full rounded-t-full rounded-b-lg overflow-hidden bg-surface-container-low">
+            <div class="relative aspect-[3/4] w-full rounded-t-full rounded-b-lg overflow-hidden bg-surface-container-low/20 ring-1 ring-surface/20">
               <img
                 :src="profile.portraitUrl"
                 :alt="profile.portraitAlt"
@@ -71,14 +85,14 @@ defineProps({
             </div>
           </div>
 
-          <p class="font-body text-body-md md:text-body-lg text-on-surface-variant max-w-prose text-pretty">
+          <p class="font-body text-body-md md:text-body-lg text-surface/85 max-w-prose text-pretty">
             {{ profile.bio }}
           </p>
 
           <div class="w-full sm:w-auto pt-gutter-xs md:pt-gutter-sm flex flex-wrap items-center gap-gutter-lg">
             <a
               href="#works"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm rounded-full bg-secondary-container text-on-secondary-container px-gutter-xl py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-secondary hover:text-on-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm rounded-full bg-secondary-container text-on-secondary-container px-gutter-xl py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-secondary hover:text-on-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
             >
               <span>Explore Selected Works</span>
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
@@ -86,7 +100,7 @@ defineProps({
 
             <a
               href="#education"
-              class="hidden sm:inline-flex font-label text-label-lg text-on-surface-variant hover:text-primary-deep transition-colors duration-state-change ease-state-change items-center gap-gutter-xs"
+              class="hidden sm:inline-flex font-label text-label-lg text-surface/85 hover:text-secondary transition-colors duration-state-change ease-state-change items-center gap-gutter-xs"
             >
               <span>Academic Background</span>
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">east</span>
@@ -103,12 +117,12 @@ defineProps({
               fill="none"
               aria-hidden="true"
             >
-              <circle cx="230" cy="240" r="195" stroke="#E5D6CE" stroke-width="1" stroke-dasharray="5 7" />
+              <circle cx="230" cy="240" r="195" stroke="rgba(251,248,243,0.35)" stroke-width="1" stroke-dasharray="5 7" />
               <circle cx="62" cy="140" r="5" fill="#E9C679" />
               <circle cx="388" cy="340" r="4" fill="#E8B4B8" />
             </svg>
 
-            <div class="relative aspect-[3/4] w-full rounded-t-full rounded-b-xl overflow-hidden bg-surface-container-low">
+            <div class="relative aspect-[3/4] w-full rounded-t-full rounded-b-xl overflow-hidden bg-surface-container-low/20 ring-1 ring-surface/20">
               <img
                 :src="profile.portraitUrl"
                 :alt="profile.portraitAlt"
@@ -118,10 +132,10 @@ defineProps({
             </div>
 
             <div class="mt-gutter-md flex items-center justify-between px-gutter-xs">
-              <span class="font-label text-label-md text-on-surface-variant">
+              <span class="font-label text-label-md text-surface/80">
                 {{ profile.location }}
               </span>
-              <span class="font-label text-label-md text-accent-gold tabular-nums">
+              <span class="font-label text-label-md text-secondary tabular-nums">
                 {{ profile.cohort }}
               </span>
             </div>
