@@ -1,0 +1,104 @@
+<script setup>
+import { ref, onMounted } from 'vue';
+import NavHeader from './components/NavHeader.vue';
+import HeroSection from './components/HeroSection.vue';
+import EducationSection from './components/EducationSection.vue';
+import SkillsSection from './components/SkillsSection.vue';
+import WorksSection from './components/WorksSection.vue';
+import AwardsSection from './components/AwardsSection.vue';
+import FooterSection from './components/FooterSection.vue';
+import ProjectModal from './components/ProjectModal.vue';
+import ContactModal from './components/ContactModal.vue';
+
+const portfolio = ref(null);
+const loading = ref(true);
+const loadError = ref('');
+const selectedProject = ref(null);
+const contactOpen = ref(false);
+
+async function fetchPortfolio() {
+  loading.value = true;
+  loadError.value = '';
+  try {
+    const response = await fetch('/api/portfolio');
+    if (!response.ok) {
+      throw new Error(`API responded with status ${response.status}`);
+    }
+    portfolio.value = await response.json();
+  } catch (error) {
+    console.error('Failed to load portfolio:', error);
+    loadError.value = 'Unable to load portfolio data from the Node.js API.';
+  } finally {
+    loading.value = false;
+  }
+}
+
+function handleSelectAward(award) {
+  if (!portfolio.value) return;
+  const matched = portfolio.value.works.projects.find((p) => p.id === award.projectId);
+  if (matched) {
+    selectedProject.value = matched;
+  } else {
+    document.getElementById('works')?.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+onMounted(fetchPortfolio);
+</script>
+
+<template>
+  <div class="min-h-screen flex flex-col overflow-x-hidden bg-surface text-on-surface">
+    <!-- Loading state -->
+    <div
+      v-if="loading"
+      class="flex-1 flex flex-col items-center justify-center gap-gutter-md px-gutter-lg py-section"
+      aria-live="polite"
+    >
+      <span class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center font-headline text-label-md text-primary-deep animate-pulse">
+        PK
+      </span>
+      <p class="font-label text-label-md uppercase text-on-surface-variant">
+        Loading Editorial Portfolio…
+      </p>
+    </div>
+
+    <!-- Error state -->
+    <div
+      v-else-if="loadError || !portfolio"
+      class="flex-1 flex flex-col items-center justify-center gap-gutter-md px-gutter-lg py-section text-center"
+      role="alert"
+    >
+      <p class="font-headline text-title-lg text-on-surface">Something went wrong</p>
+      <p class="font-body text-body-md text-on-surface-variant max-w-md">{{ loadError }}</p>
+      <button
+        type="button"
+        class="rounded-full bg-primary-container text-on-primary-container px-gutter-lg py-gutter-sm font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors"
+        @click="fetchPortfolio"
+      >
+        Retry
+      </button>
+    </div>
+
+    <!-- Main Portfolio Experience -->
+    <template v-else>
+      <NavHeader :profile="portfolio.profile" @open-contact="contactOpen = true" />
+
+      <main class="flex-1">
+        <HeroSection :profile="portfolio.profile" />
+        <EducationSection :education="portfolio.education" />
+        <SkillsSection :skills="portfolio.skills" />
+        <WorksSection :works="portfolio.works" @select-project="selectedProject = $event" />
+        <AwardsSection :awards="portfolio.awards" @select-award="handleSelectAward" />
+      </main>
+
+      <FooterSection :contact="portfolio.contact" @open-contact="contactOpen = true" />
+
+      <ProjectModal :project="selectedProject" @close="selectedProject = null" />
+      <ContactModal
+        :open="contactOpen"
+        :email="portfolio.contact.email"
+        @close="contactOpen = false"
+      />
+    </template>
+  </div>
+</template>
