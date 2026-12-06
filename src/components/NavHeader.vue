@@ -1,7 +1,7 @@
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue';
+import { ref, computed, onMounted, onUnmounted } from 'vue';
 
-defineProps({
+const props = defineProps({
   profile: {
     type: Object,
     required: true,
@@ -9,8 +9,10 @@ defineProps({
 });
 
 const emit = defineEmits(['open-contact']);
+const headerRef = ref(null);
 const mobileMenuOpen = ref(false);
 const isScrolled = ref(false);
+const isOverHero = ref(true);
 
 const navItems = [
   { href: '#about', label: 'About', mobileLabel: '01 / About' },
@@ -20,8 +22,31 @@ const navItems = [
   { href: '#awards', label: 'Awards', mobileLabel: '05 / Awards' },
 ];
 
-function handleScroll() {
-  isScrolled.value = window.scrollY > 40;
+// Adapt automatically whether Hero has a dark background image or a light canvas
+const useLightText = computed(() => Boolean(props.profile?.heroBgUrl) && isOverHero.value);
+
+const headerSurfaceClass = computed(() => {
+  if (!isScrolled.value) {
+    return 'bg-transparent';
+  }
+  if (useLightText.value) {
+    return 'bg-black/20 backdrop-blur-md';
+  }
+  return 'bg-surface/75 backdrop-blur-md';
+});
+
+function updateNavState() {
+  isScrolled.value = window.scrollY > 16;
+
+  const heroEl = document.getElementById('about');
+  if (!heroEl) {
+    isOverHero.value = false;
+    return;
+  }
+
+  const headerHeight = headerRef.value?.offsetHeight || 72;
+  const heroRect = heroEl.getBoundingClientRect();
+  isOverHero.value = heroRect.bottom > headerHeight * 0.75;
 }
 
 function closeMobileMenu() {
@@ -34,23 +59,22 @@ function handleContactClick() {
 }
 
 onMounted(() => {
-  handleScroll();
-  window.addEventListener('scroll', handleScroll, { passive: true });
+  updateNavState();
+  window.addEventListener('scroll', updateNavState, { passive: true });
+  window.addEventListener('resize', updateNavState, { passive: true });
 });
 
 onUnmounted(() => {
-  window.removeEventListener('scroll', handleScroll);
+  window.removeEventListener('scroll', updateNavState);
+  window.removeEventListener('resize', updateNavState);
 });
 </script>
 
 <template>
   <header
-    class="w-full fixed top-0 inset-x-0 z-40 transition-all duration-surface-enter ease-surface-enter"
-    :class="
-      isScrolled
-        ? 'bg-surface/75 backdrop-blur-md border-b border-outline-variant/60'
-        : 'bg-gradient-to-b from-black/35 to-transparent border-b border-transparent'
-    "
+    ref="headerRef"
+    class="w-full fixed top-0 inset-x-0 z-40 border-0 transition-all duration-surface-enter ease-surface-enter"
+    :class="headerSurfaceClass"
   >
     <div
       class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex items-center justify-between gap-gutter-md md:gap-gutter-lg transition-all duration-surface-enter ease-surface-enter"
@@ -64,9 +88,9 @@ onUnmounted(() => {
         <span
           class="w-9 h-9 md:w-10 md:h-10 rounded-full border flex items-center justify-center font-headline text-label-md md:text-label-lg transition-colors duration-state-change ease-state-change"
           :class="
-            isScrolled
-              ? 'border-outline-variant text-on-surface group-hover:border-primary'
-              : 'border-surface/40 bg-black/15 backdrop-blur-sm text-surface group-hover:border-secondary'
+            useLightText
+              ? 'border-surface/40 bg-black/10 text-surface group-hover:border-secondary'
+              : 'border-outline-variant text-on-surface group-hover:border-primary'
           "
         >
           {{ profile.initials }}
@@ -74,13 +98,13 @@ onUnmounted(() => {
         <div class="flex flex-col">
           <span
             class="font-title text-label-lg md:text-title-md leading-tight transition-colors duration-state-change"
-            :class="isScrolled ? 'text-on-surface' : 'text-surface'"
+            :class="useLightText ? 'text-surface' : 'text-on-surface'"
           >
             {{ profile.name }}
           </span>
           <span
             class="font-label text-label-md transition-colors duration-state-change"
-            :class="isScrolled ? 'text-on-surface-variant' : 'text-surface/75'"
+            :class="useLightText ? 'text-surface/75' : 'text-on-surface-variant'"
           >
             {{ profile.affiliation }}
           </span>
@@ -95,9 +119,9 @@ onUnmounted(() => {
           :href="item.href"
           class="font-label text-label-lg transition-colors duration-state-change ease-state-change"
           :class="
-            isScrolled
-              ? 'text-on-surface-variant hover:text-primary-deep'
-              : 'text-surface/85 hover:text-secondary'
+            useLightText
+              ? 'text-surface/85 hover:text-secondary'
+              : 'text-on-surface-variant hover:text-primary-deep'
           "
         >
           {{ item.label }}
@@ -119,9 +143,9 @@ onUnmounted(() => {
         aria-controls="mobile-nav"
         class="md:hidden w-11 h-11 rounded-full flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change"
         :class="
-          isScrolled
-            ? 'text-on-surface hover:bg-surface-container-low'
-            : 'text-surface hover:bg-surface/10'
+          useLightText
+            ? 'text-surface hover:bg-surface/10'
+            : 'text-on-surface hover:bg-surface-container-low'
         "
         @click="mobileMenuOpen = !mobileMenuOpen"
       >
@@ -145,11 +169,11 @@ onUnmounted(() => {
       v-show="mobileMenuOpen"
       id="mobile-nav"
       aria-label="Mobile navigation"
-      class="md:hidden px-gutter-lg pb-gutter-xl pt-gutter-sm backdrop-blur-md border-b flex flex-col gap-gutter-sm transition-colors duration-state-change"
+      class="md:hidden px-gutter-lg pb-gutter-xl pt-gutter-sm backdrop-blur-md flex flex-col gap-gutter-sm transition-colors duration-state-change"
       :class="
-        isScrolled
-          ? 'bg-surface/95 border-outline-variant text-on-surface'
-          : 'bg-on-surface/90 border-surface/15 text-surface'
+        useLightText
+          ? 'bg-on-surface/85 text-surface'
+          : 'bg-surface/90 text-on-surface'
       "
     >
       <a
@@ -158,9 +182,9 @@ onUnmounted(() => {
         :href="item.href"
         class="py-gutter-sm font-label text-label-lg transition-colors duration-state-change"
         :class="
-          isScrolled
-            ? 'text-on-surface hover:text-primary-deep'
-            : 'text-surface/90 hover:text-secondary'
+          useLightText
+            ? 'text-surface/90 hover:text-secondary'
+            : 'text-on-surface hover:text-primary-deep'
         "
         @click="closeMobileMenu"
       >

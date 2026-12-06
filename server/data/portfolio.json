@@ -2,20 +2,20 @@
   "profile": {
     "initials": "PO",
     "name": "Pimpitcha Onpian",
-    "affiliation": "CITU · Thammasat",
+    "affiliation": "MY WEB PORTFOLIO",
     "sectionLabel": "01 / ABOUT",
-    "roleTagline": "CREATIVE INNOVATOR · CITU THAMMASAT",
+    "roleTagline": "INTRODUCE MYSELF",
     "roleTaglineMobile": "CITU · THAMMASAT",
     "headlinePrefix": "Crafting",
     "headlineEmphasis": "meaningful",
     "headlineSuffix": "cultural & digital experiences.",
     "bio": "I’m Pimpitcha (Post), a BMCI innovator at the College of Innovation, Thammasat University. I bridge Thai cultural narratives with human-centered interface design, spatial storytelling, and thoughtful digital products.",
     "bioMobile": "I’m Pimpitcha (Post), a BMCI innovator at the College of Innovation, Thammasat University. I bridge Thai cultural narratives with human-centered interface design and thoughtful digital products.",
-    "portraitUrl": "https://lh3.googleusercontent.com/aida/ALJJyrBWX6tbTLa_N304DfJgpx6XJ0gANPWyiM-3o1nA9EB3PmCGZGX4ywowmnFNhzbhjhz0jDYZZtQEnp08bsu1_bvKCuOuyDEEYQYHtl-AjXufIQEmnQ8aOgkVBc7uBg7ZNVBNS6_5y3FJ9YV1FBD4J3BtbsYMd9Lez3m6oixxfCv_lkNEjWSfF-Lf4ZyhyH5Yqwxe1P_Q07F14xC7E2NF0kxhuxQ5eCb0kCVbeg833YLQD3d77un1QA",
+    "portraitUrl": "images/postprofile.png",
     "portraitAlt": "Portrait of Pimpitcha Onpian, BMCI Creative Innovator at Thammasat University",
-    "heroBgUrl": "/images/hero-bg.jpg",
-    "location": "BANGKOK · THA PRACHAN",
-    "cohort": "BMCI ’26"
+    "heroBgUrl": "/images/hero-bg1.png",
+    "location": "BANGKOK ·THAMMASAT UNIVERSITY",
+    "cohort": "BMCI"
   },
   "education": {
     "sectionLabel": "02 / EDUCATION",
@@ -24,20 +24,20 @@
     "entries": [
       {
         "id": "citu",
-        "period": "2022 — Present",
+        "period": "2024 — Present",
         "badgeTone": "primary",
-        "level": "UNDERGRADUATE · HONORS TRACK",
+        "level": "UNDERGRADUATE",
         "institution": "College of Innovation, Thammasat University (CITU)",
         "degree": "B.A. in Management of Cultural Heritage and Creative Industries (BMCI)",
         "description": "Focusing on Creative Experience Design, Digital Curation, and Cultural Entrepreneurship. Active member of the CITU Design Collective and Tha Prachan Heritage Lab.",
         "isCurrent": true
       },
       {
-        "id": "triamudom",
-        "period": "2019 — 2022",
+        "id": "Satit",
+        "period": "2018 — 2023",
         "badgeTone": "secondary",
-        "level": "HIGH SCHOOL DIPLOMA",
-        "institution": "Triam Udom Suksa School",
+        "level": "GRADUATED",
+        "institution": "Wat Pra Sri Mahathat Secondary Demonstration School",
         "degree": "Arts–Mathematics & Visual Communication Track",
         "description": "Led the school’s annual exhibition editorial team and curated student digital media showcases.",
         "isCurrent": false
@@ -107,7 +107,7 @@
         "overview": "Designed a bilingual mobile wayfinding system that weaves archival photography, audio essays, and gentle spatial prompts across historic Tha Prachan landmarks—helping visitors and freshmen discover Thammasat’s architectural heritage at an unhurried pace.",
         "role": "Lead UX/UI Designer & Cultural Researcher",
         "tools": ["Figma", "Vue.js", "Spatial Prototyping"],
-        "imageUrl": "https://lh3.googleusercontent.com/aida/ALJJyrBJpu5dKgLZJGFCuCpl5nNmylM9do-fI1QCT9q03wzNPo3IxQxbgYORGrZzFCJdHGz08OXoPtX9vENetT7KE7qNC-SSDvbFK8YthwQlYb6ECPtuy3rpX2ltq3P9RXOQegZEGV-iUTUmAKC-zLDUWhC0d9jZqJGwSv1RxplMBarih35odZXOqtDhZuqRo1mGCjZOpv8dM9pXkWEg9Zcj5d2lYtVYHhaqENt0dlPkUfA0i6yTCyRD9dwemWF1HOMNJbfpF9WKqns",
+        "imageUrl": "https://i.pinimg.com/1200x/d5/fb/ab/d5fbabf9d38e551352f3479627f02e03.jpg",
         "imageAlt": "Thammasat Cultural Wayfinding mobile interface on travertine plinth"
       },
       {
@@ -122,7 +122,7 @@
         "overview": "Partnered with ceramic workshops in Chiang Mai and Lampang to craft tactile packaging paired with a scannable digital provenance monograph—celebrating kiln craft, natural glazes, and artisan lineage without intrusive technology.",
         "role": "Art Director & Visual Storyteller",
         "tools": ["Illustrator", "Figma", "WebAR"],
-        "imageUrl": "https://lh3.googleusercontent.com/aida/ALJJyrCi_6HMHD7gn15i7Q4nW3iT7uwUWPg3IGGleVe-s51OzNObiaQYw-QwqZ8O_3JWGiepIuY6BFOXXY1gYoDOWGAYf49XJxC8jMYgRLIXI-ySTwFgeOTaKYPrkDa4D6NaIWNZok4qnHgvCUqlPQuAlyA6y8HDJ6Ko1I5ZN3hJ8QwSFJPizysQWGeiljY3BiS14P3maAlRGEakfDbHDqNTLOyZVh4TgL4F7e2iHa5NT8Ah3stpog4PUazl1KVSeF8",
+        "imageUrl": "https://i.pinimg.com/1200x/d5/fb/ab/d5fbabf9d38e551352f3479627f02e03.jpg",
         "imageAlt": "Lanna Craft Digital Archive sustainable ceramic and paper packaging"
       },
       {
@@ -137,7 +137,7 @@
         "overview": "Collected field recordings from piers between Tha Chang and Phra Athit, translating ferry horns, water currents, and market rhythms into an interactive Web Audio canvas exhibited during Bangkok Design Week.",
         "role": "Creative Technologist & Sound Curator",
         "tools": ["Web Audio API", "HTML / Tailwind", "Motion Design"],
-        "imageUrl": "https://lh3.googleusercontent.com/aida/ALJJyrBJlDWN37d_K892XTmKxyCtrZHvrLXFzU5Z3aECth7vQI5y4HdiIAnRfcKf2R9HLvQ7S9g_Wik2j8BfAGZzYu2q9J3l0kbINKHSJaUkWMZltnmjNagxMFDCqd7eO-rG-0QphqC_HxLyIul3kH0yVYyi2ZBlbSVcQM4o_zlR8fdFocgkupZKWZWDBdnrXpUTzocC-o5mknTJakyF98CvZvrT1C7vZRspzIYNj7YRYUGah_0YANeUcCujkbgyzrdJjPrHAAT1",
+        "imageUrl": "https://i.pinimg.com/1200x/d5/fb/ab/d5fbabf9d38e551352f3479627f02e03.jpg",
         "imageAlt": "Chao Phraya Soundscape interactive exhibition interface on studio laptop"
       },
       {
@@ -152,7 +152,7 @@
         "overview": "Directed the print monograph, exhibition signage, and digital archive for the annual BMCI showcase—establishing a calm editorial grid and warm Thammasat-inspired pastel palette across 48 student projects.",
         "role": "Editorial Director & Brand Designer",
         "tools": ["Design Systems", "Editorial Layout", "Curatorial Strategy"],
-        "imageUrl": "https://lh3.googleusercontent.com/aida/ALJJyrA4CmFmlRQT1Xnn0qLEXCIfQgW0gVy--D9Qdz5EwX-X18QDx2Ko1MqUrQdOjoymIg6U3EAdxwI4ITyTK6ogaHgMSJqOtdHNyPgyEfF_8PIwSOjFWUemQ5atcwyf2NuXmbPprlEKoLRVqB7pJOzOVwOC7Zgp9-sxmMsizKejyFx5PV9MAai9MiGZqyauK54fd5FKbQ30SiwzZ-eTuDLVo8BklOST5Iv-woijXPrAnx50XziekPN-tg0nPGfjioHg9vLLig",
+        "imageUrl": "https://i.pinimg.com/1200x/d5/fb/ab/d5fbabf9d38e551352f3479627f02e03.jpg",
         "imageAlt": "CITU Creative Commons editorial monograph and brand identity stationery"
       }
     ]

@@ -21,8 +21,8 @@ defineProps({
         decoding="async"
         class="w-full h-full object-cover object-top"
       />
-      <!-- Soft dark editorial fade overlay (slightly deeper at top for navbar contrast) -->
-      <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/65" />
+      <!-- Soft dark editorial fade overlay -->
+      <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/40 to-black/60" />
       <div class="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/25" />
     </div>
 
