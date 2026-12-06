@@ -1,7 +1,7 @@
 {
   "profile": {
-    "initials": "PK",
-    "name": "Pimchanok K.",
+    "initials": "PO",
+    "name": "Pimpitcha Onpian",
     "affiliation": "CITU · Thammasat",
     "sectionLabel": "01 / ABOUT",
     "roleTagline": "CREATIVE INNOVATOR · CITU THAMMASAT",
@@ -9,10 +9,11 @@
     "headlinePrefix": "Crafting",
     "headlineEmphasis": "meaningful",
     "headlineSuffix": "cultural & digital experiences.",
-    "bio": "I’m Pimchanok (Pim), a BMCI innovator at the College of Innovation, Thammasat University. I bridge Thai cultural narratives with human-centered interface design, spatial storytelling, and thoughtful digital products.",
-    "bioMobile": "I’m Pimchanok (Pim), a BMCI innovator at the College of Innovation, Thammasat University. I bridge Thai cultural narratives with human-centered interface design and thoughtful digital products.",
+    "bio": "I’m Pimpitcha (Post), a BMCI innovator at the College of Innovation, Thammasat University. I bridge Thai cultural narratives with human-centered interface design, spatial storytelling, and thoughtful digital products.",
+    "bioMobile": "I’m Pimpitcha (Post), a BMCI innovator at the College of Innovation, Thammasat University. I bridge Thai cultural narratives with human-centered interface design and thoughtful digital products.",
     "portraitUrl": "https://lh3.googleusercontent.com/aida/ALJJyrBWX6tbTLa_N304DfJgpx6XJ0gANPWyiM-3o1nA9EB3PmCGZGX4ywowmnFNhzbhjhz0jDYZZtQEnp08bsu1_bvKCuOuyDEEYQYHtl-AjXufIQEmnQ8aOgkVBc7uBg7ZNVBNS6_5y3FJ9YV1FBD4J3BtbsYMd9Lez3m6oixxfCv_lkNEjWSfF-Lf4ZyhyH5Yqwxe1P_Q07F14xC7E2NF0kxhuxQ5eCb0kCVbeg833YLQD3d77un1QA",
-    "portraitAlt": "Portrait of Pimchanok K., BMCI Creative Innovator at Thammasat University",
+    "portraitAlt": "Portrait of Pimpitcha Onpian, BMCI Creative Innovator at Thammasat University",
+    "heroBgUrl": "/images/hero-bg.jpg",
     "location": "BANGKOK · THA PRACHAN",
     "cohort": "BMCI ’26"
   },

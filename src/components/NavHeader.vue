@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, onMounted, onUnmounted } from 'vue';
 
 defineProps({
   profile: {
@@ -10,6 +10,7 @@ defineProps({
 
 const emit = defineEmits(['open-contact']);
 const mobileMenuOpen = ref(false);
+const isScrolled = ref(false);
 
 const navItems = [
   { href: '#about', label: 'About', mobileLabel: '01 / About' },
@@ -19,6 +20,10 @@ const navItems = [
   { href: '#awards', label: 'Awards', mobileLabel: '05 / Awards' },
 ];
 
+function handleScroll() {
+  isScrolled.value = window.scrollY > 40;
+}
+
 function closeMobileMenu() {
   mobileMenuOpen.value = false;
 }
@@ -27,12 +32,29 @@ function handleContactClick() {
   closeMobileMenu();
   emit('open-contact');
 }
+
+onMounted(() => {
+  handleScroll();
+  window.addEventListener('scroll', handleScroll, { passive: true });
+});
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', handleScroll);
+});
 </script>
 
 <template>
-  <header class="w-full relative z-30">
+  <header
+    class="w-full fixed top-0 inset-x-0 z-40 transition-all duration-surface-enter ease-surface-enter"
+    :class="
+      isScrolled
+        ? 'bg-surface/75 backdrop-blur-md border-b border-outline-variant/60'
+        : 'bg-gradient-to-b from-black/35 to-transparent border-b border-transparent'
+    "
+  >
     <div
-      class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-gutter-lg md:py-gutter-xl flex items-center justify-between gap-gutter-md md:gap-gutter-lg"
+      class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex items-center justify-between gap-gutter-md md:gap-gutter-lg transition-all duration-surface-enter ease-surface-enter"
+      :class="isScrolled ? 'py-3.5 md:py-4' : 'py-gutter-lg md:py-gutter-xl'"
     >
       <!-- Brand / Identity -->
       <a
@@ -40,15 +62,26 @@ function handleContactClick() {
         class="flex items-center gap-gutter-sm md:gap-gutter-md group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
       >
         <span
-          class="w-9 h-9 md:w-10 md:h-10 rounded-full border border-outline-variant flex items-center justify-center font-headline text-label-md md:text-label-lg text-on-surface group-hover:border-primary transition-colors duration-state-change ease-state-change"
+          class="w-9 h-9 md:w-10 md:h-10 rounded-full border flex items-center justify-center font-headline text-label-md md:text-label-lg transition-colors duration-state-change ease-state-change"
+          :class="
+            isScrolled
+              ? 'border-outline-variant text-on-surface group-hover:border-primary'
+              : 'border-surface/40 bg-black/15 backdrop-blur-sm text-surface group-hover:border-secondary'
+          "
         >
           {{ profile.initials }}
         </span>
         <div class="flex flex-col">
-          <span class="font-title text-label-lg md:text-title-md text-on-surface leading-tight">
+          <span
+            class="font-title text-label-lg md:text-title-md leading-tight transition-colors duration-state-change"
+            :class="isScrolled ? 'text-on-surface' : 'text-surface'"
+          >
             {{ profile.name }}
           </span>
-          <span class="font-label text-label-md text-on-surface-variant">
+          <span
+            class="font-label text-label-md transition-colors duration-state-change"
+            :class="isScrolled ? 'text-on-surface-variant' : 'text-surface/75'"
+          >
             {{ profile.affiliation }}
           </span>
         </div>
@@ -60,7 +93,12 @@ function handleContactClick() {
           v-for="item in navItems"
           :key="item.href"
           :href="item.href"
-          class="font-label text-label-lg text-on-surface-variant hover:text-primary-deep transition-colors duration-state-change ease-state-change"
+          class="font-label text-label-lg transition-colors duration-state-change ease-state-change"
+          :class="
+            isScrolled
+              ? 'text-on-surface-variant hover:text-primary-deep'
+              : 'text-surface/85 hover:text-secondary'
+          "
         >
           {{ item.label }}
         </a>
@@ -79,7 +117,12 @@ function handleContactClick() {
         aria-label="Toggle navigation menu"
         :aria-expanded="String(mobileMenuOpen)"
         aria-controls="mobile-nav"
-        class="md:hidden w-11 h-11 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change"
+        class="md:hidden w-11 h-11 rounded-full flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change"
+        :class="
+          isScrolled
+            ? 'text-on-surface hover:bg-surface-container-low'
+            : 'text-surface hover:bg-surface/10'
+        "
         @click="mobileMenuOpen = !mobileMenuOpen"
       >
         <svg
@@ -102,13 +145,23 @@ function handleContactClick() {
       v-show="mobileMenuOpen"
       id="mobile-nav"
       aria-label="Mobile navigation"
-      class="md:hidden px-gutter-lg pb-gutter-xl pt-gutter-sm bg-surface border-b border-outline-variant flex flex-col gap-gutter-sm"
+      class="md:hidden px-gutter-lg pb-gutter-xl pt-gutter-sm backdrop-blur-md border-b flex flex-col gap-gutter-sm transition-colors duration-state-change"
+      :class="
+        isScrolled
+          ? 'bg-surface/95 border-outline-variant text-on-surface'
+          : 'bg-on-surface/90 border-surface/15 text-surface'
+      "
     >
       <a
         v-for="item in navItems"
         :key="item.href"
         :href="item.href"
-        class="py-gutter-sm font-label text-label-lg text-on-surface hover:text-primary-deep transition-colors duration-state-change"
+        class="py-gutter-sm font-label text-label-lg transition-colors duration-state-change"
+        :class="
+          isScrolled
+            ? 'text-on-surface hover:text-primary-deep'
+            : 'text-surface/90 hover:text-secondary'
+        "
         @click="closeMobileMenu"
       >
         {{ item.mobileLabel }}
