@@ -10,7 +10,7 @@ const emit = defineEmits(['select-award']);
 </script>
 
 <template>
-  <section id="awards" class="bg-surface py-gutter-2xl md:py-section-lg">
+  <section id="awards" class="bg-surface-container-low py-gutter-2xl md:py-section-lg">
     <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin">
       <div
         class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg md:pb-gutter-xl border-b border-outline-variant"

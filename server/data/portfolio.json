@@ -155,8 +155,45 @@
       }
     ]
   },
+  "activities": {
+    "sectionLabel": "05 / ACTIVITIES",
+    "title": "Campus & Creative Activities",
+    "subtitle": "Extracurricular leadership, exhibition curation, and community initiatives across CITU and Bangkok.",
+    "items": [
+      {
+        "id": "citu-open-house-2025",
+        "title": "CITU Open House & BMCI Showcase",
+        "period": "Aug 2024 — Nov 2024",
+        "role": "Head of Exhibition & Spatial Design",
+        "badgeTone": "primary",
+        "takeaway": "Learned to coordinate cross-functional student teams under tight exhibition timelines, translating complex academic curricula into warm, approachable physical and digital touchpoints for over 1,200 visitors.",
+        "imageUrl": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=85",
+        "imageAlt": "CITU Open House exhibition hall and student creative showcase"
+      },
+      {
+        "id": "tha-prachan-heritage-walk",
+        "title": "Tha Prachan Cultural Heritage Walk",
+        "period": "Jan 2024 — Apr 2024",
+        "role": "Curatorial Coordinator & Visual Storyteller",
+        "badgeTone": "secondary",
+        "takeaway": "Deepened field-research and community interviewing skills by working directly with local artisans and historians around Phra Nakhon, turning oral histories into interactive route guides.",
+        "imageUrl": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=85",
+        "imageAlt": "Creative workshop and collaborative cultural storytelling session"
+      },
+      {
+        "id": "citu-design-collective",
+        "title": "CITU Design Collective Workshop Series",
+        "period": "Sep 2023 — Present",
+        "role": "Co-Founder & UI/UX Mentor",
+        "badgeTone": "primary",
+        "takeaway": "Strengthened design critique, facilitation, and mentoring skills by hosting bi-weekly Figma and editorial typography clinics for junior BMCI students.",
+        "imageUrl": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=85",
+        "imageAlt": "Student design collective collaborating in a sunlit studio workshop"
+      }
+    ]
+  },
   "awards": {
-    "sectionLabel": "05 / AWARDS",
+    "sectionLabel": "06 / AWARDS",
     "title": "Awards & Recognition",
     "subtitle": "Honors across university innovation challenges, cultural design, and digital craft.",
     "items": [

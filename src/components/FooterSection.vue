@@ -12,7 +12,7 @@ const emit = defineEmits(['open-contact']);
 <template>
   <footer
     id="contact"
-    class="relative bg-surface-container-low pt-gutter-2xl pb-gutter-xl md:pt-section md:pb-gutter-2xl overflow-hidden"
+    class="relative bg-surface border-t border-outline-variant pt-gutter-2xl pb-gutter-xl md:pt-section md:pb-gutter-2xl overflow-hidden"
   >
     <!-- Subtle orbital circle geometry -->
     <svg
