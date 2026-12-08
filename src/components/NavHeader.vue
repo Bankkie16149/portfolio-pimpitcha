@@ -15,12 +15,12 @@ const isScrolled = ref(false);
 const isOverHero = ref(true);
 
 const navItems = [
-  { href: '#about', index: '01', label: 'About' },
-  { href: '#education', index: '02', label: 'Education' },
-  { href: '#skills', index: '03', label: 'Skills' },
-  { href: '#works', index: '04', label: 'Selected Works' },
-  { href: '#activities', index: '05', label: 'Activities' },
-  { href: '#awards', index: '06', label: 'Awards' },
+  { href: '#about', label: 'About' },
+  { href: '#education', label: 'Education' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#works', label: 'Selected Works' },
+  { href: '#activities', label: 'Activities' },
+  { href: '#awards', label: 'Awards' },
 ];
 
 // Adapt automatically whether Hero has a dark background image or a light canvas
