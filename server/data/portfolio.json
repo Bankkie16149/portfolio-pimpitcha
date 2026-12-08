@@ -1,7 +1,7 @@
 {
   "profile": {
     "initials": "PO",
-    "name": "Pimpitcha Onpian",
+    "name": "Phimphitcha Onpian",
     "affiliation": "MY WEB PORTFOLIO",
     "sectionLabel": "01 / ABOUT",
     "roleTagline": "INTRODUCE MYSELF",
@@ -9,10 +9,10 @@
     "headlinePrefix": "Crafting",
     "headlineEmphasis": "meaningful",
     "headlineSuffix": "cultural & digital experiences.",
-    "bio": "I’m Pimpitcha (Post), a BMCI innovator at the College of Innovation, Thammasat University. I bridge Thai cultural narratives with human-centered interface design, spatial storytelling, and thoughtful digital products.",
-    "bioMobile": "I’m Pimpitcha (Post), a BMCI innovator at the College of Innovation, Thammasat University. I bridge Thai cultural narratives with human-centered interface design and thoughtful digital products.",
-    "portraitUrl": "images/postprofile.png",
-    "portraitAlt": "Portrait of Pimpitcha Onpian, BMCI Creative Innovator at Thammasat University",
+    "bio": "I’m Phimphitcha (Post), a BMCI innovator at the College of Innovation, Thammasat University. I bridge Thai cultural narratives with human-centered interface design, spatial storytelling, and thoughtful digital products.",
+    "bioMobile": "I’m Phimphitcha (Post), a BMCI innovator at the College of Innovation, Thammasat University. I bridge Thai cultural narratives with human-centered interface design and thoughtful digital products.",
+    "portraitUrl": "images/PHIMPHITCHA ONPIAN.png",
+    "portraitAlt": "Portrait of Phimphitcha Onpian, BMCI Creative Innovator at Thammasat University",
     "heroBgUrl": "/images/hero-bg1.png",
     "location": "BANGKOK ·THAMMASAT UNIVERSITY",
     "cohort": "BMCI"
@@ -29,7 +29,6 @@
         "level": "UNDERGRADUATE",
         "institution": "College of Innovation, Thammasat University (CITU)",
         "degree": "B.A. in Management of Cultural Heritage and Creative Industries (BMCI)",
-        "description": "Focusing on Creative Experience Design, Digital Curation, and Cultural Entrepreneurship. Active member of the CITU Design Collective and Tha Prachan Heritage Lab.",
         "isCurrent": true
       },
       {
@@ -38,8 +37,7 @@
         "badgeTone": "secondary",
         "level": "GRADUATED",
         "institution": "Wat Pra Sri Mahathat Secondary Demonstration School",
-        "degree": "Arts–Mathematics & Visual Communication Track",
-        "description": "Led the school’s annual exhibition editorial team and curated student digital media showcases.",
+        "degree": "Arts–Mathematics Program ",
         "isCurrent": false
       }
     ]
