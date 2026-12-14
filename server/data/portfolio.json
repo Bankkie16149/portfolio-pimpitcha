@@ -94,11 +94,11 @@
     "subtitle": "Selected academic, cultural, and product design explorations from 2023 to 2025.",
     "projects": [
       {
-        "id": "thammasat-wayfinding",
+        "id": "Event Operations & Venue Coordinator, ROOTS RETOLD: FROM CULTURE TO CONTENT Project",
         "index": "01",
-        "title": "Thammasat Cultural Wayfinding",
-        "category": "UX/UI",
-        "year": "2025",
+        "title": "Event Operations & Venue Coordinator, ROOTS RETOLD: FROM CULTURE TO CONTENT",
+        "category": "Dissucion & Exhibition",
+        "year": "2026",
         "aspect": "4/3",
         "column": "left",
         "summary": "Interactive spatial guide connecting Tha Prachan campus heritage sites and student studios.",
@@ -106,14 +106,14 @@
         "role": "Lead UX/UI Designer & Cultural Researcher",
         "tools": ["Figma", "Vue.js", "Spatial Prototyping"],
         "imageUrl": "https://i.pinimg.com/1200x/d5/fb/ab/d5fbabf9d38e551352f3479627f02e03.jpg",
-        "imageAlt": "Thammasat Cultural Wayfinding mobile interface on travertine plinth"
+        "imageAlt": "Event Operations & Venue Coordinator, ROOTS RETOLD: FROM CULTURE TO CONTENT interactive wayfinding mobile app"
       },
       {
-        "id": "lanna-craft-archive",
+        "id": "Mon Sabai of the Bang Kradi Community Project",
         "index": "02",
-        "title": "Lanna Craft Digital Archive",
-        "category": "Art Direction",
-        "year": "2024",
+        "title": "Mon Sabai of the Bang Kradi Community",
+        "category": "Product Design",
+        "year": "2026",
         "aspect": "3/4",
         "column": "right",
         "summary": "Sustainable storytelling and AR provenance experience for northern Thai ceramic artisans.",
@@ -121,14 +121,14 @@
         "role": "Art Director & Visual Storyteller",
         "tools": ["Illustrator", "Figma", "WebAR"],
         "imageUrl": "https://i.pinimg.com/1200x/d5/fb/ab/d5fbabf9d38e551352f3479627f02e03.jpg",
-        "imageAlt": "Lanna Craft Digital Archive sustainable ceramic and paper packaging"
+        "imageAlt": "Mon Sabai of the Bang Kradi Community sustainable ceramic and paper packaging"
       },
       {
-        "id": "chao-phraya-soundscape",
+        "id": "Navachaan: Cultural Heritage-Inspired Foldable Bag Development Project",
         "index": "03",
-        "title": "Chao Phraya Soundscape",
-        "category": "Interactive Web",
-        "year": "2024",
+        "title": "Navachaan: Cultural Heritage-Inspired Foldable Bag Development",
+        "category": "Product Design",
+        "year": "2025",
         "aspect": "3/4",
         "column": "left",
         "summary": "Generative audio-visual exhibition mapping riverfront ambient heritage in real time.",
@@ -136,22 +136,37 @@
         "role": "Creative Technologist & Sound Curator",
         "tools": ["Web Audio API", "HTML / Tailwind", "Motion Design"],
         "imageUrl": "https://i.pinimg.com/1200x/d5/fb/ab/d5fbabf9d38e551352f3479627f02e03.jpg",
-        "imageAlt": "Chao Phraya Soundscape interactive exhibition interface on studio laptop"
+        "imageAlt": "Navachaan: Cultural Heritage-Inspired Foldable Bag Development product design interface and interactive wayfinding mobile app"
       },
       {
-        "id": "citu-creative-commons",
+        "id": "Soulgoodichin: Cultural Heritage Management and Community Engagement Project",
         "index": "04",
-        "title": "CITU Creative Commons",
-        "category": "Editorial",
-        "year": "2023",
+        "title": "Soulgoodichin: Cultural Heritage Management and Community Engagement",
+        "category": "Exhibition & Editorial Design",
+        "year": "2025",
         "aspect": "4/3",
         "column": "right",
-        "summary": "Annual student innovation monograph and modular visual identity for BMCI showcase.",
+        "summary": "Mon Ladkrabang, a documentary about the ghost of Ee Joo, in collaboration with Srinakharinwirot University.",
         "overview": "Directed the print monograph, exhibition signage, and digital archive for the annual BMCI showcase—establishing a calm editorial grid and warm Thammasat-inspired pastel palette across 48 student projects.",
         "role": "Editorial Director & Brand Designer",
         "tools": ["Design Systems", "Editorial Layout", "Curatorial Strategy"],
         "imageUrl": "https://i.pinimg.com/1200x/d5/fb/ab/d5fbabf9d38e551352f3479627f02e03.jpg",
-        "imageAlt": "CITU Creative Commons editorial monograph and brand identity stationery"
+        "imageAlt": "Soulgoodichin: Cultural Heritage Management and Community Engagement editorial monograph and brand identity stationery"
+      },
+      {
+        "id": "Soulgoodichin: Cultural Heritage Management and Community Engagement Project",
+        "index": "05",
+        "title": "Soulgoodichin: Cultural Heritage Management and Community Engagement ",
+        "category": "Exhibition & Editorial Design",
+        "year": "2025",
+        "aspect": "4/3",
+        "column": "left",
+        "summary": "Mon Ladkrabang, a documentary about the ghost of Ee Joo, in collaboration with Srinakharinwirot University.",
+        "overview": "Directed the print monograph, exhibition signage, and digital archive for the annual BMCI showcase—establishing a calm editorial grid and warm Thammasat-inspired pastel palette across 48 student projects.",
+        "role": "Editorial Director & Brand Designer",
+        "tools": ["Design Systems", "Editorial Layout", "Curatorial Strategy"],
+        "imageUrl": "https://i.pinimg.com/1200x/d5/fb/ab/d5fbabf9d38e551352f3479627f02e03.jpg",
+        "imageAlt": "Soulgoodichin: Cultural Heritage Management and Community Engagement editorial monograph and brand identity stationery"
       }
     ]
   },
