@@ -5,6 +5,7 @@ import HeroSection from './components/HeroSection.vue';
 import EducationSection from './components/EducationSection.vue';
 import SkillsSection from './components/SkillsSection.vue';
 import WorksSection from './components/WorksSection.vue';
+import ActivitiesSection from './components/ActivitiesSection.vue';
 import AwardsSection from './components/AwardsSection.vue';
 import FooterSection from './components/FooterSection.vue';
 import ProjectModal from './components/ProjectModal.vue';
@@ -88,6 +89,7 @@ onMounted(fetchPortfolio);
         <EducationSection :education="portfolio.education" />
         <SkillsSection :skills="portfolio.skills" />
         <WorksSection :works="portfolio.works" @select-project="selectedProject = $event" />
+        <ActivitiesSection v-if="portfolio.activities" :activities="portfolio.activities" />
         <AwardsSection :awards="portfolio.awards" @select-award="handleSelectAward" />
       </main>
 

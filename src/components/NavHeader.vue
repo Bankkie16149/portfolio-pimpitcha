@@ -15,22 +15,29 @@ const isScrolled = ref(false);
 const isOverHero = ref(true);
 
 const navItems = [
-  { href: '#about', label: 'About', mobileLabel: '01 / About' },
-  { href: '#education', label: 'Education', mobileLabel: '02 / Education' },
-  { href: '#skills', label: 'Skills', mobileLabel: '03 / Skills' },
-  { href: '#works', label: 'Works', mobileLabel: '04 / Selected Works' },
-  { href: '#awards', label: 'Awards', mobileLabel: '05 / Awards' },
+  { href: '#about', label: 'About' },
+  { href: '#education', label: 'Education' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#works', label: 'Selected Works' },
+  { href: '#activities', label: 'Activities' },
+  { href: '#awards', label: 'Awards' },
 ];
 
 // Adapt automatically whether Hero has a dark background image or a light canvas
 const useLightText = computed(() => Boolean(props.profile?.heroBgUrl) && isOverHero.value);
 
 const headerSurfaceClass = computed(() => {
+  // When mobile menu is open, unify header & drawer into one cohesive glass surface
+  if (mobileMenuOpen.value) {
+    return useLightText.value
+      ? 'bg-neutral-950/80 backdrop-blur-xl'
+      : 'bg-surface/95 backdrop-blur-xl';
+  }
   if (!isScrolled.value) {
     return 'bg-transparent';
   }
   if (useLightText.value) {
-    return 'bg-black/20 backdrop-blur-md';
+    return 'bg-neutral-950/30 backdrop-blur-md';
   }
   return 'bg-surface/75 backdrop-blur-md';
 });
@@ -84,6 +91,7 @@ onUnmounted(() => {
       <a
         href="#about"
         class="flex items-center gap-gutter-sm md:gap-gutter-md group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+        @click="closeMobileMenu"
       >
         <span
           class="w-9 h-9 md:w-10 md:h-10 rounded-full border flex items-center justify-center font-headline text-label-md md:text-label-lg transition-colors duration-state-change ease-state-change"
@@ -124,7 +132,7 @@ onUnmounted(() => {
               : 'text-on-surface-variant hover:text-primary-deep'
           "
         >
-          {{ item.label }}
+          {{ item.label === 'Selected Works' ? 'Works' : item.label }}
         </a>
         <button
           type="button"
@@ -141,10 +149,10 @@ onUnmounted(() => {
         aria-label="Toggle navigation menu"
         :aria-expanded="String(mobileMenuOpen)"
         aria-controls="mobile-nav"
-        class="md:hidden w-11 h-11 rounded-full flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change"
+        class="md:hidden w-11 h-11 rounded-full flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change"
         :class="
           useLightText
-            ? 'text-surface hover:bg-surface/10'
+            ? 'text-surface hover:bg-white/10'
             : 'text-on-surface hover:bg-surface-container-low'
         "
         @click="mobileMenuOpen = !mobileMenuOpen"
@@ -164,41 +172,71 @@ onUnmounted(() => {
       </button>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
-    <nav
-      v-show="mobileMenuOpen"
-      id="mobile-nav"
-      aria-label="Mobile navigation"
-      class="md:hidden px-gutter-lg pb-gutter-xl pt-gutter-sm backdrop-blur-md flex flex-col gap-gutter-sm transition-colors duration-state-change"
-      :class="
-        useLightText
-          ? 'bg-on-surface/85 text-surface'
-          : 'bg-surface/90 text-on-surface'
-      "
+    <!-- Mobile Navigation Drawer (seamless single-surface expansion) -->
+    <Transition
+      enter-active-class="transition duration-200 ease-out"
+      enter-from-class="opacity-0 -translate-y-1"
+      enter-to-class="opacity-100 translate-y-0"
+      leave-active-class="transition duration-150 ease-in"
+      leave-from-class="opacity-100 translate-y-0"
+      leave-to-class="opacity-0 -translate-y-1"
     >
-      <a
-        v-for="item in navItems"
-        :key="item.href"
-        :href="item.href"
-        class="py-gutter-sm font-label text-label-lg transition-colors duration-state-change"
-        :class="
-          useLightText
-            ? 'text-surface/90 hover:text-secondary'
-            : 'text-on-surface hover:text-primary-deep'
-        "
-        @click="closeMobileMenu"
+      <nav
+        v-show="mobileMenuOpen"
+        id="mobile-nav"
+        aria-label="Mobile navigation"
+        class="md:hidden px-gutter-lg pb-gutter-xl pt-gutter-xs flex flex-col"
       >
-        {{ item.mobileLabel }}
-      </a>
-      <div class="pt-gutter-sm">
-        <button
-          type="button"
-          class="w-full inline-flex items-center justify-center rounded-full bg-primary-container text-on-primary-container px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary"
-          @click="handleContactClick"
+        <div
+          class="divide-y"
+          :class="useLightText ? 'divide-white/10 border-t border-white/10' : 'divide-outline-variant/60 border-t border-outline-variant/60'"
         >
-          Contact
-        </button>
-      </div>
-    </nav>
+          <a
+            v-for="item in navItems"
+            :key="item.href"
+            :href="item.href"
+            class="py-3.5 flex items-center justify-between font-label text-label-lg transition-colors duration-state-change"
+            :class="
+              useLightText
+                ? 'text-surface/90 hover:text-secondary'
+                : 'text-on-surface hover:text-primary-deep'
+            "
+            @click="closeMobileMenu"
+          >
+            <span class="flex items-center gap-gutter-md">
+              <span
+                class="text-label-md tabular-nums"
+                :class="useLightText ? 'text-secondary' : 'text-accent-gold'"
+              >
+                {{ item.index }}
+              </span>
+              <span>{{ item.label }}</span>
+            </span>
+            <span
+              class="material-symbols-outlined text-body-md opacity-50"
+              aria-hidden="true"
+            >
+              east
+            </span>
+          </a>
+        </div>
+
+        <div class="pt-gutter-md">
+          <button
+            type="button"
+            class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full px-gutter-lg py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change"
+            :class="
+              useLightText
+                ? 'bg-secondary-container text-on-secondary-container hover:bg-secondary'
+                : 'bg-on-surface text-surface hover:bg-primary-deep'
+            "
+            @click="handleContactClick"
+          >
+            <span>Contact</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+          </button>
+        </div>
+      </nav>
+    </Transition>
   </header>
 </template>

@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue';
+import { ref, computed } from 'vue';
 
 const props = defineProps({
   works: {
@@ -10,17 +10,63 @@ const props = defineProps({
 
 const emit = defineEmits(['select-project']);
 
-const leftColumnProjects = computed(() =>
-  props.works.projects.filter((project) => project.column === 'left')
+const INITIAL_VISIBLE_COUNT = 6;
+const selectedCategory = ref('All');
+const showAll = ref(false);
+
+const normalizedProjects = computed(() =>
+  (props.works.projects || []).map((project, idx) => ({
+    ...project,
+    displayIndex: project.index || String(idx + 1).padStart(2, '0'),
+    normalizedCategory: (project.category || 'Uncategorized').trim(),
+    renderKey: `${project.id || 'project'}-${idx}`,
+  }))
 );
-const rightColumnProjects = computed(() =>
-  props.works.projects.filter((project) => project.column === 'right')
+
+const categories = computed(() => {
+  const unique = new Set(
+    normalizedProjects.value.map((project) => project.normalizedCategory).filter(Boolean)
+  );
+  return ['All', ...unique];
+});
+
+const filteredProjects = computed(() => {
+  if (selectedCategory.value === 'All') {
+    return normalizedProjects.value;
+  }
+  return normalizedProjects.value.filter(
+    (project) => project.normalizedCategory === selectedCategory.value
+  );
+});
+
+const visibleProjects = computed(() => {
+  if (showAll.value || filteredProjects.value.length <= INITIAL_VISIBLE_COUNT) {
+    return filteredProjects.value;
+  }
+  return filteredProjects.value.slice(0, INITIAL_VISIBLE_COUNT);
+});
+
+const hasMoreProjects = computed(
+  () => filteredProjects.value.length > INITIAL_VISIBLE_COUNT
 );
+
+// Smart responsive grid: 2 columns when <= 4 items, 3 columns on large screens when 5+ items
+const gridColumnsClass = computed(() =>
+  visibleProjects.value.length >= 5
+    ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
+    : 'grid-cols-1 md:grid-cols-2'
+);
+
+function selectCategory(category) {
+  selectedCategory.value = category;
+  showAll.value = false;
+}
 </script>
 
 <template>
   <section id="works" class="bg-surface-container-low py-gutter-2xl md:py-section-lg">
     <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin">
+      <!-- Editorial Section Header -->
       <div
         class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg md:pb-gutter-xl border-b border-outline-variant"
       >
@@ -32,145 +78,123 @@ const rightColumnProjects = computed(() =>
             {{ works.title }}
           </h2>
         </div>
-        <p class="hidden md:block font-body text-body-md text-on-surface-variant max-w-md text-pretty">
+        <p class="font-body text-body-md text-on-surface-variant max-w-md text-pretty">
           {{ works.subtitle }}
         </p>
       </div>
 
-      <!-- Mobile Single-Column Chronological Stack -->
-      <div class="md:hidden pt-gutter-xl flex flex-col gap-gutter-2xl">
+      <!-- Dynamic Category Filter Bar (auto-generated from portfolio.json) -->
+      <div
+        v-if="categories.length > 2"
+        class="pt-gutter-lg md:pt-gutter-xl flex flex-wrap items-center justify-between gap-gutter-md"
+      >
+        <div
+          role="tablist"
+          aria-label="Filter projects by category"
+          class="flex flex-wrap items-center gap-gutter-sm"
+        >
+          <button
+            v-for="category in categories"
+            :key="category"
+            type="button"
+            role="tab"
+            :aria-selected="String(selectedCategory === category)"
+            class="rounded-full px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            :class="
+              selectedCategory === category
+                ? 'bg-on-surface text-surface'
+                : 'bg-surface text-on-surface-variant hover:text-primary-deep hover:bg-secondary-container/60'
+            "
+            @click="selectCategory(category)"
+          >
+            {{ category }}
+          </button>
+        </div>
+
+        <span class="font-label text-label-md text-on-surface-variant tabular-nums">
+          {{ String(filteredProjects.length).padStart(2, '0') }}
+          {{ filteredProjects.length === 1 ? 'Project' : 'Projects' }}
+        </span>
+      </div>
+
+      <!-- Flexible, Future-Proof Responsive Project Grid -->
+      <div
+        class="pt-gutter-xl md:pt-gutter-2xl grid gap-x-gutter-xl gap-y-gutter-2xl md:gap-y-14 items-start"
+        :class="gridColumnsClass"
+      >
         <article
-          v-for="project in works.projects"
-          :key="project.id"
-          class="group flex flex-col gap-gutter-md"
+          v-for="project in visibleProjects"
+          :key="project.renderKey"
+          class="group flex flex-col h-full"
         >
           <button
             type="button"
-            class="text-left flex flex-col gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
+            class="text-left flex flex-col gap-gutter-md h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xl"
             @click="emit('select-project', project)"
           >
-            <div
-              class="w-full rounded-lg overflow-hidden bg-surface"
-              :class="project.aspect === '3/4' ? 'aspect-[3/4]' : 'aspect-[4/3]'"
-            >
+            <!-- Consistent 4:3 Editorial Media Frame -->
+            <div class="aspect-[4/3] w-full rounded-lg md:rounded-xl overflow-hidden bg-surface">
               <img
                 :src="project.imageUrl"
-                :alt="project.imageAlt"
+                :alt="project.imageAlt || project.title"
                 loading="lazy"
                 class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105"
               />
             </div>
-            <div class="flex flex-col gap-gutter-xs">
-              <div class="flex items-center justify-between gap-gutter-sm">
-                <span class="font-label text-label-md text-accent-gold tabular-nums">
-                  {{ project.index }}
+
+            <!-- Structured Metadata & Title (handles long titles cleanly) -->
+            <div class="flex flex-col flex-1 gap-gutter-sm pt-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant/60 pb-gutter-xs">
+                <span class="font-label text-label-md text-accent-gold tabular-nums shrink-0">
+                  {{ project.displayIndex }}
                 </span>
-                <span class="font-label text-label-md text-on-surface-variant tabular-nums">
-                  {{ project.category }} · {{ project.year }}
+                <span class="font-label text-label-sm uppercase text-on-surface-variant text-right truncate tabular-nums">
+                  {{ project.normalizedCategory }}<template v-if="project.year"> · {{ project.year }}</template>
                 </span>
               </div>
-              <h3 class="font-headline text-title-md text-on-surface group-hover:text-primary-deep transition-colors duration-state-change">
+
+              <h3
+                class="font-headline text-title-md md:text-title-lg text-on-surface group-hover:text-primary-deep transition-colors duration-state-change ease-state-change text-balance"
+              >
                 {{ project.title }}
               </h3>
-              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+
+              <p
+                v-if="project.summary"
+                class="font-body text-body-md text-on-surface-variant line-clamp-3 text-pretty"
+              >
                 {{ project.summary }}
               </p>
+
+              <!-- Subtle editorial action cue -->
+              <div class="mt-auto pt-gutter-xs inline-flex items-center gap-gutter-xs font-label text-label-md text-primary-deep/80 group-hover:text-primary-deep transition-colors duration-state-change">
+                <span>View Project</span>
+                <span
+                  class="material-symbols-outlined text-body-md transition-transform duration-state-change group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                >
+                  east
+                </span>
+              </div>
             </div>
           </button>
         </article>
       </div>
 
-      <!-- Desktop Airy Asymmetric 2-Column Magazine Grid -->
-      <div class="hidden md:grid pt-gutter-2xl grid-cols-2 gap-x-gutter-2xl gap-y-section items-start">
-        <!-- Left Column (01, 03) -->
-        <div class="flex flex-col gap-section">
-          <article
-            v-for="project in leftColumnProjects"
-            :key="project.id"
-            class="group flex flex-col gap-gutter-md"
-          >
-            <button
-              type="button"
-              class="text-left flex flex-col gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xl"
-              @click="emit('select-project', project)"
-            >
-              <div
-                class="w-full rounded-xl overflow-hidden bg-surface"
-                :class="project.aspect === '3/4' ? 'aspect-[3/4]' : 'aspect-[4/3]'"
-              >
-                <img
-                  :src="project.imageUrl"
-                  :alt="project.imageAlt"
-                  loading="lazy"
-                  class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105"
-                />
-              </div>
-              <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
-                <div class="flex items-center justify-between gap-gutter-md">
-                  <div class="flex items-baseline gap-gutter-md">
-                    <span class="font-label text-label-md text-accent-gold tabular-nums">
-                      {{ project.index }}
-                    </span>
-                    <h3 class="font-headline text-title-lg text-on-surface group-hover:text-primary-deep transition-colors duration-state-change ease-state-change">
-                      {{ project.title }}
-                    </h3>
-                  </div>
-                  <span class="font-label text-label-md text-on-surface-variant shrink-0 tabular-nums">
-                    {{ project.category }} · {{ project.year }}
-                  </span>
-                </div>
-                <p class="font-body text-body-md text-on-surface-variant pl-gutter-xl text-pretty">
-                  {{ project.summary }}
-                </p>
-              </div>
-            </button>
-          </article>
-        </div>
-
-        <!-- Right Column (02, 04 with asymmetric editorial offset) -->
-        <div class="flex flex-col gap-section mt-gutter-2xl">
-          <article
-            v-for="project in rightColumnProjects"
-            :key="project.id"
-            class="group flex flex-col gap-gutter-md"
-          >
-            <button
-              type="button"
-              class="text-left flex flex-col gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xl"
-              @click="emit('select-project', project)"
-            >
-              <div
-                class="w-full rounded-xl overflow-hidden bg-surface"
-                :class="project.aspect === '3/4' ? 'aspect-[3/4]' : 'aspect-[4/3]'"
-              >
-                <img
-                  :src="project.imageUrl"
-                  :alt="project.imageAlt"
-                  loading="lazy"
-                  class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105"
-                />
-              </div>
-              <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
-                <div class="flex items-center justify-between gap-gutter-md">
-                  <div class="flex items-baseline gap-gutter-md">
-                    <span class="font-label text-label-md text-accent-gold tabular-nums">
-                      {{ project.index }}
-                    </span>
-                    <h3 class="font-headline text-title-lg text-on-surface group-hover:text-primary-deep transition-colors duration-state-change ease-state-change">
-                      {{ project.title }}
-                    </h3>
-                  </div>
-                  <span class="font-label text-label-md text-on-surface-variant shrink-0 tabular-nums">
-                    {{ project.category }} · {{ project.year }}
-                  </span>
-                </div>
-                <p class="font-body text-body-md text-on-surface-variant pl-gutter-xl text-pretty">
-                  {{ project.summary }}
-                </p>
-              </div>
-            </button>
-          </article>
-        </div>
+      <!-- Expand / Collapse Toggle when portfolio grows beyond 6 projects -->
+      <div v-if="hasMoreProjects" class="pt-gutter-2xl flex justify-center">
+        <button
+          type="button"
+          class="inline-flex items-center gap-gutter-sm rounded-full bg-surface text-on-surface border border-outline-variant px-gutter-xl py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-primary hover:text-primary-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          @click="showAll = !showAll"
+        >
+          <span>
+            {{ showAll ? 'Show Fewer Projects' : `View All ${filteredProjects.length} Projects` }}
+          </span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">
+            {{ showAll ? 'expand_less' : 'expand_more' }}
+          </span>
+        </button>
       </div>
     </div>
   </section>
