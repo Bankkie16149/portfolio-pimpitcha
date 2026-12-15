@@ -8,7 +8,7 @@ defineProps({
   },
   eyebrow: {
     type: String,
-    default: 'CITU · THAMMASAT',
+    default: 'Phimphitcha O. Port',
   },
 });
 
