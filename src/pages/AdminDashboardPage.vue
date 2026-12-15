@@ -188,13 +188,16 @@ async function saveProject() {
   };
   try {
     if (editingProjectId.value) {
-      await apiRequest(`/api/admin/projects/${editingProjectId.value}`, { method: 'PUT', body: payload });
+      const updated = await apiRequest(`/api/admin/projects/${editingProjectId.value}`, { method: 'PUT', body: payload });
+      projects.value = projects.value
+        .map((item) => (item.id === updated.id ? updated : item))
+        .sort((a, b) => (a.sort_order - b.sort_order) || (a.id - b.id));
       showToast('Project updated.');
     } else {
-      await apiRequest('/api/admin/projects', { method: 'POST', body: payload });
+      const created = await apiRequest('/api/admin/projects', { method: 'POST', body: payload });
+      projects.value = [...projects.value, created].sort((a, b) => (a.sort_order - b.sort_order) || (a.id - b.id));
       showToast('Project created.');
     }
-    projects.value = await apiRequest('/api/admin/projects');
     resetProjectForm();
   } catch (err) {
     handleApiError(err);
@@ -250,13 +253,16 @@ async function saveActivity() {
   const payload = { ...activityForm, sort_order: Number(activityForm.sort_order) || 0 };
   try {
     if (editingActivityId.value) {
-      await apiRequest(`/api/admin/activities/${editingActivityId.value}`, { method: 'PUT', body: payload });
+      const updated = await apiRequest(`/api/admin/activities/${editingActivityId.value}`, { method: 'PUT', body: payload });
+      activities.value = activities.value
+        .map((item) => (item.id === updated.id ? updated : item))
+        .sort((a, b) => (a.sort_order - b.sort_order) || (a.id - b.id));
       showToast('Activity updated.');
     } else {
-      await apiRequest('/api/admin/activities', { method: 'POST', body: payload });
+      const created = await apiRequest('/api/admin/activities', { method: 'POST', body: payload });
+      activities.value = [...activities.value, created].sort((a, b) => (a.sort_order - b.sort_order) || (a.id - b.id));
       showToast('Activity created.');
     }
-    activities.value = await apiRequest('/api/admin/activities');
     resetActivityForm();
   } catch (err) {
     handleApiError(err);
@@ -312,13 +318,16 @@ async function saveEducation() {
   const payload = { ...educationForm, sort_order: Number(educationForm.sort_order) || 0 };
   try {
     if (editingEducationId.value) {
-      await apiRequest(`/api/admin/educations/${editingEducationId.value}`, { method: 'PUT', body: payload });
+      const updated = await apiRequest(`/api/admin/educations/${editingEducationId.value}`, { method: 'PUT', body: payload });
+      educations.value = educations.value
+        .map((item) => (item.id === updated.id ? updated : item))
+        .sort((a, b) => (a.sort_order - b.sort_order) || (a.id - b.id));
       showToast('Education updated.');
     } else {
-      await apiRequest('/api/admin/educations', { method: 'POST', body: payload });
+      const created = await apiRequest('/api/admin/educations', { method: 'POST', body: payload });
+      educations.value = [...educations.value, created].sort((a, b) => (a.sort_order - b.sort_order) || (a.id - b.id));
       showToast('Education created.');
     }
-    educations.value = await apiRequest('/api/admin/educations');
     resetEducationForm();
   } catch (err) {
     handleApiError(err);
@@ -376,13 +385,16 @@ async function saveSkill() {
   };
   try {
     if (editingSkillId.value) {
-      await apiRequest(`/api/admin/skills/${editingSkillId.value}`, { method: 'PUT', body: payload });
+      const updated = await apiRequest(`/api/admin/skills/${editingSkillId.value}`, { method: 'PUT', body: payload });
+      skills.value = skills.value
+        .map((item) => (item.id === updated.id ? updated : item))
+        .sort((a, b) => (a.sort_order - b.sort_order) || (a.id - b.id));
       showToast('Skill category updated.');
     } else {
-      await apiRequest('/api/admin/skills', { method: 'POST', body: payload });
+      const created = await apiRequest('/api/admin/skills', { method: 'POST', body: payload });
+      skills.value = [...skills.value, created].sort((a, b) => (a.sort_order - b.sort_order) || (a.id - b.id));
       showToast('Skill category created.');
     }
-    skills.value = await apiRequest('/api/admin/skills');
     resetSkillForm();
   } catch (err) {
     handleApiError(err);
@@ -438,13 +450,16 @@ async function saveAward() {
   };
   try {
     if (editingAwardId.value) {
-      await apiRequest(`/api/admin/awards/${editingAwardId.value}`, { method: 'PUT', body: payload });
+      const updated = await apiRequest(`/api/admin/awards/${editingAwardId.value}`, { method: 'PUT', body: payload });
+      awards.value = awards.value
+        .map((item) => (item.id === updated.id ? updated : item))
+        .sort((a, b) => (a.sort_order - b.sort_order) || (a.id - b.id));
       showToast('Award updated.');
     } else {
-      await apiRequest('/api/admin/awards', { method: 'POST', body: payload });
+      const created = await apiRequest('/api/admin/awards', { method: 'POST', body: payload });
+      awards.value = [...awards.value, created].sort((a, b) => (a.sort_order - b.sort_order) || (a.id - b.id));
       showToast('Award created.');
     }
-    awards.value = await apiRequest('/api/admin/awards');
     resetAwardForm();
   } catch (err) {
     handleApiError(err);
@@ -485,13 +500,16 @@ async function saveProfile() {
 
 // --- MESSAGES ---
 async function toggleMessageRead(msg) {
+  const previous = msg.is_read;
+  msg.is_read = !previous;
   try {
     const updated = await apiRequest(`/api/admin/messages/${msg.id}`, {
       method: 'PATCH',
-      body: { is_read: !msg.is_read },
+      body: { is_read: msg.is_read },
     });
     msg.is_read = updated.is_read;
   } catch (err) {
+    msg.is_read = previous;
     handleApiError(err);
   }
 }
