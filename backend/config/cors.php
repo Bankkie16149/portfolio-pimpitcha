@@ -12,7 +12,9 @@ return [
 
     'allowed_origins' => $frontendOrigins,
 
-    'allowed_origins_patterns' => [],
+    'allowed_origins_patterns' => [
+        '#^https://portfolio-pimpitcha.*\.vercel\.app$#',
+    ],
 
     'allowed_headers' => ['*'],
 

@@ -1,6 +1,6 @@
 const TOKEN_KEY = 'citu_portfolio_admin_token';
 
-export const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+export const API_BASE_URL = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
 
 export function apiUrl(path) {
   if (/^https?:\/\//i.test(path)) return path;
