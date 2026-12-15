@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\SkillCategory;
+use App\Support\PortfolioCache;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -23,6 +24,7 @@ class SkillController extends Controller
         $validated['mobile_chips'] = $validated['mobile_chips'] ?? ($validated['chips'] ?? []);
 
         $skill = SkillCategory::create($validated);
+        PortfolioCache::forget();
 
         return response()->json($skill, 201);
     }
@@ -35,6 +37,7 @@ class SkillController extends Controller
         }
 
         $skill->update($validated);
+        PortfolioCache::forget();
 
         return response()->json($skill->fresh());
     }
@@ -42,6 +45,7 @@ class SkillController extends Controller
     public function destroy(SkillCategory $skill): JsonResponse
     {
         $skill->delete();
+        PortfolioCache::forget();
 
         return response()->json(['success' => true]);
     }

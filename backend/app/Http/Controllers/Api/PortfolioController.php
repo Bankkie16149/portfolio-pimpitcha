@@ -9,124 +9,132 @@ use App\Models\Education;
 use App\Models\Profile;
 use App\Models\Project;
 use App\Models\SkillCategory;
+use App\Support\PortfolioCache;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Cache;
 
 class PortfolioController extends Controller
 {
     public function index(): JsonResponse
     {
-        $profile = Profile::first();
+        $payload = Cache::remember(PortfolioCache::KEY, now()->addMinutes(30), function () {
+            $profile = Profile::first();
 
-        $educations = Education::orderBy('sort_order')->orderBy('id')->get();
-        $skills = SkillCategory::orderBy('sort_order')->orderBy('id')->get();
-        $projects = Project::where('is_published', true)->orderBy('sort_order')->orderBy('id')->get();
-        $activities = Activity::orderBy('sort_order')->orderBy('id')->get();
-        $awards = Award::orderBy('sort_order')->orderBy('id')->get();
+            $educations = Education::orderBy('sort_order')->orderBy('id')->get();
+            $skills = SkillCategory::orderBy('sort_order')->orderBy('id')->get();
+            $projects = Project::where('is_published', true)->orderBy('sort_order')->orderBy('id')->get();
+            $activities = Activity::orderBy('sort_order')->orderBy('id')->get();
+            $awards = Award::orderBy('sort_order')->orderBy('id')->get();
 
-        return response()->json([
-            'profile' => [
-                'initials' => $profile?->initials ?? 'PO',
-                'name' => $profile?->name ?? 'Pimpitcha Onpian',
-                'affiliation' => $profile?->affiliation ?? 'CITU · Thammasat',
-                'sectionLabel' => $profile?->section_label ?? '01 / ABOUT',
-                'roleTagline' => $profile?->role_tagline ?? 'CREATIVE INNOVATOR · CITU THAMMASAT',
-                'roleTaglineMobile' => $profile?->role_tagline_mobile ?? 'CITU · THAMMASAT',
-                'headlinePrefix' => $profile?->headline_prefix ?? 'Crafting',
-                'headlineEmphasis' => $profile?->headline_emphasis ?? 'meaningful',
-                'headlineSuffix' => $profile?->headline_suffix ?? 'cultural & digital experiences.',
-                'bio' => $profile?->bio ?? '',
-                'bioMobile' => $profile?->bio_mobile ?? ($profile?->bio ?? ''),
-                'portraitUrl' => $profile?->portrait_url ?? '',
-                'portraitAlt' => $profile?->portrait_alt ?? '',
-                'heroBgUrl' => $profile?->hero_bg_url ?? '/images/hero-bg.jpg',
-                'location' => $profile?->location ?? 'BANGKOK · THA PRACHAN',
-                'cohort' => $profile?->cohort ?? 'BMCI ’26',
-            ],
-            'education' => [
-                'sectionLabel' => '02 / EDUCATION',
-                'title' => 'Academic Foundation',
-                'subtitle' => $profile?->education_subtitle ?? '',
-                'entries' => $educations->map(fn (Education $e) => [
-                    'id' => $e->id,
-                    'period' => $e->period,
-                    'badgeTone' => $e->badge_tone,
-                    'level' => $e->level,
-                    'institution' => $e->institution,
-                    'degree' => $e->degree,
-                    'description' => $e->description,
-                    'isCurrent' => $e->is_current,
-                ])->values(),
-            ],
-            'skills' => [
-                'sectionLabel' => '03 / SKILLS',
-                'title' => 'Capabilities & Craft',
-                'subtitle' => $profile?->skills_subtitle ?? '',
-                'categories' => $skills->map(fn (SkillCategory $s) => [
-                    'id' => $s->id,
-                    'title' => $s->title,
-                    'dotColor' => $s->dot_color,
-                    'items' => $s->items ?? [],
-                    'chips' => $s->chips ?? [],
-                    'mobileChips' => $s->mobile_chips ?? ($s->chips ?? []),
-                ])->values(),
-            ],
-            'works' => [
-                'sectionLabel' => '04 / SELECTED WORKS',
-                'title' => 'Curated Projects',
-                'subtitle' => $profile?->works_subtitle ?? '',
-                'projects' => $projects->values()->map(fn (Project $p, int $idx) => [
-                    'id' => $p->id,
-                    'slug' => $p->slug,
-                    'index' => $p->index_label ?: str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT),
-                    'title' => $p->title,
-                    'category' => $p->category,
-                    'year' => $p->year,
-                    'summary' => $p->summary,
-                    'overview' => $p->overview,
-                    'role' => $p->role,
-                    'tools' => $p->tools ?? [],
-                    'imageUrl' => $p->image_url,
-                    'imageAlt' => $p->image_alt ?: $p->title,
-                ])->values(),
-            ],
-            'activities' => [
-                'sectionLabel' => '05 / ACTIVITIES',
-                'title' => 'Campus & Creative Activities',
-                'subtitle' => $profile?->activities_subtitle ?? '',
-                'items' => $activities->map(fn (Activity $a) => [
-                    'id' => $a->id,
-                    'title' => $a->title,
-                    'period' => $a->period,
-                    'role' => $a->role,
-                    'badgeTone' => $a->badge_tone,
-                    'takeaway' => $a->takeaway,
-                    'imageUrl' => $a->image_url,
-                    'imageAlt' => $a->image_alt ?: $a->title,
-                ])->values(),
-            ],
-            'awards' => [
-                'sectionLabel' => '06 / AWARDS',
-                'title' => 'Awards & Recognition',
-                'subtitle' => $profile?->awards_subtitle ?? '',
-                'items' => $awards->map(fn (Award $aw) => [
-                    'id' => $aw->id,
-                    'year' => $aw->year,
-                    'title' => $aw->title,
-                    'organization' => $aw->organization,
-                    'projectId' => $aw->project_id,
-                ])->values(),
-            ],
-            'contact' => [
-                'eyebrow' => $profile?->contact_eyebrow ?? 'OPEN FOR COLLABORATION & INTERNSHIPS',
-                'eyebrowMobile' => $profile?->contact_eyebrow_mobile ?? 'OPEN FOR COLLABORATION',
-                'headlinePrefix' => $profile?->contact_headline_prefix ?? 'Let’s create something',
-                'headlineEmphasis' => $profile?->contact_headline_emphasis ?? 'meaningful',
-                'email' => $profile?->contact_email ?? 'hello@pimchanok.design',
-                'socials' => $profile?->socials ?? [],
-                'footerNote' => $profile?->footer_note ?? 'Portfolio · CITU Thammasat University',
-                'copyright' => $profile?->copyright ?? '© 2026 Pimpitcha Onpian',
-            ],
-        ]);
+            return [
+                'profile' => [
+                    'initials' => $profile?->initials ?? 'PO',
+                    'name' => $profile?->name ?? 'Pimpitcha Onpian',
+                    'affiliation' => $profile?->affiliation ?? 'CITU · Thammasat',
+                    'sectionLabel' => $profile?->section_label ?? '01 / ABOUT',
+                    'roleTagline' => $profile?->role_tagline ?? 'CREATIVE INNOVATOR · CITU THAMMASAT',
+                    'roleTaglineMobile' => $profile?->role_tagline_mobile ?? 'CITU · THAMMASAT',
+                    'headlinePrefix' => $profile?->headline_prefix ?? 'Crafting',
+                    'headlineEmphasis' => $profile?->headline_emphasis ?? 'meaningful',
+                    'headlineSuffix' => $profile?->headline_suffix ?? 'cultural & digital experiences.',
+                    'bio' => $profile?->bio ?? '',
+                    'bioMobile' => $profile?->bio_mobile ?? ($profile?->bio ?? ''),
+                    'portraitUrl' => $profile?->portrait_url ?? '',
+                    'portraitAlt' => $profile?->portrait_alt ?? '',
+                    'heroBgUrl' => $profile?->hero_bg_url ?? '/images/hero-bg.jpg',
+                    'location' => $profile?->location ?? 'BANGKOK · THA PRACHAN',
+                    'cohort' => $profile?->cohort ?? 'BMCI ’26',
+                ],
+                'education' => [
+                    'sectionLabel' => '02 / EDUCATION',
+                    'title' => 'Academic Foundation',
+                    'subtitle' => $profile?->education_subtitle ?? '',
+                    'entries' => $educations->map(fn (Education $e) => [
+                        'id' => $e->id,
+                        'period' => $e->period,
+                        'badgeTone' => $e->badge_tone,
+                        'level' => $e->level,
+                        'institution' => $e->institution,
+                        'degree' => $e->degree,
+                        'description' => $e->description,
+                        'isCurrent' => $e->is_current,
+                    ])->values(),
+                ],
+                'skills' => [
+                    'sectionLabel' => '03 / SKILLS',
+                    'title' => 'Capabilities & Craft',
+                    'subtitle' => $profile?->skills_subtitle ?? '',
+                    'categories' => $skills->map(fn (SkillCategory $s) => [
+                        'id' => $s->id,
+                        'title' => $s->title,
+                        'dotColor' => $s->dot_color,
+                        'items' => $s->items ?? [],
+                        'chips' => $s->chips ?? [],
+                        'mobileChips' => $s->mobile_chips ?? ($s->chips ?? []),
+                    ])->values(),
+                ],
+                'works' => [
+                    'sectionLabel' => '04 / SELECTED WORKS',
+                    'title' => 'Curated Projects',
+                    'subtitle' => $profile?->works_subtitle ?? '',
+                    'projects' => $projects->values()->map(fn (Project $p, int $idx) => [
+                        'id' => $p->id,
+                        'slug' => $p->slug,
+                        'index' => $p->index_label ?: str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT),
+                        'title' => $p->title,
+                        'category' => $p->category,
+                        'year' => $p->year,
+                        'summary' => $p->summary,
+                        'overview' => $p->overview,
+                        'role' => $p->role,
+                        'tools' => $p->tools ?? [],
+                        'imageUrl' => $p->image_url,
+                        'imageAlt' => $p->image_alt ?: $p->title,
+                    ])->values(),
+                ],
+                'activities' => [
+                    'sectionLabel' => '05 / ACTIVITIES',
+                    'title' => 'Campus & Creative Activities',
+                    'subtitle' => $profile?->activities_subtitle ?? '',
+                    'items' => $activities->map(fn (Activity $a) => [
+                        'id' => $a->id,
+                        'title' => $a->title,
+                        'period' => $a->period,
+                        'role' => $a->role,
+                        'badgeTone' => $a->badge_tone,
+                        'takeaway' => $a->takeaway,
+                        'imageUrl' => $a->image_url,
+                        'imageAlt' => $a->image_alt ?: $a->title,
+                    ])->values(),
+                ],
+                'awards' => [
+                    'sectionLabel' => '06 / AWARDS',
+                    'title' => 'Awards & Recognition',
+                    'subtitle' => $profile?->awards_subtitle ?? '',
+                    'items' => $awards->map(fn (Award $aw) => [
+                        'id' => $aw->id,
+                        'year' => $aw->year,
+                        'title' => $aw->title,
+                        'organization' => $aw->organization,
+                        'projectId' => $aw->project_id,
+                    ])->values(),
+                ],
+                'contact' => [
+                    'eyebrow' => $profile?->contact_eyebrow ?? 'OPEN FOR COLLABORATION & INTERNSHIPS',
+                    'eyebrowMobile' => $profile?->contact_eyebrow_mobile ?? 'OPEN FOR COLLABORATION',
+                    'headlinePrefix' => $profile?->contact_headline_prefix ?? 'Let’s create something',
+                    'headlineEmphasis' => $profile?->contact_headline_emphasis ?? 'meaningful',
+                    'email' => $profile?->contact_email ?? 'hello@pimchanok.design',
+                    'socials' => $profile?->socials ?? [],
+                    'footerNote' => $profile?->footer_note ?? 'Portfolio · CITU Thammasat University',
+                    'copyright' => $profile?->copyright ?? '© 2026 Pimpitcha Onpian',
+                ],
+            ];
+        });
+
+        return response()
+            ->json($payload)
+            ->header('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
     }
 
     public function showProject(string $idOrSlug): JsonResponse

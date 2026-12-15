@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Project;
+use App\Support\PortfolioCache;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -24,6 +25,7 @@ class ProjectController extends Controller
         $validated['sort_order'] = $validated['sort_order'] ?? ((Project::max('sort_order') ?? 0) + 1);
 
         $project = Project::create($validated);
+        PortfolioCache::forget();
 
         return response()->json($project, 201);
     }
@@ -37,6 +39,7 @@ class ProjectController extends Controller
         }
 
         $project->update($validated);
+        PortfolioCache::forget();
 
         return response()->json($project->fresh());
     }
@@ -44,6 +47,7 @@ class ProjectController extends Controller
     public function destroy(Project $project): JsonResponse
     {
         $project->delete();
+        PortfolioCache::forget();
 
         return response()->json(['success' => true]);
     }
