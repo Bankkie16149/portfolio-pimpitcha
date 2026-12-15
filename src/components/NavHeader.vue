@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { RouterLink } from 'vue-router';
 
 const props = defineProps({
   profile: {
@@ -134,13 +135,12 @@ onUnmounted(() => {
         >
           {{ item.label === 'Selected Works' ? 'Works' : item.label }}
         </a>
-        <button
-          type="button"
+        <RouterLink
+          to="/admin"
           class="inline-flex items-center justify-center rounded-full bg-primary-container text-on-primary-container px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          @click="emit('open-contact')"
         >
-          Contact
-        </button>
+          Admin
+        </RouterLink>
       </nav>
 
       <!-- Mobile Minimal 2-Line Menu Button -->
@@ -222,19 +222,14 @@ onUnmounted(() => {
         </div>
 
         <div class="pt-gutter-md">
-          <button
-            type="button"
-            class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full px-gutter-lg py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change"
-            :class="
-              useLightText
-                ? 'bg-secondary-container text-on-secondary-container hover:bg-secondary'
-                : 'bg-on-surface text-surface hover:bg-primary-deep'
-            "
-            @click="handleContactClick"
+          <RouterLink
+            to="/admin"
+            class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary px-gutter-lg py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change"
+            @click="closeMobileMenu"
           >
-            <span>Contact</span>
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
-          </button>
+            <span>Admin</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+          </RouterLink>
         </div>
       </nav>
     </Transition>
