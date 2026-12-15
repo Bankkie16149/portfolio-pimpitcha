@@ -71,3 +71,35 @@ dialog::backdrop {
   border: 0 !important;
   white-space: nowrap !important;
 }
+
+/* CITU Pastel Editorial Minimal Loader Animations */
+@keyframes loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loader-bar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.animate-loader-spin {
+  animation: loader-spin 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  transform-origin: center;
+}
+
+.animate-loader-bar {
+  animation: loader-bar 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-loader-spin,
+  .animate-loader-bar {
+    animation: none;
+  }
+}
