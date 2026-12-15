@@ -110,22 +110,14 @@ async function loadAll() {
   loading.value = true;
   errorMsg.value = '';
   try {
-    const [p, proj, act, edu, sk, aw, msg] = await Promise.all([
-      apiRequest('/api/admin/profile'),
-      apiRequest('/api/admin/projects'),
-      apiRequest('/api/admin/activities'),
-      apiRequest('/api/admin/educations'),
-      apiRequest('/api/admin/skills'),
-      apiRequest('/api/admin/awards'),
-      apiRequest('/api/admin/messages'),
-    ]);
-    profile.value = p;
-    projects.value = proj;
-    activities.value = act;
-    educations.value = edu;
-    skills.value = sk;
-    awards.value = aw;
-    messages.value = msg;
+    const data = await apiRequest('/api/admin/bootstrap');
+    profile.value = data.profile;
+    projects.value = data.projects || [];
+    activities.value = data.activities || [];
+    educations.value = data.educations || [];
+    skills.value = data.skills || [];
+    awards.value = data.awards || [];
+    messages.value = data.messages || [];
   } catch (err) {
     handleApiError(err);
   } finally {

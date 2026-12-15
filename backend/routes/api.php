@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\Admin\ActivityController;
 use App\Http\Controllers\Api\Admin\AwardController;
+use App\Http\Controllers\Api\Admin\BootstrapController;
 use App\Http\Controllers\Api\Admin\EducationController;
 use App\Http\Controllers\Api\Admin\MessageController;
 use App\Http\Controllers\Api\Admin\ProfileController;
@@ -35,6 +36,7 @@ Route::post('/admin/login', [AuthController::class, 'login'])->middleware('throt
 Route::middleware('auth:sanctum')->prefix('admin')->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
     Route::post('/logout', [AuthController::class, 'logout']);
+    Route::get('/bootstrap', [BootstrapController::class, 'index']);
 
     Route::post('/upload', [UploadController::class, 'store']);
 
