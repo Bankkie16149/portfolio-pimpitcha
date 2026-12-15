@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Cache;
 
 class PortfolioCache
 {
-    public const KEY = 'portfolio:public';
+    public const KEY = 'portfolio:public:v2';
 
     public static function forget(): void
     {

@@ -58,7 +58,7 @@ class PortfolioController extends Controller
                         'degree' => $e->degree,
                         'description' => $e->description,
                         'isCurrent' => $e->is_current,
-                    ])->values(),
+                    ])->values()->all(),
                 ],
                 'skills' => [
                     'sectionLabel' => '03 / SKILLS',
@@ -71,7 +71,7 @@ class PortfolioController extends Controller
                         'items' => $s->items ?? [],
                         'chips' => $s->chips ?? [],
                         'mobileChips' => $s->mobile_chips ?? ($s->chips ?? []),
-                    ])->values(),
+                    ])->values()->all(),
                 ],
                 'works' => [
                     'sectionLabel' => '04 / SELECTED WORKS',
@@ -90,7 +90,7 @@ class PortfolioController extends Controller
                         'tools' => $p->tools ?? [],
                         'imageUrl' => $p->image_url,
                         'imageAlt' => $p->image_alt ?: $p->title,
-                    ])->values(),
+                    ])->values()->all(),
                 ],
                 'activities' => [
                     'sectionLabel' => '05 / ACTIVITIES',
@@ -105,7 +105,7 @@ class PortfolioController extends Controller
                         'takeaway' => $a->takeaway,
                         'imageUrl' => $a->image_url,
                         'imageAlt' => $a->image_alt ?: $a->title,
-                    ])->values(),
+                    ])->values()->all(),
                 ],
                 'awards' => [
                     'sectionLabel' => '06 / AWARDS',
@@ -117,7 +117,7 @@ class PortfolioController extends Controller
                         'title' => $aw->title,
                         'organization' => $aw->organization,
                         'projectId' => $aw->project_id,
-                    ])->values(),
+                    ])->values()->all(),
                 ],
                 'contact' => [
                     'eyebrow' => $profile?->contact_eyebrow ?? 'OPEN FOR COLLABORATION & INTERNSHIPS',
