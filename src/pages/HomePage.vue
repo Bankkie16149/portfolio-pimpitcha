@@ -1,5 +1,6 @@
 <script setup>
 import { ref, onMounted } from 'vue';
+import { apiUrl } from '../services/api';
 import NavHeader from '../components/NavHeader.vue';
 import HeroSection from '../components/HeroSection.vue';
 import EducationSection from '../components/EducationSection.vue';
@@ -21,7 +22,9 @@ async function fetchPortfolio() {
   loading.value = true;
   loadError.value = '';
   try {
-    const response = await fetch('/api/portfolio');
+    const response = await fetch(apiUrl('/api/portfolio'), {
+      headers: { Accept: 'application/json' },
+    });
     if (!response.ok) {
       throw new Error(`API responded with status ${response.status}`);
     }

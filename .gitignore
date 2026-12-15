@@ -4,4 +4,5 @@ dist/
 *.log
 server/data/messages.json
 backend/.env
+backend/.env.render
 backend/vendor/

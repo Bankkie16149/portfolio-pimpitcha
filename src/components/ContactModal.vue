@@ -1,6 +1,7 @@
 <script setup>
 import { ref, reactive, watch, onMounted, onUnmounted } from 'vue';
 import { useFormValidation } from '../composables/useFormValidation';
+import { apiUrl } from '../services/api';
 
 const props = defineProps({
   open: {
@@ -70,9 +71,9 @@ async function handleSubmit() {
 
   submitting.value = true;
   try {
-    const response = await fetch('/api/contact', {
+    const response = await fetch(apiUrl('/api/contact'), {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
         name: form.name,
         email: form.email,
