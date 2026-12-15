@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Award;
+use App\Support\PortfolioCache;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -22,6 +23,7 @@ class AwardController extends Controller
         $validated['sort_order'] = $validated['sort_order'] ?? ((Award::max('sort_order') ?? 0) + 1);
 
         $award = Award::create($validated);
+        PortfolioCache::forget();
 
         return response()->json($award, 201);
     }
@@ -29,6 +31,7 @@ class AwardController extends Controller
     public function update(Request $request, Award $award): JsonResponse
     {
         $award->update($this->validatePayload($request));
+        PortfolioCache::forget();
 
         return response()->json($award->fresh());
     }
@@ -36,6 +39,7 @@ class AwardController extends Controller
     public function destroy(Award $award): JsonResponse
     {
         $award->delete();
+        PortfolioCache::forget();
 
         return response()->json(['success' => true]);
     }

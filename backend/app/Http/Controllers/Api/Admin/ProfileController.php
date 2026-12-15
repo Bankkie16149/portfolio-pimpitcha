@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Profile;
+use App\Support\PortfolioCache;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -51,6 +52,7 @@ class ProfileController extends Controller
 
         $profile = Profile::firstOrCreate([], ['name' => $validated['name']]);
         $profile->update($validated);
+        PortfolioCache::forget();
 
         return response()->json($profile->fresh());
     }
