@@ -41,7 +41,7 @@ class ProjectController extends Controller
         $project->update($validated);
         PortfolioCache::forget();
 
-        return response()->json($project->fresh());
+        return response()->json($project);
     }
 
     public function destroy(Project $project): JsonResponse

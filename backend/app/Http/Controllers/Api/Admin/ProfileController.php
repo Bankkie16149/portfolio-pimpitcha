@@ -54,6 +54,6 @@ class ProfileController extends Controller
         $profile->update($validated);
         PortfolioCache::forget();
 
-        return response()->json($profile->fresh());
+        return response()->json($profile);
     }
 }

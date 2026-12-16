@@ -33,7 +33,7 @@ class AwardController extends Controller
         $award->update($this->validatePayload($request));
         PortfolioCache::forget();
 
-        return response()->json($award->fresh());
+        return response()->json($award);
     }
 
     public function destroy(Award $award): JsonResponse
