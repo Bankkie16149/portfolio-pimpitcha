@@ -915,16 +915,27 @@ onMounted(loadAll);
                 <textarea v-model="profile.bio" rows="3" class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md" />
               </div>
               <div class="md:col-span-2">
-                <ImageUploader v-model="profile.portrait_url" folder="profile" label="Portrait Photo" />
+                <ImageUploader
+                  v-model="profile.portrait_url"
+                  folder="profile"
+                  label="Portrait Photo"
+                  @uploaded="saveProfile"
+                />
               </div>
               <div class="md:col-span-2">
-                <ImageUploader v-model="profile.hero_bg_url" folder="hero" label="Hero Background Image" />
+                <ImageUploader
+                  v-model="profile.hero_bg_url"
+                  folder="hero"
+                  label="Hero Background Image"
+                  @uploaded="saveProfile"
+                />
               </div>
               <div class="md:col-span-2 flex flex-col gap-gutter-xs">
                 <ImageUploader
                   v-model="profile.admin_login_bg_url"
                   folder="admin"
                   label="Admin Login Background Image (Optional)"
+                  @uploaded="saveProfile"
                 />
                 <p class="font-body text-xs text-on-surface-variant">
                   Leave blank to automatically use the Hero Background Image from the main portfolio.

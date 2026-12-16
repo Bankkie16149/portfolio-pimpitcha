@@ -17,7 +17,7 @@ const props = defineProps({
   },
 });
 
-const emit = defineEmits(['update:modelValue']);
+const emit = defineEmits(['update:modelValue', 'uploaded']);
 const uploading = ref(false);
 const uploadError = ref('');
 
@@ -36,6 +36,7 @@ async function handleFileChange(event) {
   try {
     const url = await uploadMediaFile(file, props.folder);
     emit('update:modelValue', url);
+    emit('uploaded', url);
   } catch (error) {
     uploadError.value = error.message || 'Upload failed.';
   } finally {
