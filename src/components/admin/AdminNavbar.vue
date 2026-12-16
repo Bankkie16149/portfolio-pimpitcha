@@ -57,7 +57,7 @@ function handleLogout() {
 <template>
   <!-- Top Sticky Admin Bar -->
   <header class="sticky top-0 z-30 bg-surface/90 backdrop-blur-xl border-b border-outline-variant/80">
-    <div class="max-w-7xl mx-auto px-gutter-lg py-3.5 flex items-center justify-between gap-gutter-md">
+    <div class="w-full px-gutter-lg lg:px-gutter-xl py-3.5 flex items-center justify-between gap-gutter-md">
       <!-- Left: Minimal Admin Studio Brand -->
       <div class="flex items-center gap-gutter-sm">
         <span
@@ -102,10 +102,9 @@ function handleLogout() {
 
         <RouterLink
           to="/"
-          class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-container-low px-gutter-md py-1.5 font-label text-label-md text-on-surface hover:bg-secondary-container transition-colors"
+          class="inline-flex items-center rounded-full bg-surface-container-low px-gutter-md py-1.5 font-label text-label-md text-on-surface hover:bg-secondary-container transition-colors"
         >
-          <span class="hidden sm:inline">View Site</span>
-          <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+          <span>View Site</span>
         </RouterLink>
 
         <button
@@ -163,9 +162,6 @@ function handleLogout() {
               <span class="material-symbols-outlined text-body-lg" aria-hidden="true">{{ tab.icon }}</span>
               <span>{{ tab.label }}</span>
             </span>
-            <span v-if="counts[tab.id] !== undefined" class="text-label-sm tabular-nums opacity-75">
-              {{ counts[tab.id] }}
-            </span>
           </button>
         </div>
 
@@ -189,10 +185,9 @@ function handleLogout() {
             </span>
             <span
               v-if="tab.id === 'messages' && unreadCount > 0"
-              class="rounded-full bg-primary text-on-primary-deep px-2 py-0.5 text-xs tabular-nums"
-            >
-              {{ unreadCount }}
-            </span>
+              class="w-2 h-2 rounded-full bg-primary"
+              aria-label="Unread messages"
+            />
           </button>
         </div>
 
@@ -209,9 +204,9 @@ function handleLogout() {
     </Transition>
   </header>
 
-  <!-- Layout Container: Desktop Sticky Sidebar + Main Content Slot -->
-  <div class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-    <aside class="hidden lg:block lg:col-span-3 sticky top-24">
+  <!-- Layout Container: Full-Width Desktop Sticky Sidebar + Main Content Slot -->
+  <div class="flex-1 w-full px-gutter-lg lg:px-gutter-xl py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+    <aside class="hidden lg:block lg:col-span-3 xl:col-span-2 sticky top-24">
       <nav aria-label="Admin sections" class="flex flex-col gap-gutter-lg">
         <!-- Group 1: Content -->
         <div class="flex flex-col gap-gutter-xs">
@@ -238,12 +233,6 @@ function handleLogout() {
             <span class="flex items-center gap-gutter-sm">
               <span class="material-symbols-outlined text-body-lg" aria-hidden="true">{{ tab.icon }}</span>
               <span>{{ tab.label }}</span>
-            </span>
-            <span
-              v-if="counts[tab.id] !== undefined"
-              class="text-label-sm tabular-nums opacity-75"
-            >
-              {{ counts[tab.id] }}
             </span>
           </button>
         </div>
@@ -276,17 +265,16 @@ function handleLogout() {
             </span>
             <span
               v-if="tab.id === 'messages' && unreadCount > 0"
-              class="rounded-full bg-primary text-on-primary-deep px-2 py-0.5 text-xs tabular-nums"
-            >
-              {{ unreadCount }}
-            </span>
+              class="w-2 h-2 rounded-full bg-primary"
+              aria-label="Unread messages"
+            />
           </button>
         </div>
       </nav>
     </aside>
 
     <!-- Main Workspace Slot -->
-    <main class="lg:col-span-9 flex flex-col gap-gutter-lg min-w-0">
+    <main class="lg:col-span-9 xl:col-span-10 flex flex-col gap-gutter-lg min-w-0">
       <slot />
     </main>
   </div>
