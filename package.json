@@ -4,8 +4,8 @@
   "description": "CITU Pastel Editorial Portfolio — Vue.js 3 + Node.js Express",
   "type": "module",
   "scripts": {
-    "dev": "concurrently -n API,WEB -c magenta,cyan \"php -d upload_max_filesize=12M -d post_max_size=16M -S 127.0.0.1:8000 -t backend/public backend/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php\" \"vite\"",
-    "dev:server": "php -d upload_max_filesize=12M -d post_max_size=16M -S 127.0.0.1:8000 -t backend/public backend/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php",
+    "dev": "concurrently -n API,WEB -c magenta,cyan \"cd backend/public && php -d upload_max_filesize=12M -d post_max_size=16M -S 127.0.0.1:8000 ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php\" \"vite\"",
+    "dev:server": "cd backend/public && php -d upload_max_filesize=12M -d post_max_size=16M -S 127.0.0.1:8000 ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php",
     "dev:client": "vite",
     "build": "vite build",
     "preview": "vite preview"
