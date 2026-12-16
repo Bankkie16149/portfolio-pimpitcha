@@ -135,7 +135,7 @@ class PortfolioController extends Controller
 
         return response()
             ->json($payload)
-            ->header('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+            ->header('Cache-Control', 'no-cache');
     }
 
     public function branding(): JsonResponse
@@ -151,7 +151,7 @@ class PortfolioController extends Controller
 
         return response()
             ->json($payload)
-            ->header('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+            ->header('Cache-Control', 'no-cache');
     }
 
     public function showProject(string $idOrSlug): JsonResponse

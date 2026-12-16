@@ -627,8 +627,9 @@ onMounted(loadAll);
                 <input v-model="projectForm.is_published" type="checkbox" class="rounded" />
                 <span>Published on live site</span>
               </label>
-              <button type="submit" :disabled="saving" class="rounded-full bg-on-surface text-surface px-gutter-xl py-2.5 font-label text-label-md hover:bg-primary-deep transition-colors disabled:opacity-60">
-                {{ saving ? 'Saving…' : editingProjectId ? 'Update Project' : 'Create Project' }}
+              <button type="submit" :disabled="saving" class="inline-flex items-center gap-gutter-xs rounded-full bg-on-surface text-surface px-gutter-xl py-2.5 font-label text-label-md hover:bg-primary-deep transition-colors disabled:opacity-60">
+                <span v-if="saving" class="w-3.5 h-3.5 rounded-full border-2 border-surface/30 border-t-surface animate-spin" aria-hidden="true" />
+                <span>{{ saving ? 'Saving…' : editingProjectId ? 'Update Project' : 'Create Project' }}</span>
               </button>
             </div>
           </form>
@@ -695,8 +696,9 @@ onMounted(loadAll);
               </div>
             </div>
             <div class="flex justify-end pt-gutter-sm">
-              <button type="submit" :disabled="saving" class="rounded-full bg-on-surface text-surface px-gutter-xl py-2.5 font-label text-label-md hover:bg-primary-deep transition-colors">
-                {{ saving ? 'Saving…' : editingActivityId ? 'Update Activity' : 'Create Activity' }}
+              <button type="submit" :disabled="saving" class="inline-flex items-center gap-gutter-xs rounded-full bg-on-surface text-surface px-gutter-xl py-2.5 font-label text-label-md hover:bg-primary-deep transition-colors disabled:opacity-60">
+                <span v-if="saving" class="w-3.5 h-3.5 rounded-full border-2 border-surface/30 border-t-surface animate-spin" aria-hidden="true" />
+                <span>{{ saving ? 'Saving…' : editingActivityId ? 'Update Activity' : 'Create Activity' }}</span>
               </button>
             </div>
           </form>
@@ -753,8 +755,9 @@ onMounted(loadAll);
                 <input v-model="educationForm.is_current" type="checkbox" class="rounded" />
                 <span>Current study</span>
               </label>
-              <button type="submit" :disabled="saving" class="rounded-full bg-on-surface text-surface px-gutter-xl py-2.5 font-label text-label-md hover:bg-primary-deep transition-colors">
-                {{ saving ? 'Saving…' : editingEducationId ? 'Update' : 'Create' }}
+              <button type="submit" :disabled="saving" class="inline-flex items-center gap-gutter-xs rounded-full bg-on-surface text-surface px-gutter-xl py-2.5 font-label text-label-md hover:bg-primary-deep transition-colors disabled:opacity-60">
+                <span v-if="saving" class="w-3.5 h-3.5 rounded-full border-2 border-surface/30 border-t-surface animate-spin" aria-hidden="true" />
+                <span>{{ saving ? 'Saving…' : editingEducationId ? 'Update' : 'Create' }}</span>
               </button>
             </div>
           </form>
@@ -803,8 +806,9 @@ onMounted(loadAll);
               </div>
             </div>
             <div class="flex justify-end">
-              <button type="submit" :disabled="saving" class="rounded-full bg-on-surface text-surface px-gutter-xl py-2.5 font-label text-label-md hover:bg-primary-deep transition-colors">
-                {{ saving ? 'Saving…' : editingSkillId ? 'Update Category' : 'Create Category' }}
+              <button type="submit" :disabled="saving" class="inline-flex items-center gap-gutter-xs rounded-full bg-on-surface text-surface px-gutter-xl py-2.5 font-label text-label-md hover:bg-primary-deep transition-colors disabled:opacity-60">
+                <span v-if="saving" class="w-3.5 h-3.5 rounded-full border-2 border-surface/30 border-t-surface animate-spin" aria-hidden="true" />
+                <span>{{ saving ? 'Saving…' : editingSkillId ? 'Update Category' : 'Create Category' }}</span>
               </button>
             </div>
           </form>
@@ -860,8 +864,9 @@ onMounted(loadAll);
               </div>
             </div>
             <div class="flex justify-end">
-              <button type="submit" :disabled="saving" class="rounded-full bg-on-surface text-surface px-gutter-xl py-2.5 font-label text-label-md hover:bg-primary-deep transition-colors">
-                {{ saving ? 'Saving…' : editingAwardId ? 'Update Award' : 'Create Award' }}
+              <button type="submit" :disabled="saving" class="inline-flex items-center gap-gutter-xs rounded-full bg-on-surface text-surface px-gutter-xl py-2.5 font-label text-label-md hover:bg-primary-deep transition-colors disabled:opacity-60">
+                <span v-if="saving" class="w-3.5 h-3.5 rounded-full border-2 border-surface/30 border-t-surface animate-spin" aria-hidden="true" />
+                <span>{{ saving ? 'Saving…' : editingAwardId ? 'Update Award' : 'Create Award' }}</span>
               </button>
             </div>
           </form>
@@ -915,16 +920,27 @@ onMounted(loadAll);
                 <textarea v-model="profile.bio" rows="3" class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md" />
               </div>
               <div class="md:col-span-2">
-                <ImageUploader v-model="profile.portrait_url" folder="profile" label="Portrait Photo" />
+                <ImageUploader
+                  v-model="profile.portrait_url"
+                  folder="profile"
+                  label="Portrait Photo"
+                  @uploaded="saveProfile"
+                />
               </div>
               <div class="md:col-span-2">
-                <ImageUploader v-model="profile.hero_bg_url" folder="hero" label="Hero Background Image" />
+                <ImageUploader
+                  v-model="profile.hero_bg_url"
+                  folder="hero"
+                  label="Hero Background Image"
+                  @uploaded="saveProfile"
+                />
               </div>
               <div class="md:col-span-2 flex flex-col gap-gutter-xs">
                 <ImageUploader
                   v-model="profile.admin_login_bg_url"
                   folder="admin"
                   label="Admin Login Background Image (Optional)"
+                  @uploaded="saveProfile"
                 />
                 <p class="font-body text-xs text-on-surface-variant">
                   Leave blank to automatically use the Hero Background Image from the main portfolio.
@@ -940,8 +956,9 @@ onMounted(loadAll);
               </div>
             </div>
             <div class="flex justify-end pt-gutter-sm">
-              <button type="submit" :disabled="saving" class="rounded-full bg-on-surface text-surface px-gutter-xl py-2.5 font-label text-label-md hover:bg-primary-deep transition-colors">
-                {{ saving ? 'Saving…' : 'Save Profile' }}
+              <button type="submit" :disabled="saving" class="inline-flex items-center gap-gutter-xs rounded-full bg-on-surface text-surface px-gutter-xl py-2.5 font-label text-label-md hover:bg-primary-deep transition-colors disabled:opacity-60">
+                <span v-if="saving" class="w-3.5 h-3.5 rounded-full border-2 border-surface/30 border-t-surface animate-spin" aria-hidden="true" />
+                <span>{{ saving ? 'Saving…' : 'Save Profile' }}</span>
               </button>
             </div>
           </form>
@@ -981,5 +998,18 @@ onMounted(loadAll);
         </section>
       </Transition>
     </AdminNavbar>
+
+    <!-- Floating Saving Status Pill (always visible while saving/editing) -->
+    <Transition name="page-fade">
+      <div
+        v-if="saving"
+        role="status"
+        aria-live="polite"
+        class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-gutter-sm rounded-full bg-on-surface text-surface px-gutter-lg py-2.5 shadow-lg font-label text-label-md"
+      >
+        <span class="w-4 h-4 rounded-full border-2 border-surface/30 border-t-secondary animate-spin" aria-hidden="true" />
+        <span>Saving changes…</span>
+      </div>
+    </Transition>
   </div>
 </template>
