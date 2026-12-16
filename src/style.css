@@ -29,7 +29,7 @@
   vertical-align: middle;
 }
 
-/* Native <dialog> modal scroll containment (Modern Web Guidance) */
+/* Native <dialog> modal scroll containment & discrete entry/exit transitions (Modern Web Guidance) */
 dialog:modal {
   overscroll-behavior: contain;
 }
@@ -39,6 +39,48 @@ dialog::backdrop {
   backdrop-filter: blur(4px);
   overflow: hidden;
   overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog:modal {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+    transition:
+      opacity 240ms cubic-bezier(0.2, 0, 0, 1),
+      transform 280ms cubic-bezier(0.2, 0, 0, 1),
+      display 240ms allow-discrete,
+      overlay 240ms allow-discrete;
+  }
+
+  dialog[open]:modal {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    dialog[open]:modal {
+      opacity: 0;
+      transform: translateY(12px) scale(0.97);
+    }
+  }
+
+  dialog::backdrop {
+    opacity: 0;
+    transition:
+      opacity 220ms ease-out,
+      display 220ms allow-discrete,
+      overlay 220ms allow-discrete;
+  }
+
+  dialog[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
 }
 
 /* Deferred form validation styling with :user-invalid (Modern Web Guidance) */
@@ -101,5 +143,104 @@ dialog::backdrop {
   .animate-loader-spin,
   .animate-loader-bar {
     animation: none;
+  }
+}
+
+/* Editorial Scroll Reveal & Hero Choreography (opt-in for no-preference reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-el {
+    opacity: 0;
+    will-change: opacity, transform;
+    transition:
+      opacity 580ms cubic-bezier(0.2, 0, 0, 1) var(--reveal-delay, 0ms),
+      transform 640ms cubic-bezier(0.2, 0, 0, 1) var(--reveal-delay, 0ms);
+  }
+
+  .reveal-up {
+    transform: translateY(20px);
+  }
+
+  .reveal-fade {
+    transform: none;
+  }
+
+  .reveal-scale {
+    transform: translateY(14px) scale(0.97);
+  }
+
+  .reveal-el.is-revealed {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+
+  /* Smooth Hero initial entrance */
+  @keyframes editorial-enter {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes editorial-portrait {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .hero-enter {
+    opacity: 0;
+    animation: editorial-enter 680ms cubic-bezier(0.2, 0, 0, 1) var(--enter-delay, 0ms) forwards;
+  }
+
+  .hero-enter-portrait {
+    opacity: 0;
+    animation: editorial-portrait 760ms cubic-bezier(0.2, 0, 0, 1) var(--enter-delay, 180ms) forwards;
+  }
+
+  /* Route & Tab transitions */
+  .page-fade-enter-active,
+  .page-fade-leave-active {
+    transition:
+      opacity 220ms cubic-bezier(0.2, 0, 0, 1),
+      transform 260ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .page-fade-enter-from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  .page-fade-leave-to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  /* Works filter grid transition */
+  .grid-item-move,
+  .grid-item-enter-active,
+  .grid-item-leave-active {
+    transition:
+      opacity 320ms cubic-bezier(0.2, 0, 0, 1),
+      transform 380ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .grid-item-enter-from,
+  .grid-item-leave-to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  .grid-item-leave-active {
+    position: absolute;
   }
 }

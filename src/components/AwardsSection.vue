@@ -13,6 +13,7 @@ const emit = defineEmits(['select-award']);
   <section id="awards" class="bg-surface-container-low py-gutter-2xl md:py-section-lg">
     <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin">
       <div
+        v-reveal
         class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg md:pb-gutter-xl border-b border-outline-variant"
       >
         <div class="flex flex-col gap-gutter-sm">
@@ -31,8 +32,9 @@ const emit = defineEmits(['select-award']);
       <!-- Sleek editorial row list separated only by 1px hairline dividers -->
       <div class="divide-y divide-outline-variant border-b border-outline-variant">
         <button
-          v-for="item in awards.items"
+          v-for="(item, idx) in awards.items"
           :key="item.id"
+          v-reveal="{ delay: idx * 60 }"
           type="button"
           class="w-full text-left group py-gutter-lg md:py-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-xs md:gap-gutter-md items-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
           :class="item.activityId || item.projectId ? 'cursor-pointer' : 'cursor-default'"

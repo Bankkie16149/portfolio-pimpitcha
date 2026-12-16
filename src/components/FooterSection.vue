@@ -27,6 +27,7 @@ const emit = defineEmits(['open-contact']);
 
     <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin relative z-10">
       <div
+        v-reveal
         class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-xl md:gap-gutter-2xl pb-gutter-xl md:pb-gutter-2xl border-b border-outline-variant"
       >
         <div class="flex flex-col gap-gutter-sm md:gap-gutter-md max-w-2xl">

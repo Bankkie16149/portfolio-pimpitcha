@@ -12,6 +12,7 @@ defineProps({
     <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin">
       <!-- Editorial Section Header -->
       <div
+        v-reveal
         class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg md:pb-gutter-xl border-b border-outline-variant"
       >
         <div class="flex flex-col gap-gutter-sm">
@@ -33,6 +34,7 @@ defineProps({
           v-for="(item, idx) in activities.items"
           :id="`activity-${item.id}`"
           :key="item.id"
+          v-reveal="{ delay: idx * 80 }"
           class="scroll-mt-24 group py-gutter-xl md:py-gutter-2xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-2xl items-center"
         >
           <!-- Activity Image -->

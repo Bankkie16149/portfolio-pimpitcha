@@ -11,6 +11,7 @@ defineProps({
   <section id="education" class="bg-surface-container-low py-gutter-2xl md:py-section-lg">
     <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin">
       <div
+        v-reveal
         class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg md:pb-gutter-xl border-b border-outline-variant"
       >
         <div class="flex flex-col gap-gutter-sm">
@@ -29,8 +30,9 @@ defineProps({
       <!-- Box-free editorial timeline -->
       <div class="divide-y divide-outline-variant">
         <article
-          v-for="entry in education.entries"
+          v-for="(entry, idx) in education.entries"
           :key="entry.id"
+          v-reveal="{ delay: idx * 90 }"
           class="py-gutter-xl md:py-gutter-2xl grid grid-cols-1 md:grid-cols-12 gap-gutter-sm md:gap-gutter-lg items-baseline"
         >
           <!-- Period & Level -->

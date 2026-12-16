@@ -41,7 +41,7 @@ defineProps({
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-gutter-2xl items-center">
         <!-- Left Editorial Column -->
         <div class="lg:col-span-7 flex flex-col items-start gap-gutter-xl">
-          <div class="flex items-center gap-gutter-sm md:gap-gutter-md">
+          <div class="hero-enter flex items-center gap-gutter-sm md:gap-gutter-md" style="--enter-delay: 40ms">
             <span class="font-label text-label-md uppercase text-secondary tabular-nums">
               {{ profile.sectionLabel }}
             </span>
@@ -55,7 +55,8 @@ defineProps({
           </div>
 
           <h1
-            class="font-display text-display-lg-mobile md:text-display-lg text-surface text-balance"
+            class="hero-enter font-display text-display-lg-mobile md:text-display-lg text-surface text-balance"
+            style="--enter-delay: 120ms"
           >
             {{ profile.headlinePrefix }}
             <span class="italic font-medium text-primary-container">{{ profile.headlineEmphasis }}</span>
@@ -63,7 +64,7 @@ defineProps({
           </h1>
 
           <!-- Mobile-only inline Arch Portrait (matches Stitch mobile layout) -->
-          <div class="lg:hidden relative mx-auto w-full max-w-xs py-gutter-md">
+          <div class="hero-enter-portrait lg:hidden relative mx-auto w-full max-w-xs py-gutter-md" style="--enter-delay: 180ms">
             <svg
               class="pointer-events-none absolute -inset-5 w-[calc(100%+2.5rem)] h-[calc(100%+2.5rem)]"
               viewBox="0 0 360 440"
@@ -85,11 +86,11 @@ defineProps({
             </div>
           </div>
 
-          <p class="font-body text-body-md md:text-body-lg text-surface/85 max-w-prose text-pretty">
+          <p class="hero-enter font-body text-body-md md:text-body-lg text-surface/85 max-w-prose text-pretty" style="--enter-delay: 200ms">
             {{ profile.bio }}
           </p>
 
-          <div class="w-full sm:w-auto pt-gutter-xs md:pt-gutter-sm flex flex-wrap items-center gap-gutter-lg">
+          <div class="hero-enter w-full sm:w-auto pt-gutter-xs md:pt-gutter-sm flex flex-wrap items-center gap-gutter-lg" style="--enter-delay: 280ms">
             <a
               href="#works"
               class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm rounded-full bg-secondary-container text-on-secondary-container px-gutter-xl py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-secondary hover:text-on-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
@@ -109,7 +110,7 @@ defineProps({
         </div>
 
         <!-- Desktop Right Portrait Arch Column -->
-        <div class="hidden lg:flex lg:col-span-5 justify-end">
+        <div class="hero-enter-portrait hidden lg:flex lg:col-span-5 justify-end" style="--enter-delay: 180ms">
           <div class="relative w-full max-w-sm">
             <svg
               class="pointer-events-none absolute -inset-8 w-[calc(100%+4rem)] h-[calc(100%+4rem)]"

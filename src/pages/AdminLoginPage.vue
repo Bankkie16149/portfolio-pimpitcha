@@ -41,7 +41,7 @@ async function handleLogin() {
     </div>
 
     <main class="max-w-md w-full mx-auto my-auto py-gutter-2xl">
-      <div class="flex flex-col gap-gutter-lg">
+      <div class="hero-enter flex flex-col gap-gutter-lg" style="--enter-delay: 60ms">
         <div class="flex flex-col gap-gutter-xs border-b border-outline-variant pb-gutter-lg">
           <span class="font-label text-label-md uppercase text-accent-gold">CITU PORTFOLIO CMS</span>
           <h1 class="font-headline text-headline-lg-mobile text-on-surface">

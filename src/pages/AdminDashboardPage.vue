@@ -543,6 +543,7 @@ onMounted(loadAll);
       @logout="handleLogout"
     >
       <!-- Status banners -->
+      <Transition name="page-fade">
         <div
           v-if="toast"
           role="status"
@@ -550,6 +551,8 @@ onMounted(loadAll);
         >
           {{ toast }}
         </div>
+      </Transition>
+      <Transition name="page-fade">
         <div
           v-if="errorMsg"
           role="alert"
@@ -557,13 +560,15 @@ onMounted(loadAll);
         >
           {{ errorMsg }}
         </div>
+      </Transition>
 
-        <div v-if="loading" class="py-gutter-2xl text-center font-label text-label-md uppercase text-on-surface-variant">
+      <Transition name="page-fade" mode="out-in">
+        <div v-if="loading" key="loading" class="py-gutter-2xl text-center font-label text-label-md uppercase text-on-surface-variant">
           Loading CMS data from Supabase…
         </div>
 
         <!-- TAB 1: PROJECTS -->
-        <section v-else-if="activeTab === 'projects'" class="flex flex-col gap-gutter-xl">
+        <section v-else-if="activeTab === 'projects'" key="projects" class="flex flex-col gap-gutter-xl">
           <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-md">
             <h1 class="font-headline text-headline-lg-mobile">Projects ({{ projects.length }})</h1>
             <button
@@ -649,7 +654,7 @@ onMounted(loadAll);
         </section>
 
         <!-- TAB 2: ACTIVITIES -->
-        <section v-else-if="activeTab === 'activities'" class="flex flex-col gap-gutter-xl">
+        <section v-else-if="activeTab === 'activities'" key="activities" class="flex flex-col gap-gutter-xl">
           <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-md">
             <h1 class="font-headline text-headline-lg-mobile">Activities ({{ activities.length }})</h1>
             <button v-if="editingActivityId" type="button" class="font-label text-label-md text-primary-deep hover:underline" @click="resetActivityForm">+ New Activity</button>
@@ -714,7 +719,7 @@ onMounted(loadAll);
         </section>
 
         <!-- TAB 3: EDUCATION -->
-        <section v-else-if="activeTab === 'education'" class="flex flex-col gap-gutter-xl">
+        <section v-else-if="activeTab === 'education'" key="education" class="flex flex-col gap-gutter-xl">
           <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-md">
             <h1 class="font-headline text-headline-lg-mobile">Education ({{ educations.length }})</h1>
             <button v-if="editingEducationId" type="button" class="font-label text-label-md text-primary-deep hover:underline" @click="resetEducationForm">+ New Entry</button>
@@ -769,7 +774,7 @@ onMounted(loadAll);
         </section>
 
         <!-- TAB 4: SKILLS -->
-        <section v-else-if="activeTab === 'skills'" class="flex flex-col gap-gutter-xl">
+        <section v-else-if="activeTab === 'skills'" key="skills" class="flex flex-col gap-gutter-xl">
           <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-md">
             <h1 class="font-headline text-headline-lg-mobile">Skill Categories ({{ skills.length }})</h1>
             <button v-if="editingSkillId" type="button" class="font-label text-label-md text-primary-deep hover:underline" @click="resetSkillForm">+ New Category</button>
@@ -819,7 +824,7 @@ onMounted(loadAll);
         </section>
 
         <!-- TAB 5: AWARDS -->
-        <section v-else-if="activeTab === 'awards'" class="flex flex-col gap-gutter-xl">
+        <section v-else-if="activeTab === 'awards'" key="awards" class="flex flex-col gap-gutter-xl">
           <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-md">
             <h1 class="font-headline text-headline-lg-mobile">Awards ({{ awards.length }})</h1>
             <button v-if="editingAwardId" type="button" class="font-label text-label-md text-primary-deep hover:underline" @click="resetAwardForm">+ New Award</button>
@@ -876,7 +881,7 @@ onMounted(loadAll);
         </section>
 
         <!-- TAB 6: PROFILE & HERO -->
-        <section v-else-if="activeTab === 'profile' && profile" class="flex flex-col gap-gutter-xl">
+        <section v-else-if="activeTab === 'profile' && profile" key="profile" class="flex flex-col gap-gutter-xl">
           <div class="border-b border-outline-variant pb-gutter-md">
             <h1 class="font-headline text-headline-lg-mobile">Profile, Hero &amp; Contact</h1>
           </div>
@@ -933,7 +938,7 @@ onMounted(loadAll);
         </section>
 
         <!-- TAB 7: MESSAGES INBOX -->
-        <section v-else-if="activeTab === 'messages'" class="flex flex-col gap-gutter-xl">
+        <section v-else-if="activeTab === 'messages'" key="messages" class="flex flex-col gap-gutter-xl">
           <div class="border-b border-outline-variant pb-gutter-md">
             <h1 class="font-headline text-headline-lg-mobile">Contact Messages ({{ messages.length }})</h1>
           </div>
@@ -964,6 +969,7 @@ onMounted(loadAll);
             </article>
           </div>
         </section>
+      </Transition>
     </AdminNavbar>
   </div>
 </template>

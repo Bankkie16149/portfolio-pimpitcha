@@ -68,6 +68,7 @@ function selectCategory(category) {
     <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin">
       <!-- Editorial Section Header -->
       <div
+        v-reveal
         class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg md:pb-gutter-xl border-b border-outline-variant"
       >
         <div class="flex flex-col gap-gutter-sm">
@@ -118,13 +119,16 @@ function selectCategory(category) {
       </div>
 
       <!-- Flexible, Future-Proof Responsive Project Grid -->
-      <div
-        class="pt-gutter-xl md:pt-gutter-2xl grid gap-x-gutter-xl gap-y-gutter-2xl md:gap-y-14 items-start"
+      <TransitionGroup
+        name="grid-item"
+        tag="div"
+        class="relative pt-gutter-xl md:pt-gutter-2xl grid gap-x-gutter-xl gap-y-gutter-2xl md:gap-y-14 items-start"
         :class="gridColumnsClass"
       >
         <article
-          v-for="project in visibleProjects"
+          v-for="(project, idx) in visibleProjects"
           :key="project.renderKey"
+          v-reveal="{ delay: (idx % 3) * 80, variant: 'scale' }"
           class="group flex flex-col h-full"
         >
           <button
@@ -179,7 +183,7 @@ function selectCategory(category) {
             </div>
           </button>
         </article>
-      </div>
+      </TransitionGroup>
 
       <!-- Expand / Collapse Toggle when portfolio grows beyond 6 projects -->
       <div v-if="hasMoreProjects" class="pt-gutter-2xl flex justify-center">
