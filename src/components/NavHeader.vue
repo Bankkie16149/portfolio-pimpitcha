@@ -85,8 +85,8 @@ onUnmounted(() => {
     :class="headerSurfaceClass"
   >
     <div
-      class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex items-center justify-between gap-gutter-md md:gap-gutter-lg transition-all duration-surface-enter ease-surface-enter"
-      :class="isScrolled ? 'py-3.5 md:py-4' : 'py-gutter-lg md:py-gutter-xl'"
+      class="max-w-7xl mx-auto px-4 sm:px-gutter-lg md:px-page-margin flex items-center justify-between gap-gutter-sm md:gap-gutter-lg transition-all duration-surface-enter ease-surface-enter"
+      :class="isScrolled ? 'py-2.5 md:py-4' : 'py-3.5 md:py-gutter-xl'"
     >
       <!-- Brand / Identity -->
       <a
@@ -95,7 +95,7 @@ onUnmounted(() => {
         @click="closeMobileMenu"
       >
         <span
-          class="w-9 h-9 md:w-10 md:h-10 rounded-full border flex items-center justify-center font-headline text-label-md md:text-label-lg transition-colors duration-state-change ease-state-change"
+          class="w-8 h-8 md:w-10 md:h-10 rounded-full border flex items-center justify-center font-headline text-[11px] md:text-label-lg transition-colors duration-state-change ease-state-change"
           :class="
             useLightText
               ? 'border-surface/40 bg-black/10 text-surface group-hover:border-secondary'
@@ -106,13 +106,13 @@ onUnmounted(() => {
         </span>
         <div class="flex flex-col">
           <span
-            class="font-title text-label-lg md:text-title-md leading-tight transition-colors duration-state-change"
+            class="font-title text-[13px] md:text-title-md leading-tight transition-colors duration-state-change"
             :class="useLightText ? 'text-surface' : 'text-on-surface'"
           >
             {{ profile.name }}
           </span>
           <span
-            class="font-label text-label-md transition-colors duration-state-change"
+            class="font-label text-[10px] md:text-label-md transition-colors duration-state-change"
             :class="useLightText ? 'text-surface/75' : 'text-on-surface-variant'"
           >
             {{ profile.affiliation }}

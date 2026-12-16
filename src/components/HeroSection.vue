@@ -10,7 +10,7 @@ defineProps({
 <template>
   <section
     id="about"
-    class="relative overflow-hidden bg-on-surface pt-32 pb-gutter-2xl md:pt-44 md:pb-section-lg"
+    class="relative overflow-hidden bg-on-surface pt-24 pb-10 sm:pt-28 sm:pb-12 md:pt-44 md:pb-section-lg"
   >
     <!-- Hero Background Image with subtle dark fade -->
     <div v-if="profile.heroBgUrl" class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
@@ -37,10 +37,10 @@ defineProps({
       <circle cx="200" cy="200" r="130" stroke="#FBF8F3" stroke-width="0.75" />
     </svg>
 
-    <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-gutter-2xl items-center">
+    <div class="max-w-7xl mx-auto px-5 sm:px-gutter-lg md:px-page-margin relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-gutter-2xl items-center">
         <!-- Left Editorial Column -->
-        <div class="lg:col-span-7 flex flex-col items-start gap-gutter-xl">
+        <div class="lg:col-span-7 flex flex-col items-start gap-5 md:gap-gutter-xl">
           <div class="hero-enter flex items-center gap-gutter-sm md:gap-gutter-md" style="--enter-delay: 40ms">
             <span class="font-label text-label-md uppercase text-secondary tabular-nums">
               {{ profile.sectionLabel }}
@@ -63,8 +63,8 @@ defineProps({
             {{ profile.headlineSuffix }}
           </h1>
 
-          <!-- Mobile-only inline Arch Portrait (matches Stitch mobile layout) -->
-          <div class="hero-enter-portrait lg:hidden relative mx-auto w-full max-w-xs py-gutter-md" style="--enter-delay: 180ms">
+          <!-- Mobile-only inline Arch Portrait (balanced for phone & small tablet) -->
+          <div class="hero-enter-portrait lg:hidden relative mx-auto w-full max-w-[210px] sm:max-w-[250px] py-2" style="--enter-delay: 180ms">
             <svg
               class="pointer-events-none absolute -inset-5 w-[calc(100%+2.5rem)] h-[calc(100%+2.5rem)]"
               viewBox="0 0 360 440"
@@ -86,14 +86,14 @@ defineProps({
             </div>
           </div>
 
-          <p class="hero-enter font-body text-body-md md:text-body-lg text-surface/85 max-w-prose text-pretty" style="--enter-delay: 200ms">
+          <p class="hero-enter font-body text-[14px] leading-[22px] md:text-body-lg text-surface/85 max-w-prose text-pretty" style="--enter-delay: 200ms">
             {{ profile.bio }}
           </p>
 
-          <div class="hero-enter w-full sm:w-auto pt-gutter-xs md:pt-gutter-sm flex flex-wrap items-center gap-gutter-lg" style="--enter-delay: 280ms">
+          <div class="hero-enter w-full sm:w-auto pt-1 md:pt-gutter-sm flex flex-wrap items-center gap-4 md:gap-gutter-lg" style="--enter-delay: 280ms">
             <a
               href="#works"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm rounded-full bg-secondary-container text-on-secondary-container px-gutter-xl py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-secondary hover:text-on-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm rounded-full bg-secondary-container text-on-secondary-container px-6 py-3 md:px-gutter-xl md:py-gutter-md font-label text-[13px] md:text-label-lg transition-colors duration-state-change ease-state-change hover:bg-secondary hover:text-on-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
             >
               <span>Explore Selected Works</span>
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
