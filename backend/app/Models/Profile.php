@@ -21,6 +21,7 @@ class Profile extends Model
         'portrait_url',
         'portrait_alt',
         'hero_bg_url',
+        'admin_login_bg_url',
         'location',
         'cohort',
         'education_subtitle',

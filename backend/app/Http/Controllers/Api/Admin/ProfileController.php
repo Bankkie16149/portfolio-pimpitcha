@@ -31,6 +31,7 @@ class ProfileController extends Controller
             'portrait_url' => ['nullable', 'string', 'max:1000'],
             'portrait_alt' => ['nullable', 'string', 'max:255'],
             'hero_bg_url' => ['nullable', 'string', 'max:1000'],
+            'admin_login_bg_url' => ['nullable', 'string', 'max:1000'],
             'location' => ['nullable', 'string', 'max:120'],
             'cohort' => ['nullable', 'string', 'max:60'],
             'education_subtitle' => ['nullable', 'string', 'max:500'],

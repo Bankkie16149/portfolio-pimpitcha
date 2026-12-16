@@ -138,6 +138,22 @@ class PortfolioController extends Controller
             ->header('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
     }
 
+    public function branding(): JsonResponse
+    {
+        $payload = Cache::remember(PortfolioCache::BRANDING_KEY, now()->addMinutes(30), function () {
+            $profile = Profile::first(['hero_bg_url', 'admin_login_bg_url']);
+
+            return [
+                'heroBgUrl' => $profile?->hero_bg_url ?: '/images/hero-bg.jpg',
+                'adminLoginBgUrl' => $profile?->admin_login_bg_url ?: ($profile?->hero_bg_url ?: '/images/hero-bg.jpg'),
+            ];
+        });
+
+        return response()
+            ->json($payload)
+            ->header('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+    }
+
     public function showProject(string $idOrSlug): JsonResponse
     {
         $project = Project::where('is_published', true)

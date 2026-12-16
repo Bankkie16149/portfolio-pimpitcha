@@ -1,7 +1,7 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, onMounted } from 'vue';
 import { useRouter, RouterLink } from 'vue-router';
-import { apiRequest, setAuthToken } from '../services/api';
+import { apiRequest, apiUrl, setAuthToken } from '../services/api';
 
 const router = useRouter();
 const email = ref('');
@@ -9,6 +9,23 @@ const password = ref('');
 const showPassword = ref(false);
 const loading = ref(false);
 const errorMessage = ref('');
+const backdropUrl = ref('/images/hero-bg.jpg');
+
+onMounted(async () => {
+  try {
+    const response = await fetch(apiUrl('/api/branding'), {
+      headers: { Accept: 'application/json' },
+    });
+    if (response.ok) {
+      const data = await response.json();
+      if (data?.adminLoginBgUrl) {
+        backdropUrl.value = data.adminLoginBgUrl;
+      }
+    }
+  } catch {
+    // Keep default fallback image
+  }
+});
 
 async function handleLogin() {
   errorMessage.value = '';
@@ -37,9 +54,9 @@ async function handleLogin() {
       <!-- Blurred Hero Image + Dark Scrim Overlay -->
       <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
         <img
-          src="/images/hero-bg.jpg"
+          :src="backdropUrl"
           alt=""
-          class="w-full h-full object-cover object-top blur-[2px] scale-105"
+          class="w-full h-full object-cover object-top blur-[2px] scale-105 transition-opacity duration-surface-enter"
         />
         <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/50 to-black/75" />
       </div>
