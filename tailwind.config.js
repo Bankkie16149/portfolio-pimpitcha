@@ -51,9 +51,9 @@ export default {
       },
       fontSize: {
         'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '-1.5px', fontWeight: '600' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
         'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '600' }],
-        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
         'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
         'title-lg': ['22px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '600' }],
         'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],

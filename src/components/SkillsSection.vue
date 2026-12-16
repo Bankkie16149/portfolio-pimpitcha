@@ -8,8 +8,8 @@ defineProps({
 </script>
 
 <template>
-  <section id="skills" class="bg-surface py-gutter-2xl md:py-section-lg relative">
-    <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin">
+  <section id="skills" class="bg-surface py-11 sm:py-14 md:py-section-lg relative">
+    <div class="max-w-7xl mx-auto px-5 sm:px-gutter-lg md:px-page-margin">
       <div
         v-reveal
         class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg md:pb-gutter-xl border-b border-outline-variant"
@@ -28,7 +28,7 @@ defineProps({
       </div>
 
       <!-- Open, box-free 3-column typographic layout -->
-      <div class="pt-gutter-xl md:pt-gutter-2xl grid grid-cols-1 md:grid-cols-3 gap-gutter-2xl">
+      <div class="pt-7 md:pt-gutter-2xl grid grid-cols-1 md:grid-cols-3 gap-7 md:gap-gutter-2xl">
         <div
           v-for="(category, idx) in skills.categories"
           :key="category.id"
@@ -70,11 +70,11 @@ defineProps({
           </div>
 
           <!-- Mobile chip cluster (matches Stitch mobile design) -->
-          <div class="flex md:hidden flex-wrap gap-gutter-sm">
+          <div class="flex md:hidden flex-wrap gap-2">
             <span
               v-for="chip in category.mobileChips"
               :key="chip"
-              class="inline-flex items-center rounded-full bg-secondary-container text-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-md"
+              class="inline-flex items-center rounded-full bg-secondary-container text-on-secondary-container px-3 py-1 font-label text-[11px]"
             >
               {{ chip }}
             </span>

@@ -12,7 +12,7 @@ const emit = defineEmits(['open-contact']);
 <template>
   <footer
     id="contact"
-    class="relative bg-surface border-t border-outline-variant pt-gutter-2xl pb-gutter-xl md:pt-section md:pb-gutter-2xl overflow-hidden"
+    class="relative bg-surface border-t border-outline-variant pt-11 pb-8 sm:pt-14 md:pt-section md:pb-gutter-2xl overflow-hidden"
   >
     <!-- Subtle orbital circle geometry -->
     <svg
@@ -25,10 +25,10 @@ const emit = defineEmits(['open-contact']);
       <circle cx="90" cy="95" r="4" fill="#E9C679" />
     </svg>
 
-    <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin relative z-10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-gutter-lg md:px-page-margin relative z-10">
       <div
         v-reveal
-        class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-xl md:gap-gutter-2xl pb-gutter-xl md:pb-gutter-2xl border-b border-outline-variant"
+        class="flex flex-col md:flex-row md:items-end justify-between gap-6 md:gap-gutter-2xl pb-7 md:pb-gutter-2xl border-b border-outline-variant"
       >
         <div class="flex flex-col gap-gutter-sm md:gap-gutter-md max-w-2xl">
           <span class="hidden sm:inline font-label text-label-md uppercase text-accent-gold">

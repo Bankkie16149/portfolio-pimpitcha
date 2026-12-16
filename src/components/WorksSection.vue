@@ -50,11 +50,11 @@ const hasMoreProjects = computed(
   () => filteredProjects.value.length > INITIAL_VISIBLE_COUNT
 );
 
-// Smart responsive grid: 2 columns when <= 4 items, 3 columns on large screens when 5+ items
+// Smart responsive grid: 2 columns from small tablet (sm), 3 columns on large screens when 5+ items
 const gridColumnsClass = computed(() =>
   visibleProjects.value.length >= 5
-    ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
-    : 'grid-cols-1 md:grid-cols-2'
+    ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
+    : 'grid-cols-1 sm:grid-cols-2'
 );
 
 function selectCategory(category) {
@@ -64,8 +64,8 @@ function selectCategory(category) {
 </script>
 
 <template>
-  <section id="works" class="bg-surface-container-low py-gutter-2xl md:py-section-lg">
-    <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin">
+  <section id="works" class="bg-surface-container-low py-11 sm:py-14 md:py-section-lg">
+    <div class="max-w-7xl mx-auto px-5 sm:px-gutter-lg md:px-page-margin">
       <!-- Editorial Section Header -->
       <div
         v-reveal
@@ -122,7 +122,7 @@ function selectCategory(category) {
       <TransitionGroup
         name="grid-item"
         tag="div"
-        class="relative pt-gutter-xl md:pt-gutter-2xl grid gap-x-gutter-xl gap-y-gutter-2xl md:gap-y-14 items-start"
+        class="relative pt-7 md:pt-gutter-2xl grid gap-x-6 md:gap-x-gutter-xl gap-y-9 md:gap-y-14 items-start"
         :class="gridColumnsClass"
       >
         <article
@@ -158,14 +158,14 @@ function selectCategory(category) {
               </div>
 
               <h3
-                class="font-headline text-title-md md:text-title-lg text-on-surface group-hover:text-primary-deep transition-colors duration-state-change ease-state-change text-balance"
+                class="font-headline text-[16px] leading-[23px] md:text-title-lg text-on-surface group-hover:text-primary-deep transition-colors duration-state-change ease-state-change text-balance"
               >
                 {{ project.title }}
               </h3>
 
               <p
                 v-if="project.summary"
-                class="font-body text-body-md text-on-surface-variant line-clamp-3 text-pretty"
+                class="font-body text-[13.5px] leading-[21px] md:text-body-md text-on-surface-variant line-clamp-3 text-pretty"
               >
                 {{ project.summary }}
               </p>

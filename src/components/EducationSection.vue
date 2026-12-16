@@ -8,8 +8,8 @@ defineProps({
 </script>
 
 <template>
-  <section id="education" class="bg-surface-container-low py-gutter-2xl md:py-section-lg">
-    <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin">
+  <section id="education" class="bg-surface-container-low py-11 sm:py-14 md:py-section-lg">
+    <div class="max-w-7xl mx-auto px-5 sm:px-gutter-lg md:px-page-margin">
       <div
         v-reveal
         class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg md:pb-gutter-xl border-b border-outline-variant"
@@ -33,7 +33,7 @@ defineProps({
           v-for="(entry, idx) in education.entries"
           :key="entry.id"
           v-reveal="{ delay: idx * 90 }"
-          class="py-gutter-xl md:py-gutter-2xl grid grid-cols-1 md:grid-cols-12 gap-gutter-sm md:gap-gutter-lg items-baseline"
+          class="py-6 md:py-gutter-2xl grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-gutter-lg items-baseline"
         >
           <!-- Period & Level -->
           <div class="md:col-span-4 flex flex-col items-start gap-gutter-xs">
@@ -61,14 +61,14 @@ defineProps({
           </div>
 
           <!-- Institution & Description -->
-          <div class="md:col-span-8 flex flex-col gap-gutter-sm pt-gutter-xs md:pt-0">
-            <h3 class="font-headline text-title-md md:text-title-lg text-on-surface">
+          <div class="md:col-span-8 flex flex-col gap-1.5 md:gap-gutter-sm pt-1 md:pt-0">
+            <h3 class="font-headline text-[16px] leading-[23px] md:text-title-lg text-on-surface">
               {{ entry.institution }}
             </h3>
-            <p class="font-body text-body-md md:text-body-lg text-on-surface">
+            <p class="font-body text-[14px] leading-[22px] md:text-body-lg text-on-surface">
               {{ entry.degree }}
             </p>
-            <p class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty">
+            <p class="font-body text-[13.5px] leading-[21px] md:text-body-md text-on-surface-variant max-w-prose text-pretty">
               {{ entry.description }}
             </p>
           </div>

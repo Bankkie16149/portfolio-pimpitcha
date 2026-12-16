@@ -142,11 +142,11 @@ onUnmounted(() => {
     @close="handleClose"
   >
     <div class="max-h-[90svh] overflow-y-auto">
-      <div class="flex items-center justify-between gap-gutter-md px-gutter-lg md:px-gutter-xl py-gutter-md border-b border-outline-variant bg-surface-container-low">
-        <span class="font-label text-label-md uppercase text-accent-gold">
-          CONTACT · CITU PORTFOLIO
+      <div class="sticky top-0 z-10 flex items-center justify-between gap-gutter-md px-gutter-md sm:px-gutter-lg md:px-gutter-xl py-gutter-md border-b border-outline-variant bg-surface-container-low/95 backdrop-blur">
+        <span class="font-label text-label-sm sm:text-label-md uppercase text-accent-gold truncate">
+          CONTACT · PORTFOLIO
         </span>
-        <form method="dialog">
+        <form method="dialog" class="shrink-0">
           <button
             type="submit"
             aria-label="Close contact form"
@@ -157,7 +157,7 @@ onUnmounted(() => {
         </form>
       </div>
 
-      <div class="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="p-gutter-md sm:p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
         <div class="flex flex-col gap-gutter-xs">
           <h1 id="contact-modal-title" class="font-headline text-headline-lg-mobile text-on-surface">
             Send a <span class="italic font-medium text-primary-deep">note</span>
@@ -278,10 +278,10 @@ onUnmounted(() => {
             </div>
           </div>
 
-          <div class="pt-gutter-sm flex items-center justify-end gap-gutter-md">
+          <div class="pt-gutter-sm flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-gutter-sm sm:gap-gutter-md">
             <button
               type="button"
-              class="rounded-full px-gutter-lg py-gutter-sm font-label text-label-lg text-on-surface-variant hover:text-primary-deep transition-colors duration-state-change"
+              class="w-full sm:w-auto rounded-full px-gutter-lg py-gutter-sm font-label text-label-lg text-on-surface-variant hover:text-primary-deep transition-colors duration-state-change"
               @click="dialogRef?.close()"
             >
               Cancel
@@ -289,7 +289,7 @@ onUnmounted(() => {
             <button
               type="submit"
               :disabled="submitting"
-              class="inline-flex items-center gap-gutter-sm rounded-full bg-primary-deep text-on-primary-deep px-gutter-xl py-gutter-sm font-label text-label-lg transition-colors duration-state-change hover:bg-primary disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary-deep text-on-primary-deep px-gutter-xl py-gutter-sm font-label text-label-lg transition-colors duration-state-change hover:bg-primary disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <span>{{ submitting ? 'Sending…' : 'Send Message' }}</span>
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">east</span>
