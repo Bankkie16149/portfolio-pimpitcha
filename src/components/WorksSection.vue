@@ -172,13 +172,8 @@ function selectCategory(category) {
 
               <!-- Subtle editorial action cue -->
               <div class="mt-auto pt-gutter-xs inline-flex items-center gap-gutter-xs font-label text-label-md text-primary-deep/80 group-hover:text-primary-deep transition-colors duration-state-change">
-                <span>View Project</span>
-                <span
-                  class="material-symbols-outlined text-body-md transition-transform duration-state-change group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                >
-                  east
-                </span>
+                
+                
               </div>
             </div>
             </button>
