@@ -87,6 +87,7 @@ const awardForm = reactive({
   title: '',
   organization: '',
   project_id: '',
+  activity_id: '',
   sort_order: 0,
 });
 
@@ -423,6 +424,7 @@ function resetAwardForm() {
     title: '',
     organization: '',
     project_id: '',
+    activity_id: '',
     sort_order: awards.value.length + 1,
   });
 }
@@ -434,6 +436,7 @@ function startEditAward(item) {
     title: item.title || '',
     organization: item.organization || '',
     project_id: item.project_id ?? '',
+    activity_id: item.activity_id ?? '',
     sort_order: item.sort_order ?? 0,
   });
 }
@@ -446,6 +449,7 @@ async function saveAward() {
     title: awardForm.title,
     organization: awardForm.organization,
     project_id: awardForm.project_id ? Number(awardForm.project_id) : null,
+    activity_id: awardForm.activity_id ? Number(awardForm.activity_id) : null,
     sort_order: Number(awardForm.sort_order) || 0,
   };
   try {
@@ -882,6 +886,13 @@ onMounted(loadAll);
               <div class="flex flex-col gap-gutter-xs">
                 <label class="font-label text-label-md uppercase">Year *</label>
                 <input v-model="awardForm.year" required class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md" />
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label class="font-label text-label-md uppercase">Linked Activity (optional)</label>
+                <select v-model="awardForm.activity_id" class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md">
+                  <option value="">None</option>
+                  <option v-for="a in activities" :key="a.id" :value="a.id">{{ a.title }}</option>
+                </select>
               </div>
               <div class="flex flex-col gap-gutter-xs">
                 <label class="font-label text-label-md uppercase">Linked Project (optional)</label>

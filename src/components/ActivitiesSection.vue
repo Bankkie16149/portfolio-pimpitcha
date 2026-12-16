@@ -31,8 +31,9 @@ defineProps({
       <div class="divide-y divide-outline-variant">
         <article
           v-for="(item, idx) in activities.items"
+          :id="`activity-${item.id}`"
           :key="item.id"
-          class="group py-gutter-xl md:py-gutter-2xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-2xl items-center"
+          class="scroll-mt-24 group py-gutter-xl md:py-gutter-2xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-2xl items-center"
         >
           <!-- Activity Image -->
           <div class="lg:col-span-5">

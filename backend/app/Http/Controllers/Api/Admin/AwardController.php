@@ -51,6 +51,7 @@ class AwardController extends Controller
             'title' => ['required', 'string', 'max:255'],
             'organization' => ['required', 'string', 'max:255'],
             'project_id' => ['nullable', 'integer', 'exists:projects,id'],
+            'activity_id' => ['nullable', 'integer', 'exists:activities,id'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
     }
