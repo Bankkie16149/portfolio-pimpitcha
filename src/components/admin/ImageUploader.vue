@@ -25,6 +25,12 @@ async function handleFileChange(event) {
   const file = event.target.files?.[0];
   if (!file) return;
 
+  if (file.size > 10 * 1024 * 1024) {
+    uploadError.value = 'File is too large. Maximum allowed size is 10 MB.';
+    event.target.value = '';
+    return;
+  }
+
   uploadError.value = '';
   uploading.value = true;
   try {
@@ -64,6 +70,7 @@ async function handleFileChange(event) {
         />
       </label>
     </div>
+    <p class="font-body text-xs text-on-surface-variant">JPG, PNG, WebP · Max 10 MB</p>
     <p v-if="uploadError" class="font-body text-sm text-primary-deep">{{ uploadError }}</p>
     <div
       v-if="modelValue"
