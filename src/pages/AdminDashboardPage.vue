@@ -920,6 +920,16 @@ onMounted(loadAll);
               <div class="md:col-span-2">
                 <ImageUploader v-model="profile.hero_bg_url" folder="hero" label="Hero Background Image" />
               </div>
+              <div class="md:col-span-2 flex flex-col gap-gutter-xs">
+                <ImageUploader
+                  v-model="profile.admin_login_bg_url"
+                  folder="admin"
+                  label="Admin Login Background Image (Optional)"
+                />
+                <p class="font-body text-xs text-on-surface-variant">
+                  Leave blank to automatically use the Hero Background Image from the main portfolio.
+                </p>
+              </div>
               <div class="flex flex-col gap-gutter-xs">
                 <label class="font-label text-label-md uppercase">Contact Email</label>
                 <input v-model="profile.contact_email" type="email" class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md" />

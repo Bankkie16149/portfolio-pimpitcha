@@ -26,6 +26,7 @@ Route::get('/health', function () {
 });
 
 Route::get('/portfolio', [PortfolioController::class, 'index']);
+Route::get('/branding', [PortfolioController::class, 'branding']);
 Route::get('/projects/{idOrSlug}', [PortfolioController::class, 'showProject']);
 Route::post('/contact', [ContactController::class, 'store']);
 

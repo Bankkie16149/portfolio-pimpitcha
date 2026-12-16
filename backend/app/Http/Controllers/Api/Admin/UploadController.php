@@ -17,7 +17,7 @@ class UploadController extends Controller
     {
         $validated = $request->validate([
             'file' => ['required', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
-            'folder' => ['nullable', 'string', 'in:profile,hero,projects,activities,general'],
+            'folder' => ['nullable', 'string', 'in:profile,hero,projects,activities,admin,general'],
         ]);
 
         $url = $this->storage->uploadImage(
