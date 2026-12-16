@@ -51,14 +51,15 @@ async function handleLogin() {
     <aside
       class="hidden lg:flex lg:col-span-6 relative overflow-hidden bg-on-surface flex-col justify-between p-page-margin"
     >
-      <!-- Blurred Hero Image + Dark Scrim Overlay -->
+      <!-- Crisp Hero Image + Dual Dark Gradient Scrim (exact match with HeroSection) -->
       <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
         <img
           :src="backdropUrl"
           alt=""
-          class="w-full h-full object-cover object-top blur-[2px] scale-105 transition-opacity duration-surface-enter"
+          class="w-full h-full object-cover object-top transition-opacity duration-surface-enter"
         />
-        <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/50 to-black/75" />
+        <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/40 to-black/60" />
+        <div class="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/25" />
       </div>
 
       <!-- Subtle Translucent Orbital SVG Geometry -->
