@@ -119,18 +119,18 @@ function selectCategory(category) {
       </div>
 
       <!-- Flexible, Future-Proof Responsive Project Grid -->
-      <TransitionGroup
-        name="grid-item"
-        tag="div"
-        class="relative pt-7 md:pt-gutter-2xl grid gap-x-6 md:gap-x-gutter-xl gap-y-9 md:gap-y-14 items-start"
-        :class="gridColumnsClass"
-      >
-        <article
-          v-for="(project, idx) in visibleProjects"
-          :key="project.renderKey"
-          v-reveal="{ delay: (idx % 3) * 80, variant: 'scale' }"
-          class="group flex flex-col h-full"
-        >
+      <div v-reveal="{ delay: 80 }">
+        <Transition name="page-fade" mode="out-in">
+          <div
+            :key="`${selectedCategory}-${showAll}`"
+            class="pt-7 md:pt-gutter-2xl grid gap-x-6 md:gap-x-gutter-xl gap-y-9 md:gap-y-14 items-start"
+            :class="gridColumnsClass"
+          >
+            <article
+              v-for="project in visibleProjects"
+              :key="project.renderKey"
+              class="group flex flex-col h-full"
+            >
           <button
             type="button"
             class="text-left flex flex-col gap-gutter-md h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xl"
@@ -172,18 +172,15 @@ function selectCategory(category) {
 
               <!-- Subtle editorial action cue -->
               <div class="mt-auto pt-gutter-xs inline-flex items-center gap-gutter-xs font-label text-label-md text-primary-deep/80 group-hover:text-primary-deep transition-colors duration-state-change">
-                <span>View Project</span>
-                <span
-                  class="material-symbols-outlined text-body-md transition-transform duration-state-change group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                >
-                  east
-                </span>
+                
+                
               </div>
             </div>
-          </button>
-        </article>
-      </TransitionGroup>
+            </button>
+          </article>
+          </div>
+        </Transition>
+      </div>
 
       <!-- Expand / Collapse Toggle when portfolio grows beyond 6 projects -->
       <div v-if="hasMoreProjects" class="pt-gutter-2xl flex justify-center">
