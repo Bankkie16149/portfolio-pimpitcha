@@ -53,14 +53,21 @@ async function handleFileChange(event) {
       <input
         :value="modelValue"
         type="text"
+        :disabled="uploading"
         placeholder="https://... or upload from device"
-        class="flex-1 w-full rounded-sm border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
+        class="flex-1 w-full rounded-sm border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary disabled:opacity-60"
         @input="emit('update:modelValue', $event.target.value)"
       />
       <label
-        class="shrink-0 cursor-pointer inline-flex items-center gap-gutter-xs rounded-full bg-secondary-container text-on-secondary-container px-gutter-md py-gutter-sm font-label text-label-md hover:bg-secondary transition-colors"
+        class="shrink-0 inline-flex items-center gap-gutter-xs rounded-full bg-secondary-container text-on-secondary-container px-gutter-md py-gutter-sm font-label text-label-md hover:bg-secondary transition-colors"
+        :class="uploading ? 'opacity-80 cursor-wait' : 'cursor-pointer'"
       >
-        <span class="material-symbols-outlined text-body-md" aria-hidden="true">upload</span>
+        <span
+          v-if="uploading"
+          class="w-3.5 h-3.5 rounded-full border-2 border-on-secondary-container/30 border-t-on-secondary-container animate-spin"
+          aria-hidden="true"
+        />
+        <span v-else class="material-symbols-outlined text-body-md" aria-hidden="true">upload</span>
         <span>{{ uploading ? 'Uploading…' : 'Upload' }}</span>
         <input
           type="file"
@@ -71,13 +78,35 @@ async function handleFileChange(event) {
         />
       </label>
     </div>
+
+    <!-- Indeterminate upload progress bar -->
+    <div
+      v-if="uploading"
+      class="w-full h-1 rounded-full bg-outline-variant/60 overflow-hidden"
+      role="status"
+      aria-live="polite"
+    >
+      <div class="h-full w-1/2 rounded-full bg-primary animate-loader-bar" />
+    </div>
+
     <p class="font-body text-xs text-on-surface-variant">JPG, PNG, WebP · Max 10 MB</p>
     <p v-if="uploadError" class="font-body text-sm text-primary-deep">{{ uploadError }}</p>
     <div
       v-if="modelValue"
-      class="mt-gutter-xs w-44 aspect-[4/3] rounded-md overflow-hidden border border-outline-variant bg-surface-container-low"
+      class="mt-gutter-xs relative w-44 aspect-[4/3] rounded-md overflow-hidden border border-outline-variant bg-surface-container-low"
     >
-      <img :src="modelValue" alt="Preview" class="w-full h-full object-cover" />
+      <img
+        :src="modelValue"
+        alt="Preview"
+        class="w-full h-full object-cover transition-opacity duration-state-change"
+        :class="{ 'opacity-40': uploading }"
+      />
+      <div
+        v-if="uploading"
+        class="absolute inset-0 flex items-center justify-center bg-surface/40 backdrop-blur-[1px]"
+      >
+        <span class="w-5 h-5 rounded-full border-2 border-primary-deep/30 border-t-primary-deep animate-spin" />
+      </div>
     </div>
   </div>
 </template>
