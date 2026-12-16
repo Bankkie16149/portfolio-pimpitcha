@@ -117,6 +117,7 @@ class PortfolioController extends Controller
                         'title' => $aw->title,
                         'organization' => $aw->organization,
                         'projectId' => $aw->project_id,
+                        'activityId' => $aw->activity_id,
                     ])->values()->all(),
                 ],
                 'contact' => [

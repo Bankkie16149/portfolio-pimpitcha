@@ -12,6 +12,7 @@ class Award extends Model
         'title',
         'organization',
         'project_id',
+        'activity_id',
         'sort_order',
     ];
 
@@ -25,5 +26,10 @@ class Award extends Model
     public function project(): BelongsTo
     {
         return $this->belongsTo(Project::class);
+    }
+
+    public function activity(): BelongsTo
+    {
+        return $this->belongsTo(Activity::class);
     }
 }

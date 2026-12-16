@@ -39,7 +39,7 @@ class SkillController extends Controller
         $skill->update($validated);
         PortfolioCache::forget();
 
-        return response()->json($skill->fresh());
+        return response()->json($skill);
     }
 
     public function destroy(SkillCategory $skill): JsonResponse

@@ -40,11 +40,20 @@ async function fetchPortfolio() {
 
 function handleSelectAward(award) {
   if (!portfolio.value) return;
-  const matched = portfolio.value.works.projects.find((p) => p.id === award.projectId);
-  if (matched) {
-    selectedProject.value = matched;
-  } else {
-    document.getElementById('works')?.scrollIntoView({ behavior: 'smooth' });
+
+  if (award.activityId) {
+    const target =
+      document.getElementById(`activity-${award.activityId}`) ||
+      document.getElementById('activities');
+    target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  if (award.projectId) {
+    const matched = portfolio.value.works.projects.find((p) => p.id === award.projectId);
+    if (matched) {
+      selectedProject.value = matched;
+    }
   }
 }
 

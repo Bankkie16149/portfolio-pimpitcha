@@ -1,8 +1,9 @@
 <script setup>
 import { ref, reactive, computed, onMounted } from 'vue';
-import { useRouter, RouterLink } from 'vue-router';
+import { useRouter } from 'vue-router';
 import { apiRequest, clearAuthToken } from '../services/api';
 import ImageUploader from '../components/admin/ImageUploader.vue';
+import AdminNavbar from '../components/admin/AdminNavbar.vue';
 
 const router = useRouter();
 
@@ -22,15 +23,13 @@ const messages = ref([]);
 
 const unreadCount = computed(() => messages.value.filter((m) => !m.is_read).length);
 
-const tabs = [
-  { id: 'projects', label: 'Projects', icon: 'work' },
-  { id: 'activities', label: 'Activities', icon: 'groups' },
-  { id: 'education', label: 'Education', icon: 'school' },
-  { id: 'skills', label: 'Skills', icon: 'auto_awesome' },
-  { id: 'awards', label: 'Awards', icon: 'emoji_events' },
-  { id: 'profile', label: 'Profile & Hero', icon: 'person' },
-  { id: 'messages', label: 'Messages', icon: 'mail' },
-];
+const sectionCounts = computed(() => ({
+  projects: projects.value.length,
+  activities: activities.value.length,
+  education: educations.value.length,
+  skills: skills.value.length,
+  awards: awards.value.length,
+}));
 
 // Form states for Create/Edit
 const editingProjectId = ref(null);
@@ -87,6 +86,7 @@ const awardForm = reactive({
   title: '',
   organization: '',
   project_id: '',
+  activity_id: '',
   sort_order: 0,
 });
 
@@ -423,6 +423,7 @@ function resetAwardForm() {
     title: '',
     organization: '',
     project_id: '',
+    activity_id: '',
     sort_order: awards.value.length + 1,
   });
 }
@@ -434,6 +435,7 @@ function startEditAward(item) {
     title: item.title || '',
     organization: item.organization || '',
     project_id: item.project_id ?? '',
+    activity_id: item.activity_id ?? '',
     sort_order: item.sort_order ?? 0,
   });
 }
@@ -446,6 +448,7 @@ async function saveAward() {
     title: awardForm.title,
     organization: awardForm.organization,
     project_id: awardForm.project_id ? Number(awardForm.project_id) : null,
+    activity_id: awardForm.activity_id ? Number(awardForm.activity_id) : null,
     sort_order: Number(awardForm.sort_order) || 0,
   };
   try {
@@ -530,71 +533,16 @@ onMounted(loadAll);
 
 <template>
   <div class="min-h-screen bg-surface text-on-surface flex flex-col">
-    <!-- Top Admin Header -->
-    <header class="sticky top-0 z-30 bg-surface/90 backdrop-blur-md border-b border-outline-variant">
-      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
-        <div class="flex items-center gap-gutter-md">
-          <span class="w-9 h-9 rounded-full border border-outline-variant flex items-center justify-center font-headline text-label-md text-primary-deep">
-            CMS
-          </span>
-          <div class="flex flex-col">
-            <span class="font-headline text-title-md leading-tight">Portfolio Admin</span>
-            <span class="font-label text-label-sm uppercase text-on-surface-variant">Laravel + Supabase</span>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-gutter-md">
-          <RouterLink
-            to="/"
-            class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-variant hover:text-primary-deep transition-colors"
-          >
-            <span>View Live Site</span>
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
-          </RouterLink>
-          <button
-            type="button"
-            class="rounded-full border border-outline-variant px-gutter-md py-gutter-xs font-label text-label-md text-on-surface hover:border-primary-deep hover:text-primary-deep transition-colors"
-            @click="handleLogout"
-          >
-            Sign Out
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <div class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
-      <!-- Sidebar Tabs -->
-      <aside class="lg:col-span-3">
-        <nav aria-label="Admin sections" class="flex lg:flex-col gap-gutter-xs overflow-x-auto pb-gutter-xs lg:pb-0">
-          <button
-            v-for="tab in tabs"
-            :key="tab.id"
-            type="button"
-            class="shrink-0 flex items-center justify-between gap-gutter-sm rounded-md px-gutter-md py-2.5 font-label text-label-md transition-colors text-left"
-            :class="
-              activeTab === tab.id
-                ? 'bg-on-surface text-surface'
-                : 'text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface'
-            "
-            @click="activeTab = tab.id"
-          >
-            <span class="flex items-center gap-gutter-sm">
-              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">{{ tab.icon }}</span>
-              <span>{{ tab.label }}</span>
-            </span>
-            <span
-              v-if="tab.id === 'messages' && unreadCount > 0"
-              class="rounded-full bg-primary text-on-primary-deep px-2 py-0.5 text-xs tabular-nums"
-            >
-              {{ unreadCount }}
-            </span>
-          </button>
-        </nav>
-      </aside>
-
-      <!-- Main Workspace -->
-      <main class="lg:col-span-9 flex flex-col gap-gutter-lg">
-        <!-- Status banners -->
+    <AdminNavbar
+      :active-tab="activeTab"
+      :counts="sectionCounts"
+      :unread-count="unreadCount"
+      :loading="loading"
+      @select-tab="activeTab = $event"
+      @refresh="loadAll"
+      @logout="handleLogout"
+    >
+      <!-- Status banners -->
         <div
           v-if="toast"
           role="status"
@@ -884,6 +832,13 @@ onMounted(loadAll);
                 <input v-model="awardForm.year" required class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md" />
               </div>
               <div class="flex flex-col gap-gutter-xs">
+                <label class="font-label text-label-md uppercase">Linked Activity (optional)</label>
+                <select v-model="awardForm.activity_id" class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md">
+                  <option value="">None</option>
+                  <option v-for="a in activities" :key="a.id" :value="a.id">{{ a.title }}</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
                 <label class="font-label text-label-md uppercase">Linked Project (optional)</label>
                 <select v-model="awardForm.project_id" class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md">
                   <option value="">None</option>
@@ -1009,7 +964,6 @@ onMounted(loadAll);
             </article>
           </div>
         </section>
-      </main>
-    </div>
+    </AdminNavbar>
   </div>
 </template>

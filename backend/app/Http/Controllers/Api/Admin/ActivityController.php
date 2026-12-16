@@ -33,7 +33,7 @@ class ActivityController extends Controller
         $activity->update($this->validatePayload($request));
         PortfolioCache::forget();
 
-        return response()->json($activity->fresh());
+        return response()->json($activity);
     }
 
     public function destroy(Activity $activity): JsonResponse

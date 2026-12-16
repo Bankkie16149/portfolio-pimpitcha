@@ -35,6 +35,7 @@ const emit = defineEmits(['select-award']);
           :key="item.id"
           type="button"
           class="w-full text-left group py-gutter-lg md:py-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-xs md:gap-gutter-md items-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+          :class="item.activityId || item.projectId ? 'cursor-pointer' : 'cursor-default'"
           @click="emit('select-award', item)"
         >
           <div class="md:col-span-2">
@@ -45,22 +46,15 @@ const emit = defineEmits(['select-award']);
           <div class="md:col-span-5 flex items-baseline md:items-center gap-gutter-xs md:gap-gutter-sm">
             <span class="text-accent-gold" aria-hidden="true">✦</span>
             <span
-              class="font-headline text-title-md text-on-surface group-hover:text-primary-deep transition-colors duration-state-change ease-state-change"
+              class="font-headline text-title-md text-on-surface transition-colors duration-state-change ease-state-change"
+              :class="item.activityId || item.projectId ? 'group-hover:text-primary-deep' : ''"
             >
               {{ item.title }}
             </span>
           </div>
-          <div class="md:col-span-4">
+          <div class="md:col-span-5 md:text-right">
             <span class="font-body text-body-md text-on-surface-variant">
               {{ item.organization }}
-            </span>
-          </div>
-          <div class="hidden md:flex md:col-span-1 md:justify-end">
-            <span
-              class="material-symbols-outlined text-title-md text-on-surface-variant group-hover:text-primary-deep transition-colors duration-state-change ease-state-change"
-              aria-hidden="true"
-            >
-              arrow_outward
             </span>
           </div>
         </button>

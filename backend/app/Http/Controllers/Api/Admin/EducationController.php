@@ -33,7 +33,7 @@ class EducationController extends Controller
         $education->update($this->validatePayload($request));
         PortfolioCache::forget();
 
-        return response()->json($education->fresh());
+        return response()->json($education);
     }
 
     public function destroy(Education $education): JsonResponse
