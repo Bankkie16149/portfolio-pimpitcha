@@ -79,16 +79,16 @@ onUnmounted(() => {
     @close="handleClose"
   >
     <div v-if="project" class="max-h-[88svh] overflow-y-auto">
-      <div class="sticky top-0 z-10 flex items-center justify-between gap-gutter-md px-gutter-lg md:px-gutter-xl py-gutter-md bg-surface/95 backdrop-blur border-b border-outline-variant">
-        <div class="flex items-center gap-gutter-sm">
-          <span class="font-label text-label-md text-accent-gold tabular-nums">{{ project.index }}</span>
-          <span class="w-4 h-px bg-outline-variant" aria-hidden="true" />
-          <span class="font-label text-label-md uppercase text-on-surface-variant tabular-nums">
+      <div class="sticky top-0 z-10 flex items-center justify-between gap-gutter-md px-gutter-md sm:px-gutter-lg md:px-gutter-xl py-gutter-md bg-surface/95 backdrop-blur border-b border-outline-variant">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span class="font-label text-label-md text-accent-gold tabular-nums shrink-0">{{ project.index }}</span>
+          <span class="w-4 h-px bg-outline-variant shrink-0" aria-hidden="true" />
+          <span class="font-label text-label-sm sm:text-label-md uppercase text-on-surface-variant tabular-nums truncate">
             {{ project.category }} · {{ project.year }}
           </span>
         </div>
 
-        <form method="dialog">
+        <form method="dialog" class="shrink-0">
           <button
             type="submit"
             autofocus
@@ -100,7 +100,7 @@ onUnmounted(() => {
         </form>
       </div>
 
-      <div class="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="p-gutter-md sm:p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
         <div class="aspect-[16/10] w-full rounded-lg overflow-hidden bg-surface-container-low">
           <img
             :src="project.imageUrl"
@@ -109,11 +109,11 @@ onUnmounted(() => {
           />
         </div>
 
-        <div class="flex flex-col gap-gutter-md">
-          <h1 id="project-modal-title" class="font-headline text-headline-lg-mobile md:text-headline-md text-on-surface">
+        <div class="flex flex-col gap-gutter-sm md:gap-gutter-md">
+          <h1 id="project-modal-title" class="font-headline text-title-lg md:text-headline-md text-on-surface break-words">
             {{ project.title }}
           </h1>
-          <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+          <p class="font-body text-body-md md:text-body-lg text-on-surface-variant text-pretty">
             {{ project.overview }}
           </p>
         </div>

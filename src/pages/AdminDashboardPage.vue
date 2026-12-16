@@ -760,9 +760,9 @@ onMounted(loadAll);
           </form>
 
           <div class="divide-y divide-outline-variant border-t border-b border-outline-variant">
-            <div v-for="item in educations" :key="item.id" class="py-gutter-md flex items-center justify-between gap-gutter-md">
-              <div>
-                <p class="font-headline text-title-md">{{ item.institution }}</p>
+            <div v-for="item in educations" :key="item.id" class="py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm md:gap-gutter-md">
+              <div class="min-w-0">
+                <p class="font-headline text-title-md break-words">{{ item.institution }}</p>
                 <p class="font-label text-label-sm uppercase text-on-surface-variant">{{ item.period }} · {{ item.degree }}</p>
               </div>
               <div class="flex items-center gap-gutter-sm shrink-0">
@@ -810,9 +810,9 @@ onMounted(loadAll);
           </form>
 
           <div class="divide-y divide-outline-variant border-t border-b border-outline-variant">
-            <div v-for="item in skills" :key="item.id" class="py-gutter-md flex items-center justify-between gap-gutter-md">
-              <div>
-                <p class="font-headline text-title-md">{{ item.title }}</p>
+            <div v-for="item in skills" :key="item.id" class="py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm md:gap-gutter-md">
+              <div class="min-w-0">
+                <p class="font-headline text-title-md break-words">{{ item.title }}</p>
                 <p class="font-body text-body-md text-on-surface-variant">{{ (item.chips || []).join(' · ') }}</p>
               </div>
               <div class="flex items-center gap-gutter-sm shrink-0">
@@ -867,9 +867,9 @@ onMounted(loadAll);
           </form>
 
           <div class="divide-y divide-outline-variant border-t border-b border-outline-variant">
-            <div v-for="item in awards" :key="item.id" class="py-gutter-md flex items-center justify-between gap-gutter-md">
-              <div>
-                <p class="font-headline text-title-md">{{ item.title }}</p>
+            <div v-for="item in awards" :key="item.id" class="py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm md:gap-gutter-md">
+              <div class="min-w-0">
+                <p class="font-headline text-title-md break-words">{{ item.title }}</p>
                 <p class="font-label text-label-sm uppercase text-on-surface-variant">{{ item.year }} · {{ item.organization }}</p>
               </div>
               <div class="flex items-center gap-gutter-sm shrink-0">
