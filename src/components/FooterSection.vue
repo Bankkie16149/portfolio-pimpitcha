@@ -12,7 +12,7 @@ const emit = defineEmits(['open-contact']);
 <template>
   <footer
     id="contact"
-    class="relative bg-surface border-t border-outline-variant pt-11 pb-8 sm:pt-14 md:pt-section md:pb-gutter-2xl overflow-hidden"
+    class="relative bg-surface border-t border-outline-variant pt-11 pb-8 sm:pt-14 md:pt-20 md:pb-10 lg:pt-section lg:pb-gutter-2xl overflow-hidden"
   >
     <!-- Subtle orbital circle geometry -->
     <svg
@@ -25,7 +25,7 @@ const emit = defineEmits(['open-contact']);
       <circle cx="90" cy="95" r="4" fill="#E9C679" />
     </svg>
 
-    <div class="max-w-7xl mx-auto px-5 sm:px-gutter-lg md:px-page-margin relative z-10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-10 lg:px-page-margin relative z-10">
       <div
         v-reveal
         class="flex flex-col md:flex-row md:items-end justify-between gap-6 md:gap-gutter-2xl pb-7 md:pb-gutter-2xl border-b border-outline-variant"
@@ -37,7 +37,7 @@ const emit = defineEmits(['open-contact']);
           <span class="sm:hidden font-label text-label-md uppercase text-accent-gold">
             {{ contact.eyebrowMobile }}
           </span>
-          <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+          <h2 class="font-display text-display-lg-mobile sm:text-[34px] sm:leading-[42px] md:text-[42px] md:leading-[50px] lg:text-display-lg text-on-surface text-balance">
             {{ contact.headlinePrefix }}
             <span class="italic font-medium text-primary-deep">{{ contact.headlineEmphasis }}</span>
           </h2>

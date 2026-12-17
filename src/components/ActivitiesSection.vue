@@ -53,8 +53,8 @@ function stepPhoto(item, delta) {
 </script>
 
 <template>
-  <section id="activities" class="bg-surface py-11 sm:py-14 md:py-section-lg">
-    <div class="max-w-7xl mx-auto px-5 sm:px-gutter-lg md:px-page-margin">
+  <section id="activities" class="bg-surface py-11 sm:py-14 md:py-20 lg:py-section-lg">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-10 lg:px-page-margin">
       <!-- Editorial Section Header -->
       <div
         v-reveal
@@ -64,7 +64,7 @@ function stepPhoto(item, delta) {
           <span class="font-label text-label-md uppercase text-accent-gold tabular-nums">
             {{ activities.sectionLabel }}
           </span>
-          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+          <h2 class="font-headline text-headline-lg-mobile md:text-[32px] md:leading-[40px] lg:text-headline-lg text-on-surface">
             {{ activities.title }}
           </h2>
         </div>

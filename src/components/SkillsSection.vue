@@ -8,8 +8,8 @@ defineProps({
 </script>
 
 <template>
-  <section id="skills" class="bg-surface py-11 sm:py-14 md:py-section-lg relative">
-    <div class="max-w-7xl mx-auto px-5 sm:px-gutter-lg md:px-page-margin">
+  <section id="skills" class="bg-surface py-11 sm:py-14 md:py-20 lg:py-section-lg relative">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-10 lg:px-page-margin">
       <div
         v-reveal
         class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg md:pb-gutter-xl border-b border-outline-variant"
@@ -18,7 +18,7 @@ defineProps({
           <span class="font-label text-label-md uppercase text-accent-gold tabular-nums">
             {{ skills.sectionLabel }}
           </span>
-          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+          <h2 class="font-headline text-headline-lg-mobile md:text-[32px] md:leading-[40px] lg:text-headline-lg text-on-surface">
             {{ skills.title }}
           </h2>
         </div>
@@ -27,8 +27,8 @@ defineProps({
         </p>
       </div>
 
-      <!-- Open, box-free 3-column typographic layout -->
-      <div class="pt-7 md:pt-gutter-2xl grid grid-cols-1 md:grid-cols-3 gap-7 md:gap-gutter-2xl">
+      <!-- Open, box-free responsive 1 → 2 (tablet) → 3 (desktop) column typographic layout -->
+      <div class="pt-7 md:pt-10 lg:pt-gutter-2xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 md:gap-10 lg:gap-gutter-2xl">
         <div
           v-for="(category, idx) in skills.categories"
           :key="category.id"
