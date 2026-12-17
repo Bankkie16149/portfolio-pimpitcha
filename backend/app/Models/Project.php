@@ -17,7 +17,10 @@ class Project extends Model
         'role',
         'tools',
         'image_url',
+        'gallery_images',
         'image_alt',
+        'external_url',
+        'external_label',
         'is_published',
         'sort_order',
     ];
@@ -26,6 +29,7 @@ class Project extends Model
     {
         return [
             'tools' => 'array',
+            'gallery_images' => 'array',
             'is_published' => 'boolean',
             'sort_order' => 'integer',
         ];

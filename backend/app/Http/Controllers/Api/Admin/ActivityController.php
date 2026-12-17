@@ -56,6 +56,8 @@ class ActivityController extends Controller
             'gallery_images' => ['nullable', 'array', 'max:10'],
             'gallery_images.*' => ['string', 'max:1000'],
             'image_alt' => ['nullable', 'string', 'max:255'],
+            'external_url' => ['nullable', 'url:http,https', 'max:1000'],
+            'external_label' => ['nullable', 'string', 'max:100'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
 

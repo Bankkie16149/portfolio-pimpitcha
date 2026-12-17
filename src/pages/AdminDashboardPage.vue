@@ -43,7 +43,10 @@ const projectForm = reactive({
   role: '',
   toolsText: '',
   image_url: '',
+  gallery_images: [],
   image_alt: '',
+  external_url: '',
+  external_label: '',
   is_published: true,
   sort_order: 0,
 });
@@ -58,6 +61,8 @@ const activityForm = reactive({
   image_url: '',
   gallery_images: [],
   image_alt: '',
+  external_url: '',
+  external_label: '',
   sort_order: 0,
 });
 
@@ -149,7 +154,10 @@ function resetProjectForm() {
     role: '',
     toolsText: '',
     image_url: '',
+    gallery_images: [],
     image_alt: '',
+    external_url: '',
+    external_label: '',
     is_published: true,
     sort_order: projects.value.length + 1,
   });
@@ -157,6 +165,12 @@ function resetProjectForm() {
 
 function startEditProject(item) {
   editingProjectId.value = item.id;
+  const gallery = Array.isArray(item.gallery_images) && item.gallery_images.length > 0
+    ? [...item.gallery_images]
+    : item.image_url
+      ? [item.image_url]
+      : [];
+
   Object.assign(projectForm, {
     title: item.title || '',
     category: item.category || '',
@@ -165,8 +179,11 @@ function startEditProject(item) {
     overview: item.overview || '',
     role: item.role || '',
     toolsText: (item.tools || []).join(', '),
-    image_url: item.image_url || '',
+    image_url: gallery[0] || item.image_url || '',
+    gallery_images: gallery,
     image_alt: item.image_alt || '',
+    external_url: item.external_url || '',
+    external_label: item.external_label || '',
     is_published: Boolean(item.is_published),
     sort_order: item.sort_order ?? 0,
   });
@@ -175,6 +192,7 @@ function startEditProject(item) {
 async function saveProject() {
   saving.value = true;
   errorMsg.value = '';
+  const gallery = (projectForm.gallery_images || []).filter(Boolean);
   const payload = {
     title: projectForm.title,
     category: projectForm.category,
@@ -183,8 +201,11 @@ async function saveProject() {
     overview: projectForm.overview,
     role: projectForm.role,
     tools: projectForm.toolsText.split(',').map((s) => s.trim()).filter(Boolean),
-    image_url: projectForm.image_url,
+    gallery_images: gallery,
+    image_url: gallery[0] || projectForm.image_url || '',
     image_alt: projectForm.image_alt || projectForm.title,
+    external_url: projectForm.external_url?.trim() || null,
+    external_label: projectForm.external_label?.trim() || null,
     is_published: projectForm.is_published,
     sort_order: Number(projectForm.sort_order) || 0,
   };
@@ -232,6 +253,8 @@ function resetActivityForm() {
     image_url: '',
     gallery_images: [],
     image_alt: '',
+    external_url: '',
+    external_label: '',
     sort_order: activities.value.length + 1,
   });
 }
@@ -253,6 +276,8 @@ function startEditActivity(item) {
     image_url: gallery[0] || item.image_url || '',
     gallery_images: gallery,
     image_alt: item.image_alt || '',
+    external_url: item.external_url || '',
+    external_label: item.external_label || '',
     sort_order: item.sort_order ?? 0,
   });
 }
@@ -270,6 +295,8 @@ async function saveActivity() {
     gallery_images: gallery,
     image_url: gallery[0] || activityForm.image_url || '',
     image_alt: activityForm.image_alt || activityForm.title,
+    external_url: activityForm.external_url?.trim() || null,
+    external_label: activityForm.external_label?.trim() || null,
     sort_order: Number(activityForm.sort_order) || 0,
   };
   try {
@@ -639,8 +666,30 @@ onMounted(loadAll);
                 <label class="font-label text-label-md uppercase">Full Overview (Modal)</label>
                 <textarea v-model="projectForm.overview" rows="3" class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md" />
               </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label class="font-label text-label-md uppercase">External Link URL (Optional)</label>
+                <input
+                  v-model="projectForm.external_url"
+                  type="url"
+                  placeholder="https://..."
+                  class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
+                />
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label class="font-label text-label-md uppercase">Link Button Label (Optional)</label>
+                <input
+                  v-model="projectForm.external_label"
+                  placeholder="e.g. View Prototype, Live Site, Behance"
+                  class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
+                />
+              </div>
               <div class="md:col-span-2">
-                <ImageUploader v-model="projectForm.image_url" folder="projects" label="Project Cover Image" />
+                <MultiImageUploader
+                  v-model="projectForm.gallery_images"
+                  folder="projects"
+                  label="Project Photos (1st = Cover)"
+                  :max-images="12"
+                />
               </div>
             </div>
             <div class="flex items-center justify-between pt-gutter-sm">
@@ -711,6 +760,23 @@ onMounted(loadAll);
               <div class="flex flex-col gap-gutter-xs md:col-span-2">
                 <label class="font-label text-label-md uppercase">Key Takeaway (สิ่งที่ได้รับ) *</label>
                 <textarea v-model="activityForm.takeaway" required rows="3" class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md" />
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label class="font-label text-label-md uppercase">External Link URL (Optional)</label>
+                <input
+                  v-model="activityForm.external_url"
+                  type="url"
+                  placeholder="https://..."
+                  class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
+                />
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label class="font-label text-label-md uppercase">Link Button Label (Optional)</label>
+                <input
+                  v-model="activityForm.external_label"
+                  placeholder="e.g. View Post, Event Recap, Video"
+                  class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
+                />
               </div>
               <div class="md:col-span-2">
                 <MultiImageUploader
@@ -980,136 +1046,107 @@ onMounted(loadAll);
                 <label class="font-label text-label-md uppercase">Bio</label>
                 <textarea v-model="profile.bio" rows="3" class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md" />
               </div>
-              <!-- Section Headings & Descriptions (All 5 Sections) -->
-              <div class="md:col-span-2 rounded-md border border-outline-variant bg-surface p-gutter-md flex flex-col gap-gutter-md">
-                <div class="flex flex-col gap-0.5">
-                  <span class="font-label text-label-md uppercase text-accent-gold">Section Headings &amp; Descriptions</span>
-                  <p class="font-body text-body-sm text-on-surface-variant">
-                    Customize the main heading and subtitle shown at the top of each portfolio section.
-                  </p>
-                </div>
+              <!-- Section Headings & Descriptions (All 5 Sections — Flat Form Layout) -->
+              <div class="md:col-span-2 border-t border-outline-variant pt-gutter-lg mt-gutter-xs flex flex-col gap-0.5">
+                <h2 class="font-headline text-title-md text-on-surface">Section Headings &amp; Descriptions</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">
+                  Customize the main heading and subtitle shown at the top of each portfolio section.
+                </p>
+              </div>
 
-                <div class="divide-y divide-outline-variant/60 flex flex-col">
-                  <!-- 02 / Education -->
-                  <div class="pb-gutter-md flex flex-col gap-gutter-xs">
-                    <span class="font-label text-label-sm uppercase tracking-wider text-primary-deep">02 / Education</span>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
-                      <div class="flex flex-col gap-gutter-xs">
-                        <label class="font-label text-label-sm uppercase text-on-surface-variant">Heading</label>
-                        <input
-                          v-model="profile.education_title"
-                          placeholder="Academic Foundation"
-                          class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
-                        />
-                      </div>
-                      <div class="flex flex-col gap-gutter-xs">
-                        <label class="font-label text-label-sm uppercase text-on-surface-variant">Subtitle</label>
-                        <textarea
-                          v-model="profile.education_subtitle"
-                          rows="2"
-                          placeholder="Section description…"
-                          class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
-                        />
-                      </div>
-                    </div>
-                  </div>
+              <!-- 02 / Education -->
+              <div class="flex flex-col gap-gutter-xs">
+                <label class="font-label text-label-md uppercase">02 / Education — Heading</label>
+                <input
+                  v-model="profile.education_title"
+                  placeholder="Academic Foundation"
+                  class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
+                />
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label class="font-label text-label-md uppercase">02 / Education — Subtitle</label>
+                <textarea
+                  v-model="profile.education_subtitle"
+                  rows="2"
+                  placeholder="Section description…"
+                  class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
+                />
+              </div>
 
-                  <!-- 03 / Skills -->
-                  <div class="py-gutter-md flex flex-col gap-gutter-xs">
-                    <span class="font-label text-label-sm uppercase tracking-wider text-primary-deep">03 / Skills</span>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
-                      <div class="flex flex-col gap-gutter-xs">
-                        <label class="font-label text-label-sm uppercase text-on-surface-variant">Heading</label>
-                        <input
-                          v-model="profile.skills_title"
-                          placeholder="Capabilities & Craft"
-                          class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
-                        />
-                      </div>
-                      <div class="flex flex-col gap-gutter-xs">
-                        <label class="font-label text-label-sm uppercase text-on-surface-variant">Subtitle</label>
-                        <textarea
-                          v-model="profile.skills_subtitle"
-                          rows="2"
-                          placeholder="Describe your skills and capabilities…"
-                          class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
-                        />
-                      </div>
-                    </div>
-                  </div>
+              <!-- 03 / Skills -->
+              <div class="flex flex-col gap-gutter-xs">
+                <label class="font-label text-label-md uppercase">03 / Skills — Heading</label>
+                <input
+                  v-model="profile.skills_title"
+                  placeholder="Capabilities & Craft"
+                  class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
+                />
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label class="font-label text-label-md uppercase">03 / Skills — Subtitle</label>
+                <textarea
+                  v-model="profile.skills_subtitle"
+                  rows="2"
+                  placeholder="Describe your skills and capabilities…"
+                  class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
+                />
+              </div>
 
-                  <!-- 04 / Selected Works -->
-                  <div class="py-gutter-md flex flex-col gap-gutter-xs">
-                    <span class="font-label text-label-sm uppercase tracking-wider text-primary-deep">04 / Selected Works</span>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
-                      <div class="flex flex-col gap-gutter-xs">
-                        <label class="font-label text-label-sm uppercase text-on-surface-variant">Heading</label>
-                        <input
-                          v-model="profile.works_title"
-                          placeholder="Curated Projects"
-                          class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
-                        />
-                      </div>
-                      <div class="flex flex-col gap-gutter-xs">
-                        <label class="font-label text-label-sm uppercase text-on-surface-variant">Subtitle</label>
-                        <textarea
-                          v-model="profile.works_subtitle"
-                          rows="2"
-                          placeholder="Section description…"
-                          class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
-                        />
-                      </div>
-                    </div>
-                  </div>
+              <!-- 04 / Selected Works -->
+              <div class="flex flex-col gap-gutter-xs">
+                <label class="font-label text-label-md uppercase">04 / Selected Works — Heading</label>
+                <input
+                  v-model="profile.works_title"
+                  placeholder="Curated Projects"
+                  class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
+                />
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label class="font-label text-label-md uppercase">04 / Selected Works — Subtitle</label>
+                <textarea
+                  v-model="profile.works_subtitle"
+                  rows="2"
+                  placeholder="Section description…"
+                  class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
+                />
+              </div>
 
-                  <!-- 05 / Activities -->
-                  <div class="py-gutter-md flex flex-col gap-gutter-xs">
-                    <span class="font-label text-label-sm uppercase tracking-wider text-primary-deep">05 / Activities</span>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
-                      <div class="flex flex-col gap-gutter-xs">
-                        <label class="font-label text-label-sm uppercase text-on-surface-variant">Heading</label>
-                        <input
-                          v-model="profile.activities_title"
-                          placeholder="Campus & Creative Activities"
-                          class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
-                        />
-                      </div>
-                      <div class="flex flex-col gap-gutter-xs">
-                        <label class="font-label text-label-sm uppercase text-on-surface-variant">Subtitle</label>
-                        <textarea
-                          v-model="profile.activities_subtitle"
-                          rows="2"
-                          placeholder="Section description…"
-                          class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
-                        />
-                      </div>
-                    </div>
-                  </div>
+              <!-- 05 / Activities -->
+              <div class="flex flex-col gap-gutter-xs">
+                <label class="font-label text-label-md uppercase">05 / Activities — Heading</label>
+                <input
+                  v-model="profile.activities_title"
+                  placeholder="Campus & Creative Activities"
+                  class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
+                />
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label class="font-label text-label-md uppercase">05 / Activities — Subtitle</label>
+                <textarea
+                  v-model="profile.activities_subtitle"
+                  rows="2"
+                  placeholder="Section description…"
+                  class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
+                />
+              </div>
 
-                  <!-- 06 / Awards -->
-                  <div class="pt-gutter-md flex flex-col gap-gutter-xs">
-                    <span class="font-label text-label-sm uppercase tracking-wider text-primary-deep">06 / Awards</span>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
-                      <div class="flex flex-col gap-gutter-xs">
-                        <label class="font-label text-label-sm uppercase text-on-surface-variant">Heading</label>
-                        <input
-                          v-model="profile.awards_title"
-                          placeholder="Awards & Recognition"
-                          class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
-                        />
-                      </div>
-                      <div class="flex flex-col gap-gutter-xs">
-                        <label class="font-label text-label-sm uppercase text-on-surface-variant">Subtitle</label>
-                        <textarea
-                          v-model="profile.awards_subtitle"
-                          rows="2"
-                          placeholder="Section description…"
-                          class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
+              <!-- 06 / Awards -->
+              <div class="flex flex-col gap-gutter-xs">
+                <label class="font-label text-label-md uppercase">06 / Awards — Heading</label>
+                <input
+                  v-model="profile.awards_title"
+                  placeholder="Awards & Recognition"
+                  class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
+                />
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label class="font-label text-label-md uppercase">06 / Awards — Subtitle</label>
+                <textarea
+                  v-model="profile.awards_subtitle"
+                  rows="2"
+                  placeholder="Section description…"
+                  class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
+                />
               </div>
               <div class="md:col-span-2">
                 <ImageUploader

@@ -77,20 +77,30 @@ class PortfolioController extends Controller
                     'sectionLabel' => '04 / SELECTED WORKS',
                     'title' => $profile?->works_title ?: 'Curated Projects',
                     'subtitle' => $profile?->works_subtitle ?? '',
-                    'projects' => $projects->values()->map(fn (Project $p, int $idx) => [
-                        'id' => $p->id,
-                        'slug' => $p->slug,
-                        'index' => $p->index_label ?: str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT),
-                        'title' => $p->title,
-                        'category' => $p->category,
-                        'year' => $p->year,
-                        'summary' => $p->summary,
-                        'overview' => $p->overview,
-                        'role' => $p->role,
-                        'tools' => $p->tools ?? [],
-                        'imageUrl' => $p->image_url,
-                        'imageAlt' => $p->image_alt ?: $p->title,
-                    ])->values()->all(),
+                    'projects' => $projects->values()->map(function (Project $p, int $idx) {
+                        $gallery = is_array($p->gallery_images) ? array_values(array_filter($p->gallery_images)) : [];
+                        if (empty($gallery) && ! empty($p->image_url)) {
+                            $gallery = [$p->image_url];
+                        }
+
+                        return [
+                            'id' => $p->id,
+                            'slug' => $p->slug,
+                            'index' => $p->index_label ?: str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT),
+                            'title' => $p->title,
+                            'category' => $p->category,
+                            'year' => $p->year,
+                            'summary' => $p->summary,
+                            'overview' => $p->overview,
+                            'role' => $p->role,
+                            'tools' => $p->tools ?? [],
+                            'imageUrl' => $gallery[0] ?? $p->image_url,
+                            'images' => $gallery,
+                            'imageAlt' => $p->image_alt ?: $p->title,
+                            'externalUrl' => $p->external_url,
+                            'externalLabel' => $p->external_label,
+                        ];
+                    })->values()->all(),
                 ],
                 'activities' => [
                     'sectionLabel' => '05 / ACTIVITIES',
@@ -112,6 +122,8 @@ class PortfolioController extends Controller
                             'imageUrl' => $gallery[0] ?? $a->image_url,
                             'images' => $gallery,
                             'imageAlt' => $a->image_alt ?: $a->title,
+                            'externalUrl' => $a->external_url,
+                            'externalLabel' => $a->external_label,
                         ];
                     })->values()->all(),
                 ],

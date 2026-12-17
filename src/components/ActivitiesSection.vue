@@ -9,6 +9,23 @@ defineProps({
 });
 
 const activeIndices = reactive({});
+const portraitMap = reactive({});
+
+function handleImageLoad(url, event) {
+  const img = event?.target;
+  if (!url || !img || !img.naturalWidth || !img.naturalHeight) return;
+  portraitMap[url] = img.naturalHeight > img.naturalWidth;
+}
+
+function getSafeExternalUrl(raw) {
+  if (!raw || typeof raw !== 'string') return '';
+  try {
+    const parsed = new URL(raw);
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? parsed.href : '';
+  } catch {
+    return '';
+  }
+}
 
 function getImages(item) {
   if (Array.isArray(item.images) && item.images.length > 0) {
@@ -67,7 +84,7 @@ function stepPhoto(item, delta) {
         >
           <!-- Activity Photo / Gallery -->
           <div class="sm:col-span-5 flex flex-col gap-2.5">
-            <div class="relative aspect-[4/3] w-full rounded-lg md:rounded-xl overflow-hidden bg-surface-container-low">
+            <div class="relative aspect-[4/3] w-full rounded-lg md:rounded-xl overflow-hidden bg-surface-container-low flex items-center justify-center">
               <Transition name="page-fade" mode="out-in">
                 <img
                   v-if="getImages(item).length > 0"
@@ -75,7 +92,13 @@ function stepPhoto(item, delta) {
                   :src="getImages(item)[getCurrentIndex(item)]"
                   :alt="item.imageAlt || item.title"
                   loading="lazy"
-                  class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.03]"
+                  class="w-full h-full transition-transform duration-surface-enter ease-surface-enter"
+                  :class="
+                    portraitMap[getImages(item)[getCurrentIndex(item)]]
+                      ? 'object-contain p-2 group-hover:scale-[1.02]'
+                      : 'object-cover group-hover:scale-[1.03]'
+                  "
+                  @load="handleImageLoad(getImages(item)[getCurrentIndex(item)], $event)"
                 />
               </Transition>
 
@@ -172,6 +195,18 @@ function stepPhoto(item, delta) {
                 {{ item.takeaway }}
               </p>
             </div>
+
+            <!-- Optional External Link -->
+            <a
+              v-if="getSafeExternalUrl(item.externalUrl)"
+              :href="getSafeExternalUrl(item.externalUrl)"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-gutter-xs rounded-full border border-outline-variant bg-surface px-gutter-md py-1.5 font-label text-label-md text-on-surface hover:border-primary hover:text-primary-deep transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <span>{{ item.externalLabel || 'View Link' }}</span>
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">open_in_new</span>
+            </a>
           </div>
         </article>
       </div>
