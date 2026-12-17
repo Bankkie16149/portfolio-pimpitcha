@@ -85,8 +85,8 @@ onUnmounted(() => {
     :class="headerSurfaceClass"
   >
     <div
-      class="max-w-7xl mx-auto px-4 sm:px-gutter-lg md:px-page-margin flex items-center justify-between gap-gutter-sm md:gap-gutter-lg transition-all duration-surface-enter ease-surface-enter"
-      :class="isScrolled ? 'py-2.5 md:py-4' : 'py-3.5 md:py-gutter-xl'"
+      class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-page-margin flex items-center justify-between gap-gutter-sm lg:gap-gutter-lg transition-all duration-surface-enter ease-surface-enter"
+      :class="isScrolled ? 'py-2.5 lg:py-4' : 'py-3.5 md:py-5 lg:py-gutter-xl'"
     >
       <!-- Brand / Identity -->
       <a
@@ -120,8 +120,8 @@ onUnmounted(() => {
         </div>
       </a>
 
-      <!-- Desktop Minimal Navigation -->
-      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+      <!-- Desktop Minimal Navigation (lg+ so iPad portrait stays uncrowded) -->
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
         <a
           v-for="item in navItems"
           :key="item.href"
@@ -143,13 +143,13 @@ onUnmounted(() => {
         </RouterLink>
       </nav>
 
-      <!-- Mobile Minimal 2-Line Menu Button -->
+      <!-- Mobile & Tablet Portrait Minimal 2-Line Menu Button -->
       <button
         type="button"
         aria-label="Toggle navigation menu"
         :aria-expanded="String(mobileMenuOpen)"
         aria-controls="mobile-nav"
-        class="md:hidden w-11 h-11 rounded-full flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change"
+        class="lg:hidden w-11 h-11 rounded-full flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change"
         :class="
           useLightText
             ? 'text-surface hover:bg-white/10'
@@ -185,7 +185,7 @@ onUnmounted(() => {
         v-show="mobileMenuOpen"
         id="mobile-nav"
         aria-label="Mobile navigation"
-        class="md:hidden px-gutter-lg pb-gutter-xl pt-gutter-xs flex flex-col"
+        class="lg:hidden px-5 sm:px-6 md:px-10 pb-gutter-xl pt-gutter-xs flex flex-col"
       >
         <div
           class="divide-y"

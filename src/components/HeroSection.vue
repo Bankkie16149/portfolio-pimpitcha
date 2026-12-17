@@ -10,7 +10,7 @@ defineProps({
 <template>
   <section
     id="about"
-    class="relative overflow-hidden bg-on-surface pt-24 pb-10 sm:pt-28 sm:pb-12 md:pt-44 md:pb-section-lg"
+    class="relative overflow-hidden bg-on-surface pt-24 pb-10 sm:pt-28 sm:pb-12 md:pt-32 md:pb-16 lg:pt-44 lg:pb-section-lg"
   >
     <!-- Hero Background Image with subtle dark fade -->
     <div v-if="profile.heroBgUrl" class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
@@ -37,10 +37,10 @@ defineProps({
       <circle cx="200" cy="200" r="130" stroke="#FBF8F3" stroke-width="0.75" />
     </svg>
 
-    <div class="max-w-7xl mx-auto px-5 sm:px-gutter-lg md:px-page-margin relative z-10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-10 lg:px-page-margin relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-gutter-2xl items-center">
         <!-- Left Editorial Column -->
-        <div class="lg:col-span-7 flex flex-col items-start gap-5 md:gap-gutter-xl">
+        <div class="lg:col-span-7 flex flex-col items-start gap-5 md:gap-6 lg:gap-gutter-xl">
           <div class="hero-enter flex items-center gap-gutter-sm md:gap-gutter-md" style="--enter-delay: 40ms">
             <span class="font-label text-label-md uppercase text-secondary tabular-nums">
               {{ profile.sectionLabel }}
@@ -55,7 +55,7 @@ defineProps({
           </div>
 
           <h1
-            class="hero-enter font-display text-display-lg-mobile md:text-display-lg text-surface text-balance"
+            class="hero-enter font-display text-display-lg-mobile sm:text-[34px] sm:leading-[42px] md:text-[44px] md:leading-[52px] lg:text-display-lg text-surface text-balance"
             style="--enter-delay: 120ms"
           >
             {{ profile.headlinePrefix }}
@@ -63,8 +63,8 @@ defineProps({
             {{ profile.headlineSuffix }}
           </h1>
 
-          <!-- Mobile-only inline Arch Portrait (balanced for phone & small tablet) -->
-          <div class="hero-enter-portrait lg:hidden relative mx-auto w-full max-w-[210px] sm:max-w-[250px] py-2" style="--enter-delay: 180ms">
+          <!-- Mobile & Tablet Portrait inline Arch Portrait (balanced for phone & iPad portrait) -->
+          <div class="hero-enter-portrait lg:hidden relative mx-auto w-full max-w-[210px] sm:max-w-[240px] md:max-w-[270px] py-2" style="--enter-delay: 180ms">
             <svg
               class="pointer-events-none absolute -inset-5 w-[calc(100%+2.5rem)] h-[calc(100%+2.5rem)]"
               viewBox="0 0 360 440"
@@ -86,7 +86,7 @@ defineProps({
             </div>
           </div>
 
-          <p class="hero-enter font-body text-[14px] leading-[22px] md:text-body-lg text-surface/85 max-w-prose text-pretty" style="--enter-delay: 200ms">
+          <p class="hero-enter font-body text-[14px] leading-[22px] md:text-[15.5px] md:leading-[25px] lg:text-body-lg text-surface/85 max-w-prose text-pretty" style="--enter-delay: 200ms">
             {{ profile.bio }}
           </p>
 
