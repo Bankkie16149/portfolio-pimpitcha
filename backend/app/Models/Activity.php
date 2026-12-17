@@ -13,6 +13,7 @@ class Activity extends Model
         'badge_tone',
         'takeaway',
         'image_url',
+        'gallery_images',
         'image_alt',
         'sort_order',
     ];
@@ -20,6 +21,7 @@ class Activity extends Model
     protected function casts(): array
     {
         return [
+            'gallery_images' => 'array',
             'sort_order' => 'integer',
         ];
     }

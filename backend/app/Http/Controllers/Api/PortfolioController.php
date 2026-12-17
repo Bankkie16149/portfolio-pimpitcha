@@ -47,7 +47,7 @@ class PortfolioController extends Controller
                 ],
                 'education' => [
                     'sectionLabel' => '02 / EDUCATION',
-                    'title' => 'Academic Foundation',
+                    'title' => $profile?->education_title ?: 'Academic Foundation',
                     'subtitle' => $profile?->education_subtitle ?? '',
                     'entries' => $educations->map(fn (Education $e) => [
                         'id' => $e->id,
@@ -62,7 +62,7 @@ class PortfolioController extends Controller
                 ],
                 'skills' => [
                     'sectionLabel' => '03 / SKILLS',
-                    'title' => 'Capabilities & Craft',
+                    'title' => $profile?->skills_title ?: 'Capabilities & Craft',
                     'subtitle' => $profile?->skills_subtitle ?? '',
                     'categories' => $skills->map(fn (SkillCategory $s) => [
                         'id' => $s->id,
@@ -75,7 +75,7 @@ class PortfolioController extends Controller
                 ],
                 'works' => [
                     'sectionLabel' => '04 / SELECTED WORKS',
-                    'title' => 'Curated Projects',
+                    'title' => $profile?->works_title ?: 'Curated Projects',
                     'subtitle' => $profile?->works_subtitle ?? '',
                     'projects' => $projects->values()->map(fn (Project $p, int $idx) => [
                         'id' => $p->id,
@@ -94,22 +94,30 @@ class PortfolioController extends Controller
                 ],
                 'activities' => [
                     'sectionLabel' => '05 / ACTIVITIES',
-                    'title' => 'Campus & Creative Activities',
+                    'title' => $profile?->activities_title ?: 'Campus & Creative Activities',
                     'subtitle' => $profile?->activities_subtitle ?? '',
-                    'items' => $activities->map(fn (Activity $a) => [
-                        'id' => $a->id,
-                        'title' => $a->title,
-                        'period' => $a->period,
-                        'role' => $a->role,
-                        'badgeTone' => $a->badge_tone,
-                        'takeaway' => $a->takeaway,
-                        'imageUrl' => $a->image_url,
-                        'imageAlt' => $a->image_alt ?: $a->title,
-                    ])->values()->all(),
+                    'items' => $activities->map(function (Activity $a) {
+                        $gallery = is_array($a->gallery_images) ? array_values(array_filter($a->gallery_images)) : [];
+                        if (empty($gallery) && ! empty($a->image_url)) {
+                            $gallery = [$a->image_url];
+                        }
+
+                        return [
+                            'id' => $a->id,
+                            'title' => $a->title,
+                            'period' => $a->period,
+                            'role' => $a->role,
+                            'badgeTone' => $a->badge_tone,
+                            'takeaway' => $a->takeaway,
+                            'imageUrl' => $gallery[0] ?? $a->image_url,
+                            'images' => $gallery,
+                            'imageAlt' => $a->image_alt ?: $a->title,
+                        ];
+                    })->values()->all(),
                 ],
                 'awards' => [
                     'sectionLabel' => '06 / AWARDS',
-                    'title' => 'Awards & Recognition',
+                    'title' => $profile?->awards_title ?: 'Awards & Recognition',
                     'subtitle' => $profile?->awards_subtitle ?? '',
                     'items' => $awards->map(fn (Award $aw) => [
                         'id' => $aw->id,

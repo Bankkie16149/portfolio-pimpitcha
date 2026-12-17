@@ -46,15 +46,32 @@ class ActivityController extends Controller
 
     private function validatePayload(Request $request): array
     {
-        return $request->validate([
+        $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'period' => ['required', 'string', 'max:120'],
             'role' => ['required', 'string', 'max:160'],
             'badge_tone' => ['nullable', 'string', 'in:primary,secondary'],
             'takeaway' => ['required', 'string', 'max:2000'],
             'image_url' => ['nullable', 'string', 'max:1000'],
+            'gallery_images' => ['nullable', 'array', 'max:10'],
+            'gallery_images.*' => ['string', 'max:1000'],
             'image_alt' => ['nullable', 'string', 'max:255'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
+
+        // Normalize gallery_images and keep image_url synced with the first photo
+        $gallery = array_values(array_filter(array_map(
+            static fn ($url) => is_string($url) ? trim($url) : '',
+            $validated['gallery_images'] ?? []
+        )));
+
+        if (empty($gallery) && ! empty($validated['image_url'])) {
+            $gallery = [trim($validated['image_url'])];
+        }
+
+        $validated['gallery_images'] = $gallery;
+        $validated['image_url'] = $gallery[0] ?? ($validated['image_url'] ?? null);
+
+        return $validated;
     }
 }
