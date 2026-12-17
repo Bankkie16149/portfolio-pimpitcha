@@ -980,14 +980,136 @@ onMounted(loadAll);
                 <label class="font-label text-label-md uppercase">Bio</label>
                 <textarea v-model="profile.bio" rows="3" class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md" />
               </div>
-              <div class="flex flex-col gap-gutter-xs md:col-span-2">
-                <label class="font-label text-label-md uppercase">Skills Section Description</label>
-                <textarea
-                  v-model="profile.skills_subtitle"
-                  rows="2"
-                  placeholder="Describe your skills and capabilities…"
-                  class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
-                />
+              <!-- Section Headings & Descriptions (All 5 Sections) -->
+              <div class="md:col-span-2 rounded-md border border-outline-variant bg-surface p-gutter-md flex flex-col gap-gutter-md">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-label text-label-md uppercase text-accent-gold">Section Headings &amp; Descriptions</span>
+                  <p class="font-body text-body-sm text-on-surface-variant">
+                    Customize the main heading and subtitle shown at the top of each portfolio section.
+                  </p>
+                </div>
+
+                <div class="divide-y divide-outline-variant/60 flex flex-col">
+                  <!-- 02 / Education -->
+                  <div class="pb-gutter-md flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm uppercase tracking-wider text-primary-deep">02 / Education</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <label class="font-label text-label-sm uppercase text-on-surface-variant">Heading</label>
+                        <input
+                          v-model="profile.education_title"
+                          placeholder="Academic Foundation"
+                          class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
+                        />
+                      </div>
+                      <div class="flex flex-col gap-gutter-xs">
+                        <label class="font-label text-label-sm uppercase text-on-surface-variant">Subtitle</label>
+                        <textarea
+                          v-model="profile.education_subtitle"
+                          rows="2"
+                          placeholder="Section description…"
+                          class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 03 / Skills -->
+                  <div class="py-gutter-md flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm uppercase tracking-wider text-primary-deep">03 / Skills</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <label class="font-label text-label-sm uppercase text-on-surface-variant">Heading</label>
+                        <input
+                          v-model="profile.skills_title"
+                          placeholder="Capabilities & Craft"
+                          class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
+                        />
+                      </div>
+                      <div class="flex flex-col gap-gutter-xs">
+                        <label class="font-label text-label-sm uppercase text-on-surface-variant">Subtitle</label>
+                        <textarea
+                          v-model="profile.skills_subtitle"
+                          rows="2"
+                          placeholder="Describe your skills and capabilities…"
+                          class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 04 / Selected Works -->
+                  <div class="py-gutter-md flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm uppercase tracking-wider text-primary-deep">04 / Selected Works</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <label class="font-label text-label-sm uppercase text-on-surface-variant">Heading</label>
+                        <input
+                          v-model="profile.works_title"
+                          placeholder="Curated Projects"
+                          class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
+                        />
+                      </div>
+                      <div class="flex flex-col gap-gutter-xs">
+                        <label class="font-label text-label-sm uppercase text-on-surface-variant">Subtitle</label>
+                        <textarea
+                          v-model="profile.works_subtitle"
+                          rows="2"
+                          placeholder="Section description…"
+                          class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 05 / Activities -->
+                  <div class="py-gutter-md flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm uppercase tracking-wider text-primary-deep">05 / Activities</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <label class="font-label text-label-sm uppercase text-on-surface-variant">Heading</label>
+                        <input
+                          v-model="profile.activities_title"
+                          placeholder="Campus & Creative Activities"
+                          class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
+                        />
+                      </div>
+                      <div class="flex flex-col gap-gutter-xs">
+                        <label class="font-label text-label-sm uppercase text-on-surface-variant">Subtitle</label>
+                        <textarea
+                          v-model="profile.activities_subtitle"
+                          rows="2"
+                          placeholder="Section description…"
+                          class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 06 / Awards -->
+                  <div class="pt-gutter-md flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm uppercase tracking-wider text-primary-deep">06 / Awards</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <label class="font-label text-label-sm uppercase text-on-surface-variant">Heading</label>
+                        <input
+                          v-model="profile.awards_title"
+                          placeholder="Awards & Recognition"
+                          class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
+                        />
+                      </div>
+                      <div class="flex flex-col gap-gutter-xs">
+                        <label class="font-label text-label-sm uppercase text-on-surface-variant">Subtitle</label>
+                        <textarea
+                          v-model="profile.awards_subtitle"
+                          rows="2"
+                          placeholder="Section description…"
+                          class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
               <div class="md:col-span-2">
                 <ImageUploader
