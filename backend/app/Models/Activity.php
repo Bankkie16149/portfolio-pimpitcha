@@ -15,6 +15,8 @@ class Activity extends Model
         'image_url',
         'gallery_images',
         'image_alt',
+        'external_url',
+        'external_label',
         'sort_order',
     ];
 

@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, reactive, computed } from 'vue';
 
 const props = defineProps({
   works: {
@@ -13,6 +13,20 @@ const emit = defineEmits(['select-project']);
 const INITIAL_VISIBLE_COUNT = 6;
 const selectedCategory = ref('All');
 const showAll = ref(false);
+const portraitMap = reactive({});
+
+function handleImageLoad(key, event) {
+  const img = event?.target;
+  if (!img || !img.naturalWidth || !img.naturalHeight) return;
+  portraitMap[key] = img.naturalHeight > img.naturalWidth;
+}
+
+function getPhotoCount(project) {
+  if (Array.isArray(project.images) && project.images.length > 0) {
+    return project.images.length;
+  }
+  return project.imageUrl ? 1 : 0;
+}
 
 const normalizedProjects = computed(() =>
   (props.works.projects || []).map((project, idx) => ({
@@ -136,14 +150,27 @@ function selectCategory(category) {
             class="text-left flex flex-col gap-gutter-md h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xl"
             @click="emit('select-project', project)"
           >
-            <!-- Consistent 4:3 Editorial Media Frame -->
-            <div class="aspect-[4/3] w-full rounded-lg md:rounded-xl overflow-hidden bg-surface">
+            <!-- Consistent 4:3 Editorial Media Frame (auto-adapts to portrait photos without cropping) -->
+            <div class="relative aspect-[4/3] w-full rounded-lg md:rounded-xl overflow-hidden bg-surface flex items-center justify-center">
               <img
                 :src="project.imageUrl"
                 :alt="project.imageAlt || project.title"
                 loading="lazy"
-                class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105"
+                class="w-full h-full transition-transform duration-surface-enter ease-surface-enter"
+                :class="
+                  portraitMap[project.renderKey]
+                    ? 'object-contain p-2.5 sm:p-3 group-hover:scale-[1.03]'
+                    : 'object-cover group-hover:scale-105'
+                "
+                @load="handleImageLoad(project.renderKey, $event)"
               />
+              <span
+                v-if="getPhotoCount(project) > 1"
+                class="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-black/50 backdrop-blur-sm text-surface px-2.5 py-0.5 font-label text-[11px] tabular-nums"
+              >
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">photo_library</span>
+                <span>{{ getPhotoCount(project) }}</span>
+              </span>
             </div>
 
             <!-- Structured Metadata & Title (handles long titles cleanly) -->

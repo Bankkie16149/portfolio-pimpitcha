@@ -54,7 +54,7 @@ class ProjectController extends Controller
 
     private function validatePayload(Request $request): array
     {
-        return $request->validate([
+        $validated = $request->validate([
             'index_label' => ['nullable', 'string', 'max:10'],
             'title' => ['required', 'string', 'max:255'],
             'category' => ['required', 'string', 'max:120'],
@@ -65,10 +65,29 @@ class ProjectController extends Controller
             'tools' => ['nullable', 'array'],
             'tools.*' => ['string', 'max:80'],
             'image_url' => ['nullable', 'string', 'max:1000'],
+            'gallery_images' => ['nullable', 'array', 'max:12'],
+            'gallery_images.*' => ['string', 'max:1000'],
             'image_alt' => ['nullable', 'string', 'max:255'],
+            'external_url' => ['nullable', 'url:http,https', 'max:1000'],
+            'external_label' => ['nullable', 'string', 'max:100'],
             'is_published' => ['boolean'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
+
+        // Normalize gallery_images and keep image_url synced with the first photo
+        $gallery = array_values(array_filter(array_map(
+            static fn ($url) => is_string($url) ? trim($url) : '',
+            $validated['gallery_images'] ?? []
+        )));
+
+        if (empty($gallery) && ! empty($validated['image_url'])) {
+            $gallery = [trim($validated['image_url'])];
+        }
+
+        $validated['gallery_images'] = $gallery;
+        $validated['image_url'] = $gallery[0] ?? ($validated['image_url'] ?? null);
+
+        return $validated;
     }
 
     private function generateUniqueSlug(string $title, ?int $ignoreId = null): string
