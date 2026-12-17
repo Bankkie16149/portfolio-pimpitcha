@@ -96,16 +96,24 @@ class PortfolioController extends Controller
                     'sectionLabel' => '05 / ACTIVITIES',
                     'title' => 'Campus & Creative Activities',
                     'subtitle' => $profile?->activities_subtitle ?? '',
-                    'items' => $activities->map(fn (Activity $a) => [
-                        'id' => $a->id,
-                        'title' => $a->title,
-                        'period' => $a->period,
-                        'role' => $a->role,
-                        'badgeTone' => $a->badge_tone,
-                        'takeaway' => $a->takeaway,
-                        'imageUrl' => $a->image_url,
-                        'imageAlt' => $a->image_alt ?: $a->title,
-                    ])->values()->all(),
+                    'items' => $activities->map(function (Activity $a) {
+                        $gallery = is_array($a->gallery_images) ? array_values(array_filter($a->gallery_images)) : [];
+                        if (empty($gallery) && ! empty($a->image_url)) {
+                            $gallery = [$a->image_url];
+                        }
+
+                        return [
+                            'id' => $a->id,
+                            'title' => $a->title,
+                            'period' => $a->period,
+                            'role' => $a->role,
+                            'badgeTone' => $a->badge_tone,
+                            'takeaway' => $a->takeaway,
+                            'imageUrl' => $gallery[0] ?? $a->image_url,
+                            'images' => $gallery,
+                            'imageAlt' => $a->image_alt ?: $a->title,
+                        ];
+                    })->values()->all(),
                 ],
                 'awards' => [
                     'sectionLabel' => '06 / AWARDS',
