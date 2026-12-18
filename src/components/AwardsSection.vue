@@ -196,13 +196,7 @@ onUnmounted(() => {
 
           <!-- Editorial Award Info -->
           <div class="flex-1 min-w-0 grid grid-cols-1 lg:grid-cols-12 gap-1.5 lg:gap-gutter-md lg:items-center">
-            <div class="lg:col-span-2">
-              <span class="font-label text-label-md lg:text-label-lg text-accent-gold tabular-nums">
-                {{ item.year }}
-              </span>
-            </div>
-
-            <div class="lg:col-span-6 flex items-baseline lg:items-center gap-gutter-xs md:gap-gutter-sm min-w-0">
+            <div class="lg:col-span-7 flex items-baseline lg:items-center gap-gutter-xs md:gap-gutter-sm min-w-0">
               <span class="text-accent-gold shrink-0" aria-hidden="true">✦</span>
               <button
                 v-if="item.activityId || item.projectId"
@@ -220,7 +214,7 @@ onUnmounted(() => {
               </h3>
             </div>
 
-            <div class="lg:col-span-4 lg:text-right flex flex-col items-start lg:items-end gap-1.5">
+            <div class="lg:col-span-5 lg:text-right flex flex-col items-start lg:items-end gap-1.5">
               <span class="font-body text-[13.5px] leading-[20px] md:text-body-md text-on-surface-variant text-pretty">
                 {{ item.organization }}
               </span>
