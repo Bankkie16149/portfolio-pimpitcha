@@ -92,6 +92,9 @@ const awardForm = reactive({
   year: String(new Date().getFullYear()),
   title: '',
   organization: '',
+  image_url: '',
+  gallery_images: [],
+  image_alt: '',
   project_id: '',
   activity_id: '',
   sort_order: 0,
@@ -470,6 +473,9 @@ function resetAwardForm() {
     year: String(new Date().getFullYear()),
     title: '',
     organization: '',
+    image_url: '',
+    gallery_images: [],
+    image_alt: '',
     project_id: '',
     activity_id: '',
     sort_order: awards.value.length + 1,
@@ -478,10 +484,19 @@ function resetAwardForm() {
 
 function startEditAward(item) {
   editingAwardId.value = item.id;
+  const gallery = Array.isArray(item.gallery_images) && item.gallery_images.length > 0
+    ? [...item.gallery_images]
+    : item.image_url
+      ? [item.image_url]
+      : [];
+
   Object.assign(awardForm, {
     year: item.year || '',
     title: item.title || '',
     organization: item.organization || '',
+    image_url: gallery[0] || item.image_url || '',
+    gallery_images: gallery,
+    image_alt: item.image_alt || '',
     project_id: item.project_id ?? '',
     activity_id: item.activity_id ?? '',
     sort_order: item.sort_order ?? 0,
@@ -491,10 +506,14 @@ function startEditAward(item) {
 async function saveAward() {
   saving.value = true;
   errorMsg.value = '';
+  const gallery = (awardForm.gallery_images || []).filter(Boolean);
   const payload = {
     year: awardForm.year,
     title: awardForm.title,
     organization: awardForm.organization,
+    gallery_images: gallery,
+    image_url: gallery[0] || awardForm.image_url || '',
+    image_alt: awardForm.image_alt || awardForm.title,
     project_id: awardForm.project_id ? Number(awardForm.project_id) : null,
     activity_id: awardForm.activity_id ? Number(awardForm.activity_id) : null,
     sort_order: Number(awardForm.sort_order) || 0,
@@ -953,6 +972,14 @@ onMounted(loadAll);
                 <label class="font-label text-label-md uppercase">Organization *</label>
                 <input v-model="awardForm.organization" required class="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2 font-body text-body-md" />
               </div>
+              <div class="md:col-span-2">
+                <MultiImageUploader
+                  v-model="awardForm.gallery_images"
+                  folder="awards"
+                  label="Award Photos / Certificates (Optional)"
+                  :max-images="8"
+                />
+              </div>
             </div>
             <div class="flex justify-end">
               <button type="submit" :disabled="saving" class="inline-flex items-center gap-gutter-xs rounded-full bg-on-surface text-surface px-gutter-xl py-2.5 font-label text-label-md hover:bg-primary-deep transition-colors disabled:opacity-60">
@@ -964,9 +991,12 @@ onMounted(loadAll);
 
           <div class="divide-y divide-outline-variant border-t border-b border-outline-variant">
             <div v-for="item in awards" :key="item.id" class="py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm md:gap-gutter-md">
-              <div class="min-w-0">
-                <p class="font-headline text-title-md break-words">{{ item.title }}</p>
-                <p class="font-label text-label-sm uppercase text-on-surface-variant">{{ item.year }} · {{ item.organization }}</p>
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <img v-if="item.image_url" :src="item.image_url" :alt="item.title" class="w-16 h-12 rounded-sm object-cover shrink-0 bg-surface-container-low" />
+                <div class="min-w-0">
+                  <p class="font-headline text-title-md break-words">{{ item.title }}</p>
+                  <p class="font-label text-label-sm uppercase text-on-surface-variant">{{ item.year }} · {{ item.organization }}</p>
+                </div>
               </div>
               <div class="flex items-center gap-gutter-sm shrink-0">
                 <button type="button" class="rounded-full border border-outline-variant px-gutter-md py-1 font-label text-label-sm hover:border-primary" @click="startEditAward(item)">Edit</button>

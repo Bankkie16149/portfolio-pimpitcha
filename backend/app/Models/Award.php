@@ -11,6 +11,9 @@ class Award extends Model
         'year',
         'title',
         'organization',
+        'image_url',
+        'gallery_images',
+        'image_alt',
         'project_id',
         'activity_id',
         'sort_order',
@@ -19,6 +22,7 @@ class Award extends Model
     protected function casts(): array
     {
         return [
+            'gallery_images' => 'array',
             'sort_order' => 'integer',
         ];
     }

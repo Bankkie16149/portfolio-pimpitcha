@@ -131,14 +131,24 @@ class PortfolioController extends Controller
                     'sectionLabel' => '06 / AWARDS',
                     'title' => $profile?->awards_title ?: 'Awards & Recognition',
                     'subtitle' => $profile?->awards_subtitle ?? '',
-                    'items' => $awards->map(fn (Award $aw) => [
-                        'id' => $aw->id,
-                        'year' => $aw->year,
-                        'title' => $aw->title,
-                        'organization' => $aw->organization,
-                        'projectId' => $aw->project_id,
-                        'activityId' => $aw->activity_id,
-                    ])->values()->all(),
+                    'items' => $awards->map(function (Award $aw) {
+                        $gallery = is_array($aw->gallery_images) ? array_values(array_filter($aw->gallery_images)) : [];
+                        if (empty($gallery) && ! empty($aw->image_url)) {
+                            $gallery = [$aw->image_url];
+                        }
+
+                        return [
+                            'id' => $aw->id,
+                            'year' => $aw->year,
+                            'title' => $aw->title,
+                            'organization' => $aw->organization,
+                            'imageUrl' => $gallery[0] ?? $aw->image_url,
+                            'images' => $gallery,
+                            'imageAlt' => $aw->image_alt ?: $aw->title,
+                            'projectId' => $aw->project_id,
+                            'activityId' => $aw->activity_id,
+                        ];
+                    })->values()->all(),
                 ],
                 'contact' => [
                     'eyebrow' => $profile?->contact_eyebrow ?? 'OPEN FOR COLLABORATION & INTERNSHIPS',
