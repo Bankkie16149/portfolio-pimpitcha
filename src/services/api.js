@@ -1,4 +1,6 @@
 const TOKEN_KEY = 'citu_portfolio_admin_token';
+const TOKEN_EXPIRES_KEY = 'citu_portfolio_admin_token_expires_at';
+const DEFAULT_TOKEN_TTL_MS = 60 * 60 * 1000; // 1 hour
 
 export const API_BASE_URL = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
 
@@ -8,16 +10,40 @@ export function apiUrl(path) {
   return `${API_BASE_URL}${normalized}`;
 }
 
-export function getAuthToken() {
-  return localStorage.getItem(TOKEN_KEY) || '';
+export function getTokenRemainingMs() {
+  const token = localStorage.getItem(TOKEN_KEY);
+  const rawExpires = localStorage.getItem(TOKEN_EXPIRES_KEY);
+  if (!token || !rawExpires) return 0;
+
+  const expiresAt = Number(rawExpires);
+  if (!Number.isFinite(expiresAt)) return 0;
+
+  return Math.max(0, expiresAt - Date.now());
 }
 
-export function setAuthToken(token) {
+export function getAuthToken() {
+  const token = localStorage.getItem(TOKEN_KEY) || '';
+  if (!token) return '';
+
+  if (getTokenRemainingMs() <= 0) {
+    clearAuthToken();
+    return '';
+  }
+
+  return token;
+}
+
+export function setAuthToken(token, expiresAtIso = null) {
+  const parsed = expiresAtIso ? Date.parse(expiresAtIso) : NaN;
+  const expiresAt = Number.isFinite(parsed) ? parsed : Date.now() + DEFAULT_TOKEN_TTL_MS;
+
   localStorage.setItem(TOKEN_KEY, token);
+  localStorage.setItem(TOKEN_EXPIRES_KEY, String(expiresAt));
 }
 
 export function clearAuthToken() {
   localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(TOKEN_EXPIRES_KEY);
 }
 
 export async function apiRequest(path, options = {}) {

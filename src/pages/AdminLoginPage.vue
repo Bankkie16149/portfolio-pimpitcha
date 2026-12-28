@@ -1,14 +1,19 @@
 <script setup>
 import { ref, onMounted } from 'vue';
-import { useRouter, RouterLink } from 'vue-router';
+import { useRouter, useRoute, RouterLink } from 'vue-router';
 import { apiRequest, apiUrl, setAuthToken } from '../services/api';
 
 const router = useRouter();
+const route = useRoute();
 const email = ref('');
 const password = ref('');
 const showPassword = ref(false);
 const loading = ref(false);
-const errorMessage = ref('');
+const errorMessage = ref(
+  route.query.expired === '1'
+    ? 'Your session expired after 1 hour. Please sign in again.'
+    : ''
+);
 const backdropUrl = ref('/images/hero-bg.jpg');
 
 onMounted(async () => {
@@ -35,7 +40,7 @@ async function handleLogin() {
       method: 'POST',
       body: { email: email.value.trim(), password: password.value },
     });
-    setAuthToken(result.token);
+    setAuthToken(result.token, result.expires_at);
     router.push({ name: 'admin-dashboard' });
   } catch (error) {
     errorMessage.value = error.message || 'Invalid email or password.';

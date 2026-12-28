@@ -1,7 +1,7 @@
 <script setup>
-import { ref, reactive, computed, onMounted } from 'vue';
+import { ref, reactive, computed, onMounted, onUnmounted } from 'vue';
 import { useRouter } from 'vue-router';
-import { apiRequest, clearAuthToken } from '../services/api';
+import { apiRequest, clearAuthToken, getTokenRemainingMs } from '../services/api';
 import ImageUploader from '../components/admin/ImageUploader.vue';
 import MultiImageUploader from '../components/admin/MultiImageUploader.vue';
 import AdminNavbar from '../components/admin/AdminNavbar.vue';
@@ -108,9 +108,29 @@ function showToast(msg) {
   }, 3000);
 }
 
+let expiryTimer = null;
+
+function redirectSessionExpired() {
+  clearAuthToken();
+  router.push({ name: 'admin-login', query: { expired: '1' } });
+}
+
+function scheduleSessionExpiry() {
+  if (expiryTimer) {
+    clearTimeout(expiryTimer);
+    expiryTimer = null;
+  }
+  const remainingMs = getTokenRemainingMs();
+  if (remainingMs <= 0) {
+    redirectSessionExpired();
+    return;
+  }
+  expiryTimer = setTimeout(redirectSessionExpired, remainingMs);
+}
+
 function handleApiError(err) {
   if (err.status === 401) {
-    router.push({ name: 'admin-login' });
+    redirectSessionExpired();
     return;
   }
   errorMsg.value = err.message || 'Operation failed.';
@@ -595,7 +615,17 @@ async function deleteMessage(id) {
   }
 }
 
-onMounted(loadAll);
+onMounted(() => {
+  scheduleSessionExpiry();
+  loadAll();
+});
+
+onUnmounted(() => {
+  if (expiryTimer) {
+    clearTimeout(expiryTimer);
+    expiryTimer = null;
+  }
+});
 </script>
 
 <template>
