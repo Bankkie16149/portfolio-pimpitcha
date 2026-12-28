@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
+    private const TOKEN_TTL_MINUTES = 60;
+
     public function login(Request $request): JsonResponse
     {
         $validated = $request->validate([
@@ -25,10 +27,27 @@ class AuthController extends Controller
             ], 401);
         }
 
-        $token = $user->createToken('admin-dashboard')->plainTextToken;
+        // Prune expired tokens to keep personal_access_tokens clean
+        $user->tokens()
+            ->where(function ($query) {
+                $query->whereNotNull('expires_at')
+                    ->where('expires_at', '<=', now());
+            })
+            ->orWhere(function ($query) use ($user) {
+                $query->where('tokenable_id', $user->id)
+                    ->where('tokenable_type', $user->getMorphClass())
+                    ->whereNull('expires_at')
+                    ->where('created_at', '<=', now()->subMinutes(self::TOKEN_TTL_MINUTES));
+            })
+            ->delete();
+
+        $expiresAt = now()->addMinutes(self::TOKEN_TTL_MINUTES);
+        $token = $user->createToken('admin-dashboard', ['*'], $expiresAt)->plainTextToken;
 
         return response()->json([
             'token' => $token,
+            'expires_at' => $expiresAt->toIso8601String(),
+            'expires_in' => self::TOKEN_TTL_MINUTES * 60,
             'user' => [
                 'id' => $user->id,
                 'name' => $user->name,
